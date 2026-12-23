@@ -142,7 +142,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
                  border-radius:50%;background:currentColor;opacity:.3}
 .card.new li::before{background:var(--accent);opacity:1}
 .card.old li{text-decoration:line-through;text-decoration-thickness:.1vw;opacity:.5}
-.compare-hero{font-size:6.2vw}
+.compare-hero{font-size:6.2vw;line-height:.96}
 
 /* ---- device (ownership) ---- */
 .browser{
@@ -169,6 +169,43 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .stat{font-weight:800;font-size:23vw;line-height:.86;letter-spacing:-.06em;color:var(--accent)}
 .stat-hero{font-size:5.6vw;font-weight:700;opacity:.92}
 
+/* ---- poster: the headline is the creative ---- */
+.hero.cap{
+  white-space:pre;text-transform:uppercase;font-weight:900;font-size:12.6vw;
+  line-height:.93;letter-spacing:-.048em;padding-bottom:.06em;
+}
+.hero.cap em{font-style:normal;color:var(--accent)}
+.ad.paper .hero.cap em{color:#D62B52}
+.tall .hero.cap{font-size:13.4vw}
+.poster main{justify-content:center;gap:2.2vw;padding:3.4vw 0}
+.poster.band main{padding-bottom:calc(50% - 6vw)}
+.tall.poster main{gap:3vw}
+.tall.poster.band main{padding-bottom:calc(50% - 2vw)}
+.poster .sub{max-width:84%;font-weight:600;opacity:.75}
+.poster .cta{position:relative;z-index:3}
+.poster .brand{position:relative;z-index:3}
+.poster main{position:relative;z-index:2}
+
+/* the textured band that replaces the screenshot */
+.art{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;overflow:hidden}
+.art b{position:absolute;display:block;border-radius:.7vw;
+       box-shadow:0 1.4vw 3.4vw rgba(0,0,0,.30)}
+.art b.card{background:#fff;padding:.9vw;display:flex;flex-direction:column;
+            justify-content:flex-end;gap:.5vw}
+.art b.card s{display:block;height:.46vw;border-radius:.3vw;background:#B4C0D0;
+              text-decoration:none}
+.art::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,#0A0E13 0%,rgba(10,14,19,.16) 28%,
+             rgba(10,14,19,.55) 62%,rgba(10,14,19,.93) 86%,#0A0E13 100%)}
+.ad.paper .art::after{background:linear-gradient(to bottom,#F6F3EA 0%,
+  rgba(246,243,234,.34) 26%,rgba(246,243,234,.78) 76%,#F6F3EA 100%)}
+.ad.paper .art b{box-shadow:0 1.2vw 3vw rgba(10,14,19,.13)}
+.ad.paper .art b.card s{background:#9AA7B8}
+
+.poster .chips{position:relative;z-index:3;margin-top:.6vw}
+.poster .stat{font-size:26vw;line-height:.84}
+.tall.poster .stat{font-size:30vw}
+
 /* ---- duo (two products) ---- */
 .cards.duo .card{gap:.75vw}
 .card.plan{background:#0A0E13;color:#fff;border:.3vw solid var(--accent)}
@@ -183,7 +220,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .cards.duo .per{font-size:1.6vw;font-weight:600;opacity:.6;margin-top:0}
 .cards.duo li{font-size:1.62vw;opacity:.82}
 .card.plan li::before{background:var(--accent);opacity:1}
-.duo-hero{font-size:6vw}
+.duo-hero{font-size:6vw;line-height:.96}
 .tall .duo-hero{font-size:7vw}
 .tall .cards.duo .big{font-size:5.6vw}
 .tall .cards.duo li{font-size:1.9vw}
@@ -221,7 +258,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 <main>
   <div>
     <span class="kicker">Two ways in</span>
-    <h1 class="hero duo-hero" style="margin-top:1.6vw">A team every month,
+    <h1 class="hero cap duo-hero" style="margin-top:1.4vw">A team every month,
 or one report once.</h1>
   </div>
   <div class="cards duo">

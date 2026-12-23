@@ -142,7 +142,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
                  border-radius:50%;background:currentColor;opacity:.3}
 .card.new li::before{background:var(--accent);opacity:1}
 .card.old li{text-decoration:line-through;text-decoration-thickness:.1vw;opacity:.5}
-.compare-hero{font-size:6.2vw}
+.compare-hero{font-size:6.2vw;line-height:.96}
 
 /* ---- device (ownership) ---- */
 .browser{
@@ -169,6 +169,43 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .stat{font-weight:800;font-size:23vw;line-height:.86;letter-spacing:-.06em;color:var(--accent)}
 .stat-hero{font-size:5.6vw;font-weight:700;opacity:.92}
 
+/* ---- poster: the headline is the creative ---- */
+.hero.cap{
+  white-space:pre;text-transform:uppercase;font-weight:900;font-size:12.6vw;
+  line-height:.93;letter-spacing:-.048em;padding-bottom:.06em;
+}
+.hero.cap em{font-style:normal;color:var(--accent)}
+.ad.paper .hero.cap em{color:#D62B52}
+.tall .hero.cap{font-size:13.4vw}
+.poster main{justify-content:center;gap:2.2vw;padding:3.4vw 0}
+.poster.band main{padding-bottom:calc(50% - 6vw)}
+.tall.poster main{gap:3vw}
+.tall.poster.band main{padding-bottom:calc(50% - 2vw)}
+.poster .sub{max-width:84%;font-weight:600;opacity:.75}
+.poster .cta{position:relative;z-index:3}
+.poster .brand{position:relative;z-index:3}
+.poster main{position:relative;z-index:2}
+
+/* the textured band that replaces the screenshot */
+.art{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;overflow:hidden}
+.art b{position:absolute;display:block;border-radius:.7vw;
+       box-shadow:0 1.4vw 3.4vw rgba(0,0,0,.30)}
+.art b.card{background:#fff;padding:.9vw;display:flex;flex-direction:column;
+            justify-content:flex-end;gap:.5vw}
+.art b.card s{display:block;height:.46vw;border-radius:.3vw;background:#B4C0D0;
+              text-decoration:none}
+.art::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,#0A0E13 0%,rgba(10,14,19,.16) 28%,
+             rgba(10,14,19,.55) 62%,rgba(10,14,19,.93) 86%,#0A0E13 100%)}
+.ad.paper .art::after{background:linear-gradient(to bottom,#F6F3EA 0%,
+  rgba(246,243,234,.34) 26%,rgba(246,243,234,.78) 76%,#F6F3EA 100%)}
+.ad.paper .art b{box-shadow:0 1.2vw 3vw rgba(10,14,19,.13)}
+.ad.paper .art b.card s{background:#9AA7B8}
+
+.poster .chips{position:relative;z-index:3;margin-top:.6vw}
+.poster .stat{font-size:26vw;line-height:.84}
+.tall.poster .stat{font-size:30vw}
+
 /* ---- duo (two products) ---- */
 .cards.duo .card{gap:.75vw}
 .card.plan{background:#0A0E13;color:#fff;border:.3vw solid var(--accent)}
@@ -183,7 +220,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .cards.duo .per{font-size:1.6vw;font-weight:600;opacity:.6;margin-top:0}
 .cards.duo li{font-size:1.62vw;opacity:.82}
 .card.plan li::before{background:var(--accent);opacity:1}
-.duo-hero{font-size:6vw}
+.duo-hero{font-size:6vw;line-height:.96}
 .tall .duo-hero{font-size:7vw}
 .tall .cards.duo .big{font-size:5.6vw}
 .tall .cards.duo li{font-size:1.9vw}
@@ -204,7 +241,8 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .tall .card .big{font-size:6.4vw}
 .tall .card li{font-size:2vw}
 .tall .chip{font-size:2vw}
-</style></head><body><div class="ad dark">
+</style></head><body><div class="ad paper poster band">
+<div class="art"><b class="card" style="left:12.4%;top:54.9%;width:21.2vw;height:13.1vw;transform:rotate(0.4deg)"><s style="width:82%"></s><s style="width:72%"></s><s style="width:84%"></s></b><b style="left:14.3%;top:43.6%;width:9.7vw;height:9.3vw;background:#FFC83D;transform:rotate(1.9deg)"></b><b style="left:62.5%;top:37.7%;width:15.4vw;height:14.9vw;background:#FFC83D;transform:rotate(7.9deg)"></b><b class="card" style="left:25.0%;top:23.8%;width:14.6vw;height:8.2vw;transform:rotate(-7.0deg)"><s style="width:59%"></s><s style="width:37%"></s><s style="width:31%"></s><s style="width:82%"></s><s style="width:84%"></s></b><b style="left:94.3%;top:7.2%;width:10.9vw;height:9.9vw;background:#5AC8FA;transform:rotate(2.3deg)"></b><b style="left:76.1%;top:25.5%;width:14.2vw;height:12.5vw;background:#FFC83D;transform:rotate(8.2deg)"></b><b style="left:24.3%;top:59.9%;width:10.6vw;height:10.0vw;background:#FFC83D;transform:rotate(2.9deg)"></b><b style="left:35.5%;top:0.2%;width:13.6vw;height:12.2vw;background:#FFC83D;transform:rotate(2.9deg)"></b><b style="left:-4.6%;top:59.1%;width:13.7vw;height:11.9vw;background:#FFD97A;transform:rotate(2.2deg)"></b><b style="left:45.4%;top:56.3%;width:13.6vw;height:13.7vw;background:#0ED8A5;transform:rotate(1.1deg)"></b><b style="left:3.4%;top:21.8%;width:13.0vw;height:13.0vw;background:#0ED8A5;transform:rotate(-7.0deg)"></b><b class="card" style="left:87.5%;top:58.9%;width:19.5vw;height:13.3vw;transform:rotate(10.8deg)"><s style="width:73%"></s><s style="width:59%"></s><s style="width:76%"></s></b><b class="card" style="left:72.4%;top:32.9%;width:14.2vw;height:10.2vw;transform:rotate(-4.7deg)"><s style="width:94%"></s><s style="width:82%"></s><s style="width:60%"></s><s style="width:84%"></s><s style="width:50%"></s></b><b class="card" style="left:35.6%;top:50.1%;width:16.7vw;height:11.8vw;transform:rotate(8.3deg)"><s style="width:74%"></s><s style="width:53%"></s><s style="width:34%"></s><s style="width:45%"></s></b><b style="left:78.2%;top:50.6%;width:13.4vw;height:13.4vw;background:#FFD97A;transform:rotate(-8.4deg)"></b><b style="left:37.1%;top:64.3%;width:11.6vw;height:10.7vw;background:#FFC83D;transform:rotate(-5.2deg)"></b><b class="card" style="left:6.6%;top:77.4%;width:15.2vw;height:11.4vw;transform:rotate(-7.9deg)"><s style="width:89%"></s><s style="width:42%"></s><s style="width:48%"></s><s style="width:35%"></s><s style="width:52%"></s></b><b class="card" style="left:97.9%;top:68.4%;width:20.4vw;height:13.8vw;transform:rotate(10.6deg)"><s style="width:90%"></s><s style="width:70%"></s><s style="width:28%"></s><s style="width:45%"></s><s style="width:75%"></s></b><b style="left:-2.7%;top:64.0%;width:14.6vw;height:14.2vw;background:#0ED8A5;transform:rotate(-11.2deg)"></b><b style="left:93.9%;top:2.6%;width:9.1vw;height:7.9vw;background:#0ED8A5;transform:rotate(11.8deg)"></b><b style="left:65.1%;top:2.5%;width:13.1vw;height:12.9vw;background:#0ED8A5;transform:rotate(-4.9deg)"></b><b style="left:76.1%;top:4.8%;width:10.7vw;height:11.1vw;background:#0ED8A5;transform:rotate(-10.5deg)"></b><b style="left:12.1%;top:64.6%;width:11.8vw;height:11.2vw;background:#F2456A;transform:rotate(-11.3deg)"></b><b style="left:58.5%;top:61.2%;width:12.1vw;height:11.8vw;background:#F2456A;transform:rotate(-3.3deg)"></b><b style="left:49.2%;top:77.7%;width:12.8vw;height:13.1vw;background:#FFD97A;transform:rotate(-10.3deg)"></b><b style="left:20.5%;top:70.9%;width:12.3vw;height:11.9vw;background:#5AC8FA;transform:rotate(-3.0deg)"></b><b style="left:6.9%;top:64.5%;width:14.9vw;height:14.5vw;background:#0ED8A5;transform:rotate(3.8deg)"></b><b style="left:65.7%;top:29.7%;width:15.0vw;height:13.2vw;background:#0ED8A5;transform:rotate(-11.1deg)"></b></div>
 
 <header class="brand">
   <div class="lockup">
@@ -218,38 +256,11 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
     <img src="file:///C:/Users/m.gamal/Documents/Cursor/kpiboard_io/kpiboard.io/.claude/worktrees/meta-ads-launch-1e02c9/assets/ads/meta-v5/src/fabric.svg" alt="Microsoft Fabric">
   </div>
 </header>
-<main style="gap:1.8vw">
-  <div class="midband">
-    <span class="kicker">Before / after</span>
-    <h1 class="hero split-hero" style="margin-top:1.4vw">12 tabs
+<main>
+  <span class="kicker">Before / after</span>
+  <h1 class="hero cap">12 tabs
 → one board</h1>
-  </div>
-  <div class="split">
-    <div class="panel before"><span class="tag">Before</span>
-<div class="sheet">
-  <div class="tabs">Revenue_FINAL_v7_USE_THIS<s>|</s>Ads_export<s>|</s>CRM_dump<s>|</s>Copy of Copy of P&amp;L</div>
-  <table>
-    <tr><th style="width:13%">Date</th><th style="width:12%">Source</th>
-        <th style="width:15%">Campaign</th><th style="width:11%">Spend</th>
-        <th style="width:10%">Clicks</th><th style="width:10%">Leads</th>
-        <th style="width:14%">Revenue</th><th style="width:15%">Notes</th></tr>
-    <tr><td>2026-12-01</td><td>Meta</td><td>TOFU_all</td><td class="err">#REF!</td>
-        <td>120</td><td class="err">?</td><td>see tab 4</td><td>wrong pixel</td></tr>
-    <tr><td>2026-12-01</td><td>Google</td><td>PMax EU</td><td>1 840</td>
-        <td class="err">???</td><td>12</td><td class="err">#DIV/0!</td><td>dup leads</td></tr>
-    <tr><td>2026-12-02</td><td>Shopify</td><td>&ndash;</td><td>&ndash;</td>
-        <td>&ndash;</td><td>&ndash;</td><td>18 440</td><td>csv export 2</td></tr>
-    <tr><td>2026-12-02</td><td>Sheets</td><td>manual</td><td>paste</td>
-        <td>paste</td><td>paste</td><td>DONT TOUCH</td><td>vlookup broke</td></tr>
-    <tr><td>2026-12-03</td><td>Meta</td><td>retarget</td><td>612</td>
-        <td>88</td><td class="err">?</td><td>ask Ira</td><td>missing UTM</td></tr>
-  </table>
-  <div class="note"><b>Which number is real??</b>
-    CRM says 40 leads<br>Sheets says 27<br>Ads says 61<br><br>Need this for Monday</div>
-</div></div>
-    <div class="panel after"><span class="tag">After</span><img src="file:///C:/Users/m.gamal/Documents/Cursor/kpiboard_io/kpiboard.io/.claude/worktrees/meta-ads-launch-1e02c9/assets/ads/meta-v5/src/screen-meta.png"></div>
-  </div>
-  <p class="sub" style="font-size:2.1vw;max-width:100%">Shopify · Meta · Google · CRM · stock</p>
+  <p class="sub">Shopify · Meta · Google · CRM · stock</p>
 </main>
 
 <footer class="cta">

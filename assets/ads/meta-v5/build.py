@@ -11,6 +11,7 @@ Output: <id>-<format>.jpg next to this file, plus copy-deck.html and copy.json.
 from __future__ import annotations
 
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -38,6 +39,53 @@ def furl(p: Path) -> str:
     return p.resolve().as_uri()
 
 
+
+# --------------------------------------------------------------------------- art
+
+_NOTE_COLOURS = ["#FFC83D", "#FFD97A", "#F2456A", "#0ED8A5", "#8B6CFF", "#5AC8FA"]
+
+
+def art_band(seed: str, density: int = 24) -> str:
+    """A wall of tilted sticky notes and report cards, drawn in CSS.
+
+    Deterministic per concept, so a re-render is stable. This is what replaces
+    the dashboard screenshot: texture that reads as "the mess", never a product
+    shot competing with the headline.
+    """
+    rnd = random.Random(seed)
+    out = []
+    for _ in range(density):
+        x = rnd.uniform(-6, 98)
+        y = rnd.uniform(-4, 80)
+        rot = rnd.uniform(-13, 13)
+        if rnd.random() < 0.58:
+            side = rnd.uniform(9, 15.5)
+            col = rnd.choice(_NOTE_COLOURS)
+            out.append(
+                f'<b style="left:{x:.1f}%;top:{y:.1f}%;width:{side:.1f}vw;'
+                f'height:{side * rnd.uniform(.86, 1.04):.1f}vw;background:{col};'
+                f'transform:rotate({rot:.1f}deg)"></b>'
+            )
+        else:
+            w = rnd.uniform(13, 22)
+            h = w * rnd.uniform(.56, .78)
+            bars = "".join(
+                f'<s style="width:{rnd.uniform(28, 96):.0f}%"></s>'
+                for _ in range(rnd.randint(3, 5))
+            )
+            out.append(
+                f'<b class="card" style="left:{x:.1f}%;top:{y:.1f}%;width:{w:.1f}vw;'
+                f'height:{h:.1f}vw;transform:rotate({rot:.1f}deg)">{bars}</b>'
+            )
+    return '<div class="art">' + "".join(out) + "</div>"
+
+
+def caps(text: str) -> str:
+    """*word* inside a hero becomes an accent-coloured run."""
+    parts = text.split("*")
+    return "".join(p if i % 2 == 0 else f"<em>{p}</em>" for i, p in enumerate(parts))
+
+
 # --------------------------------------------------------------------------- css
 
 
@@ -46,6 +94,7 @@ def css(fmt: str, accent: str) -> str:
     # 9:16 needs Meta's safe zones kept clear: ~14% top, ~20% bottom.
     safe_top = "13%" if tall else "0%"
     safe_bot = "17%" if tall else "0%"
+    art_h = {"1x1": "46%", "4x5": "50%", "9x16": "34%"}[fmt]
     return f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:100%;height:100%;overflow:hidden}}
@@ -186,7 +235,7 @@ main{{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
                  border-radius:50%;background:currentColor;opacity:.3}}
 .card.new li::before{{background:var(--accent);opacity:1}}
 .card.old li{{text-decoration:line-through;text-decoration-thickness:.1vw;opacity:.5}}
-.compare-hero{{font-size:6.2vw}}
+.compare-hero{{font-size:6.2vw;line-height:.96}}
 
 /* ---- device (ownership) ---- */
 .browser{{
@@ -213,6 +262,43 @@ main{{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .stat{{font-weight:800;font-size:23vw;line-height:.86;letter-spacing:-.06em;color:var(--accent)}}
 .stat-hero{{font-size:5.6vw;font-weight:700;opacity:.92}}
 
+/* ---- poster: the headline is the creative ---- */
+.hero.cap{{
+  white-space:pre;text-transform:uppercase;font-weight:900;font-size:12.6vw;
+  line-height:.93;letter-spacing:-.048em;padding-bottom:.06em;
+}}
+.hero.cap em{{font-style:normal;color:var(--accent)}}
+.ad.paper .hero.cap em{{color:#D62B52}}
+.tall .hero.cap{{font-size:13.4vw}}
+.poster main{{justify-content:center;gap:2.2vw;padding:3.4vw 0}}
+.poster.band main{{padding-bottom:calc({art_h} - 6vw)}}
+.tall.poster main{{gap:3vw}}
+.tall.poster.band main{{padding-bottom:calc({art_h} - 2vw)}}
+.poster .sub{{max-width:84%;font-weight:600;opacity:.75}}
+.poster .cta{{position:relative;z-index:3}}
+.poster .brand{{position:relative;z-index:3}}
+.poster main{{position:relative;z-index:2}}
+
+/* the textured band that replaces the screenshot */
+.art{{position:absolute;left:0;right:0;bottom:0;height:{art_h};z-index:1;overflow:hidden}}
+.art b{{position:absolute;display:block;border-radius:.7vw;
+       box-shadow:0 1.4vw 3.4vw rgba(0,0,0,.30)}}
+.art b.card{{background:#fff;padding:.9vw;display:flex;flex-direction:column;
+            justify-content:flex-end;gap:.5vw}}
+.art b.card s{{display:block;height:.46vw;border-radius:.3vw;background:#B4C0D0;
+              text-decoration:none}}
+.art::after{{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,{INK} 0%,rgba(10,14,19,.16) 28%,
+             rgba(10,14,19,.55) 62%,rgba(10,14,19,.93) 86%,{INK} 100%)}}
+.ad.paper .art::after{{background:linear-gradient(to bottom,{PAPER} 0%,
+  rgba(246,243,234,.34) 26%,rgba(246,243,234,.78) 76%,{PAPER} 100%)}}
+.ad.paper .art b{{box-shadow:0 1.2vw 3vw rgba(10,14,19,.13)}}
+.ad.paper .art b.card s{{background:#9AA7B8}}
+
+.poster .chips{{position:relative;z-index:3;margin-top:.6vw}}
+.poster .stat{{font-size:26vw;line-height:.84}}
+.tall.poster .stat{{font-size:30vw}}
+
 /* ---- duo (two products) ---- */
 .cards.duo .card{{gap:.75vw}}
 .card.plan{{background:{INK};color:#fff;border:.3vw solid var(--accent)}}
@@ -227,7 +313,7 @@ main{{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .cards.duo .per{{font-size:1.6vw;font-weight:600;opacity:.6;margin-top:0}}
 .cards.duo li{{font-size:1.62vw;opacity:.82}}
 .card.plan li::before{{background:var(--accent);opacity:1}}
-.duo-hero{{font-size:6vw}}
+.duo-hero{{font-size:6vw;line-height:.96}}
 .tall .duo-hero{{font-size:7vw}}
 .tall .cards.duo .big{{font-size:5.6vw}}
 .tall .cards.duo li{{font-size:1.9vw}}
@@ -288,59 +374,29 @@ def cta_row(variant: str = "trial") -> str:
 
 
 def tpl_quote(c, fmt) -> str:
-    dash = furl(SRC / "screen-meta.png")
-    return f"""<div class="ad dark">
+    """Pain. The headline is the whole creative."""
+    return f"""<div class="ad dark poster band">
 <div class="glow"></div>
+{art_band(c['id'])}
 {brand_row()}
 <main>
   <span class="kicker">{c['kicker']}</span>
-  <h1 class="hero">{c['image_hero']}</h1>
-  <span class="rule"></span>
+  <h1 class="hero cap">{caps(c['image_hero'])}</h1>
   <p class="sub">{c['image_sub']}</p>
 </main>
-<div class="strip"><img src="{dash}"></div>
 {cta_row()}
 </div>"""
 
 
-SHEET = """
-<div class="sheet">
-  <div class="tabs">Revenue_FINAL_v7_USE_THIS<s>|</s>Ads_export<s>|</s>CRM_dump<s>|</s>Copy of Copy of P&amp;L</div>
-  <table>
-    <tr><th style="width:13%">Date</th><th style="width:12%">Source</th>
-        <th style="width:15%">Campaign</th><th style="width:11%">Spend</th>
-        <th style="width:10%">Clicks</th><th style="width:10%">Leads</th>
-        <th style="width:14%">Revenue</th><th style="width:15%">Notes</th></tr>
-    <tr><td>2026-12-01</td><td>Meta</td><td>TOFU_all</td><td class="err">#REF!</td>
-        <td>120</td><td class="err">?</td><td>see tab 4</td><td>wrong pixel</td></tr>
-    <tr><td>2026-12-01</td><td>Google</td><td>PMax EU</td><td>1 840</td>
-        <td class="err">???</td><td>12</td><td class="err">#DIV/0!</td><td>dup leads</td></tr>
-    <tr><td>2026-12-02</td><td>Shopify</td><td>&ndash;</td><td>&ndash;</td>
-        <td>&ndash;</td><td>&ndash;</td><td>18 440</td><td>csv export 2</td></tr>
-    <tr><td>2026-12-02</td><td>Sheets</td><td>manual</td><td>paste</td>
-        <td>paste</td><td>paste</td><td>DONT TOUCH</td><td>vlookup broke</td></tr>
-    <tr><td>2026-12-03</td><td>Meta</td><td>retarget</td><td>612</td>
-        <td>88</td><td class="err">?</td><td>ask Ira</td><td>missing UTM</td></tr>
-  </table>
-  <div class="note"><b>Which number is real??</b>
-    CRM says 40 leads<br>Sheets says 27<br>Ads says 61<br><br>Need this for Monday</div>
-</div>"""
-
-
 def tpl_split(c, fmt) -> str:
-    dash = furl(SRC / "screen-meta.png")
-    return f"""<div class="ad dark">
+    """Before / after, told in words rather than two screenshots."""
+    return f"""<div class="ad paper poster band">
+{art_band(c['id'], density=28)}
 {brand_row()}
-<main style="gap:1.8vw">
-  <div class="midband">
-    <span class="kicker">{c['kicker']}</span>
-    <h1 class="hero split-hero" style="margin-top:1.4vw">{c['image_hero']}</h1>
-  </div>
-  <div class="split">
-    <div class="panel before"><span class="tag">Before</span>{SHEET}</div>
-    <div class="panel after"><span class="tag">After</span><img src="{dash}"></div>
-  </div>
-  <p class="sub" style="font-size:2.1vw;max-width:100%">{c['image_sub']}</p>
+<main>
+  <span class="kicker">{c['kicker']}</span>
+  <h1 class="hero cap">{caps(c['image_hero'])}</h1>
+  <p class="sub">{c['image_sub']}</p>
 </main>
 {cta_row()}
 </div>"""
@@ -352,7 +408,7 @@ def tpl_compare(c, fmt) -> str:
 <main>
   <div>
     <span class="kicker">{c['kicker']}</span>
-    <h1 class="hero compare-hero" style="margin-top:1.6vw">{c['image_hero']}</h1>
+    <h1 class="hero cap compare-hero" style="margin-top:1.4vw">{caps(c['image_hero'])}</h1>
   </div>
   <div class="cards">
     <div class="card old">
@@ -383,46 +439,38 @@ def tpl_compare(c, fmt) -> str:
 
 
 def tpl_device(c, fmt) -> str:
-    dash = furl(SRC / "screen-google.png")
-    return f"""<div class="ad dark">
+    """Ownership. No browser chrome, no screenshot - a claim and three proofs."""
+    return f"""<div class="ad dark poster">
 <div class="glow"></div>
 {brand_row()}
 <main>
-  <div>
-    <span class="kicker">{c['kicker']}</span>
-    <h1 class="hero device-hero" style="margin-top:1.5vw">{c['image_hero']}</h1>
-  </div>
-  <div class="browser">
-    <div class="bar"><u></u><u></u><u></u>
-      <span class="url">app.powerbi.com &middot; your tenant</span></div>
-    <img src="{dash}">
-  </div>
+  <span class="kicker">{c['kicker']}</span>
+  <h1 class="hero cap">{caps(c['image_hero'])}</h1>
   <div class="chips">
     <span class="chip on">Your tenant</span>
-    <span class="chip on">Row-level security</span>
+    <span class="chip">Row-level security</span>
     <span class="chip">You own the model</span>
   </div>
-  <p class="sub" style="font-size:2.15vw;max-width:100%">{c['image_sub']}</p>
+  <p class="sub">{c['image_sub']}</p>
 </main>
 {cta_row()}
 </div>"""
 
 
 def tpl_stat(c, fmt) -> str:
-    dash = furl(SRC / "screen-meta.png")
-    return f"""<div class="ad dark">
+    """Speed. One number, big enough to stop a thumb."""
+    return f"""<div class="ad dark poster band">
 <div class="glow"></div>
+{art_band(c['id'], density=14)}
 {brand_row()}
 <main>
   <span class="kicker">{c['kicker']}</span>
-  <div class="stat">{c.get('image_stat','48h')}</div>
-  <h1 class="hero stat-hero">{c['image_hero']}</h1>
+  <div class="stat">{c['image_stat']}</div>
+  <h1 class="hero cap" style="font-size:6.6vw">{caps(c['image_hero'])}</h1>
   <p class="sub">{c['image_sub']}</p>
 </main>
-<div class="strip"><img src="{dash}"></div>
 {cta_row()}
 </div>"""
-
 
 def tpl_duo(c, fmt) -> str:
     return f"""<div class="ad paper">
@@ -430,7 +478,7 @@ def tpl_duo(c, fmt) -> str:
 <main>
   <div>
     <span class="kicker">{c['kicker']}</span>
-    <h1 class="hero duo-hero" style="margin-top:1.6vw">{c['image_hero']}</h1>
+    <h1 class="hero cap duo-hero" style="margin-top:1.4vw">{caps(c['image_hero'])}</h1>
   </div>
   <div class="cards duo">
     <div class="card plan">

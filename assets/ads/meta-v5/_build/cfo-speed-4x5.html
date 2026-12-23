@@ -142,7 +142,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
                  border-radius:50%;background:currentColor;opacity:.3}
 .card.new li::before{background:var(--accent);opacity:1}
 .card.old li{text-decoration:line-through;text-decoration-thickness:.1vw;opacity:.5}
-.compare-hero{font-size:6.2vw}
+.compare-hero{font-size:6.2vw;line-height:.96}
 
 /* ---- device (ownership) ---- */
 .browser{
@@ -169,6 +169,43 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .stat{font-weight:800;font-size:23vw;line-height:.86;letter-spacing:-.06em;color:var(--accent)}
 .stat-hero{font-size:5.6vw;font-weight:700;opacity:.92}
 
+/* ---- poster: the headline is the creative ---- */
+.hero.cap{
+  white-space:pre;text-transform:uppercase;font-weight:900;font-size:12.6vw;
+  line-height:.93;letter-spacing:-.048em;padding-bottom:.06em;
+}
+.hero.cap em{font-style:normal;color:var(--accent)}
+.ad.paper .hero.cap em{color:#D62B52}
+.tall .hero.cap{font-size:13.4vw}
+.poster main{justify-content:center;gap:2.2vw;padding:3.4vw 0}
+.poster.band main{padding-bottom:calc(50% - 6vw)}
+.tall.poster main{gap:3vw}
+.tall.poster.band main{padding-bottom:calc(50% - 2vw)}
+.poster .sub{max-width:84%;font-weight:600;opacity:.75}
+.poster .cta{position:relative;z-index:3}
+.poster .brand{position:relative;z-index:3}
+.poster main{position:relative;z-index:2}
+
+/* the textured band that replaces the screenshot */
+.art{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;overflow:hidden}
+.art b{position:absolute;display:block;border-radius:.7vw;
+       box-shadow:0 1.4vw 3.4vw rgba(0,0,0,.30)}
+.art b.card{background:#fff;padding:.9vw;display:flex;flex-direction:column;
+            justify-content:flex-end;gap:.5vw}
+.art b.card s{display:block;height:.46vw;border-radius:.3vw;background:#B4C0D0;
+              text-decoration:none}
+.art::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,#0A0E13 0%,rgba(10,14,19,.16) 28%,
+             rgba(10,14,19,.55) 62%,rgba(10,14,19,.93) 86%,#0A0E13 100%)}
+.ad.paper .art::after{background:linear-gradient(to bottom,#F6F3EA 0%,
+  rgba(246,243,234,.34) 26%,rgba(246,243,234,.78) 76%,#F6F3EA 100%)}
+.ad.paper .art b{box-shadow:0 1.2vw 3vw rgba(10,14,19,.13)}
+.ad.paper .art b.card s{background:#9AA7B8}
+
+.poster .chips{position:relative;z-index:3;margin-top:.6vw}
+.poster .stat{font-size:26vw;line-height:.84}
+.tall.poster .stat{font-size:30vw}
+
 /* ---- duo (two products) ---- */
 .cards.duo .card{gap:.75vw}
 .card.plan{background:#0A0E13;color:#fff;border:.3vw solid var(--accent)}
@@ -183,7 +220,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .cards.duo .per{font-size:1.6vw;font-weight:600;opacity:.6;margin-top:0}
 .cards.duo li{font-size:1.62vw;opacity:.82}
 .card.plan li::before{background:var(--accent);opacity:1}
-.duo-hero{font-size:6vw}
+.duo-hero{font-size:6vw;line-height:.96}
 .tall .duo-hero{font-size:7vw}
 .tall .cards.duo .big{font-size:5.6vw}
 .tall .cards.duo li{font-size:1.9vw}
@@ -204,8 +241,9 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .tall .card .big{font-size:6.4vw}
 .tall .card li{font-size:2vw}
 .tall .chip{font-size:2vw}
-</style></head><body><div class="ad dark">
+</style></head><body><div class="ad dark poster band">
 <div class="glow"></div>
+<div class="art"><b style="left:-4.8%;top:40.3%;width:12.3vw;height:12.5vw;background:#FFD97A;transform:rotate(5.1deg)"></b><b style="left:12.9%;top:63.1%;width:12.0vw;height:11.6vw;background:#8B6CFF;transform:rotate(11.3deg)"></b><b class="card" style="left:89.0%;top:28.9%;width:15.0vw;height:10.3vw;transform:rotate(-12.0deg)"><s style="width:72%"></s><s style="width:96%"></s><s style="width:30%"></s></b><b style="left:26.9%;top:53.1%;width:9.9vw;height:10.0vw;background:#FFD97A;transform:rotate(-8.2deg)"></b><b class="card" style="left:36.8%;top:36.0%;width:15.4vw;height:9.9vw;transform:rotate(-7.9deg)"><s style="width:45%"></s><s style="width:91%"></s><s style="width:90%"></s></b><b style="left:51.9%;top:32.9%;width:15.0vw;height:15.5vw;background:#8B6CFF;transform:rotate(8.7deg)"></b><b style="left:28.6%;top:60.4%;width:14.4vw;height:13.2vw;background:#FFC83D;transform:rotate(-3.5deg)"></b><b style="left:2.9%;top:22.9%;width:13.3vw;height:13.2vw;background:#FFC83D;transform:rotate(-2.8deg)"></b><b style="left:14.7%;top:68.2%;width:14.3vw;height:14.3vw;background:#FFD97A;transform:rotate(-5.4deg)"></b><b class="card" style="left:20.1%;top:60.5%;width:14.6vw;height:10.2vw;transform:rotate(-7.7deg)"><s style="width:52%"></s><s style="width:92%"></s><s style="width:71%"></s><s style="width:74%"></s></b><b style="left:72.8%;top:-2.4%;width:9.7vw;height:8.4vw;background:#0ED8A5;transform:rotate(7.0deg)"></b><b style="left:21.0%;top:76.6%;width:11.5vw;height:11.5vw;background:#8B6CFF;transform:rotate(-0.3deg)"></b><b style="left:26.2%;top:51.3%;width:10.0vw;height:9.9vw;background:#0ED8A5;transform:rotate(-10.3deg)"></b><b class="card" style="left:12.9%;top:64.7%;width:15.3vw;height:11.3vw;transform:rotate(-6.6deg)"><s style="width:84%"></s><s style="width:59%"></s><s style="width:30%"></s></b></div>
 
 <header class="brand">
   <div class="lockup">
@@ -222,11 +260,10 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 <main>
   <span class="kicker">Average delivery</span>
   <div class="stat">48h</div>
-  <h1 class="hero stat-hero">live numbers,
+  <h1 class="hero cap" style="font-size:6.6vw">live numbers,
 not last Friday</h1>
   <p class="sub">Daily, weekly or real-time refresh</p>
 </main>
-<div class="strip"><img src="file:///C:/Users/m.gamal/Documents/Cursor/kpiboard_io/kpiboard.io/.claude/worktrees/meta-ads-launch-1e02c9/assets/ads/meta-v5/src/screen-meta.png"></div>
 
 <footer class="cta">
   <span class="pill">Start 14-day trial</span>

@@ -142,7 +142,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
                  border-radius:50%;background:currentColor;opacity:.3}
 .card.new li::before{background:var(--accent);opacity:1}
 .card.old li{text-decoration:line-through;text-decoration-thickness:.1vw;opacity:.5}
-.compare-hero{font-size:6.2vw}
+.compare-hero{font-size:6.2vw;line-height:.96}
 
 /* ---- device (ownership) ---- */
 .browser{
@@ -169,6 +169,43 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .stat{font-weight:800;font-size:23vw;line-height:.86;letter-spacing:-.06em;color:var(--accent)}
 .stat-hero{font-size:5.6vw;font-weight:700;opacity:.92}
 
+/* ---- poster: the headline is the creative ---- */
+.hero.cap{
+  white-space:pre;text-transform:uppercase;font-weight:900;font-size:12.6vw;
+  line-height:.93;letter-spacing:-.048em;padding-bottom:.06em;
+}
+.hero.cap em{font-style:normal;color:var(--accent)}
+.ad.paper .hero.cap em{color:#D62B52}
+.tall .hero.cap{font-size:13.4vw}
+.poster main{justify-content:center;gap:2.2vw;padding:3.4vw 0}
+.poster.band main{padding-bottom:calc(50% - 6vw)}
+.tall.poster main{gap:3vw}
+.tall.poster.band main{padding-bottom:calc(50% - 2vw)}
+.poster .sub{max-width:84%;font-weight:600;opacity:.75}
+.poster .cta{position:relative;z-index:3}
+.poster .brand{position:relative;z-index:3}
+.poster main{position:relative;z-index:2}
+
+/* the textured band that replaces the screenshot */
+.art{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;overflow:hidden}
+.art b{position:absolute;display:block;border-radius:.7vw;
+       box-shadow:0 1.4vw 3.4vw rgba(0,0,0,.30)}
+.art b.card{background:#fff;padding:.9vw;display:flex;flex-direction:column;
+            justify-content:flex-end;gap:.5vw}
+.art b.card s{display:block;height:.46vw;border-radius:.3vw;background:#B4C0D0;
+              text-decoration:none}
+.art::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,#0A0E13 0%,rgba(10,14,19,.16) 28%,
+             rgba(10,14,19,.55) 62%,rgba(10,14,19,.93) 86%,#0A0E13 100%)}
+.ad.paper .art::after{background:linear-gradient(to bottom,#F6F3EA 0%,
+  rgba(246,243,234,.34) 26%,rgba(246,243,234,.78) 76%,#F6F3EA 100%)}
+.ad.paper .art b{box-shadow:0 1.2vw 3vw rgba(10,14,19,.13)}
+.ad.paper .art b.card s{background:#9AA7B8}
+
+.poster .chips{position:relative;z-index:3;margin-top:.6vw}
+.poster .stat{font-size:26vw;line-height:.84}
+.tall.poster .stat{font-size:30vw}
+
 /* ---- duo (two products) ---- */
 .cards.duo .card{gap:.75vw}
 .card.plan{background:#0A0E13;color:#fff;border:.3vw solid var(--accent)}
@@ -183,7 +220,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .cards.duo .per{font-size:1.6vw;font-weight:600;opacity:.6;margin-top:0}
 .cards.duo li{font-size:1.62vw;opacity:.82}
 .card.plan li::before{background:var(--accent);opacity:1}
-.duo-hero{font-size:6vw}
+.duo-hero{font-size:6vw;line-height:.96}
 .tall .duo-hero{font-size:7vw}
 .tall .cards.duo .big{font-size:5.6vw}
 .tall .cards.duo li{font-size:1.9vw}
@@ -204,8 +241,9 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .tall .card .big{font-size:6.4vw}
 .tall .card li{font-size:2vw}
 .tall .chip{font-size:2vw}
-</style></head><body><div class="ad dark">
+</style></head><body><div class="ad dark poster band">
 <div class="glow"></div>
+<div class="art"><b class="card" style="left:92.8%;top:74.9%;width:15.6vw;height:10.4vw;transform:rotate(-1.1deg)"><s style="width:58%"></s><s style="width:87%"></s><s style="width:45%"></s></b><b class="card" style="left:24.2%;top:65.5%;width:19.1vw;height:12.8vw;transform:rotate(8.2deg)"><s style="width:79%"></s><s style="width:47%"></s><s style="width:86%"></s></b><b class="card" style="left:25.3%;top:78.1%;width:19.1vw;height:12.6vw;transform:rotate(-0.6deg)"><s style="width:75%"></s><s style="width:94%"></s><s style="width:76%"></s></b><b style="left:24.2%;top:-1.8%;width:10.8vw;height:9.7vw;background:#5AC8FA;transform:rotate(7.1deg)"></b><b style="left:22.8%;top:26.6%;width:11.9vw;height:10.8vw;background:#FFC83D;transform:rotate(-0.4deg)"></b><b class="card" style="left:97.9%;top:71.9%;width:15.6vw;height:9.6vw;transform:rotate(1.1deg)"><s style="width:65%"></s><s style="width:32%"></s><s style="width:87%"></s><s style="width:92%"></s><s style="width:54%"></s></b><b style="left:13.3%;top:78.2%;width:15.1vw;height:14.5vw;background:#FFD97A;transform:rotate(-11.2deg)"></b><b class="card" style="left:72.1%;top:39.1%;width:21.7vw;height:14.8vw;transform:rotate(-5.0deg)"><s style="width:63%"></s><s style="width:62%"></s><s style="width:94%"></s></b><b class="card" style="left:-2.3%;top:77.9%;width:14.2vw;height:8.6vw;transform:rotate(8.9deg)"><s style="width:59%"></s><s style="width:66%"></s><s style="width:94%"></s></b><b class="card" style="left:71.5%;top:51.8%;width:20.7vw;height:13.2vw;transform:rotate(4.0deg)"><s style="width:73%"></s><s style="width:72%"></s><s style="width:79%"></s><s style="width:58%"></s></b><b style="left:51.2%;top:9.7%;width:10.2vw;height:10.0vw;background:#8B6CFF;transform:rotate(-9.7deg)"></b><b style="left:49.1%;top:39.8%;width:11.9vw;height:11.9vw;background:#8B6CFF;transform:rotate(8.4deg)"></b><b class="card" style="left:31.3%;top:65.7%;width:16.2vw;height:10.1vw;transform:rotate(5.1deg)"><s style="width:69%"></s><s style="width:31%"></s><s style="width:95%"></s></b><b style="left:84.6%;top:79.8%;width:11.3vw;height:10.1vw;background:#8B6CFF;transform:rotate(-4.8deg)"></b><b class="card" style="left:92.4%;top:60.7%;width:18.7vw;height:11.9vw;transform:rotate(-9.3deg)"><s style="width:34%"></s><s style="width:91%"></s><s style="width:64%"></s></b><b style="left:76.9%;top:58.4%;width:12.4vw;height:10.7vw;background:#5AC8FA;transform:rotate(1.4deg)"></b><b style="left:37.6%;top:27.9%;width:13.5vw;height:13.6vw;background:#5AC8FA;transform:rotate(-9.2deg)"></b><b class="card" style="left:56.5%;top:72.2%;width:13.6vw;height:8.8vw;transform:rotate(-0.7deg)"><s style="width:83%"></s><s style="width:31%"></s><s style="width:41%"></s></b><b style="left:52.0%;top:0.9%;width:9.1vw;height:7.9vw;background:#5AC8FA;transform:rotate(-8.9deg)"></b><b class="card" style="left:32.2%;top:-1.5%;width:18.4vw;height:13.2vw;transform:rotate(-1.1deg)"><s style="width:91%"></s><s style="width:61%"></s><s style="width:78%"></s></b><b style="left:11.4%;top:18.4%;width:10.3vw;height:9.7vw;background:#FFC83D;transform:rotate(12.4deg)"></b><b style="left:18.0%;top:24.8%;width:11.0vw;height:10.6vw;background:#FFC83D;transform:rotate(-11.2deg)"></b><b style="left:84.9%;top:5.6%;width:13.4vw;height:12.4vw;background:#5AC8FA;transform:rotate(5.4deg)"></b><b style="left:60.2%;top:52.2%;width:13.1vw;height:12.7vw;background:#FFD97A;transform:rotate(-9.4deg)"></b></div>
 
 <header class="brand">
   <div class="lockup">
@@ -221,12 +259,10 @@ main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 </header>
 <main>
   <span class="kicker">A question you asked on Monday</span>
-  <h1 class="hero">A simple question.
+  <h1 class="hero cap">A simple question.
 Four days for an answer.</h1>
-  <span class="rule"></span>
   <p class="sub">“Are we making money in Germany?”</p>
 </main>
-<div class="strip"><img src="file:///C:/Users/m.gamal/Documents/Cursor/kpiboard_io/kpiboard.io/.claude/worktrees/meta-ads-launch-1e02c9/assets/ads/meta-v5/src/screen-meta.png"></div>
 
 <footer class="cta">
   <span class="pill">Start 14-day trial</span>

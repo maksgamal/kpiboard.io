@@ -94,6 +94,32 @@ round 1 and, on past form, should carry the cheapest cost per lead.
 
 ---
 
+## Why there is no dashboard screenshot in the pack
+
+A screenshot of a Power BI report is the product, not the hook. At feed size it
+reads as a grey rectangle with unreadable numbers, and it answers a question
+nobody scrolling has asked yet. Every creative here leads with the pain in type
+large enough to read at thumbnail size, and the dashboard shows up only after
+the click.
+
+The texture under the headline -- scattered sticky notes and half-finished
+report cards -- is drawn in CSS from a per-concept seed, not photographed and
+not generated. It carries the feeling of the mess without competing with the
+words, and it re-renders identically every time.
+
+Templates:
+
+| Angle | Template | What carries it |
+|---|---|---|
+| pain | `quote` | Caps headline on a dark poster, texture band below |
+| proof | `split` | Same, on paper |
+| price | `compare` | Caps headline plus the two cost cards |
+| own | `device` | Caps headline plus three proof chips, no browser frame |
+| speed | `stat` | One number at 26vw, then the caps line |
+| offer | `duo` | Caps headline plus the two product cards |
+
+---
+
 ## Kill / scale rules
 
 | Signal | Action |
