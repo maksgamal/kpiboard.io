@@ -100,3 +100,38 @@
     font-size: 0.6rem;
   }
 }
+
+/* Desktop 12-col: one content width for every section */
+@media screen and (min-width: 992px) {
+  .container-1185,
+  .container-1313,
+  .container-1244,
+  .container-1295,
+  .container_1195,
+  .container-medium,
+  .container-large,
+  .nav_container,
+  .div-block-30,
+  .div-block-31,
+  .pricing-new-section .pricing-new-header,
+  .pricing-new-section .pricing-cards-grid,
+  .pricing-new-section .pricing-info-cards,
+  .pricing-info-cards,
+  .pricing-discount-cards,
+  .choose_content-wrapper {
+    width: 100%;
+    max-width: 1185px !important;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  .pricing-new-section .pricing-new-header,
+  .pricing-new-section .pricing-cards-grid,
+  .pricing-new-section .pricing-info-cards,
+  .pricing-info-cards,
+  .choose_content-wrapper {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

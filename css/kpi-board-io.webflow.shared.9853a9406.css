@@ -3095,7 +3095,7 @@ figcaption {
 
 .container-large {
   width: 100%;
-  max-width: 80rem;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -3324,7 +3324,7 @@ figcaption {
 
 .container-medium {
   width: 100%;
-  max-width: 976px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -3435,7 +3435,7 @@ figcaption {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 1296px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
   padding: 15px 60px;
@@ -3781,7 +3781,7 @@ figcaption {
 }
 
 .container-1313 {
-  max-width: 1313px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -4071,7 +4071,7 @@ figcaption {
 }
 
 .container-1244 {
-  max-width: 1244px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -4789,7 +4789,7 @@ figcaption {
 }
 
 .container_1195 {
-  max-width: 1204px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -4915,7 +4915,7 @@ figcaption {
 }
 
 .container-1295 {
-  max-width: 1295px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -6212,7 +6212,7 @@ figcaption {
 .slider-img {
   object-fit: contain;
   width: 100%;
-  max-width: 1300px;
+  max-width: 1185px;
   height: auto;
 }
 
@@ -6287,11 +6287,11 @@ figcaption {
 }
 
 .div-block-30 {
-  max-width: 1250px;
+  max-width: 1185px;
 }
 
 .div-block-31 {
-  max-width: 1215px;
+  max-width: 1185px;
 }
 
 /* Ensure dashboard slider media is centered in every slide */
