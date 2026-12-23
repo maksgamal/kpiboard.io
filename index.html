@@ -3305,29 +3305,38 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: 100%;
   margin: 0 0 16px;
-  padding: 10px 14px;
-  text-align: center;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 202, 58, 0.45);
-  background: rgba(255, 202, 58, 0.10);
+  padding: 0 20px;
+  height: 44px;
   min-height: 44px;
+  text-align: center;
+  border-radius: 999px;
+  border: none;
+  background: #FFCA3A;
   box-sizing: border-box;
 }
 
-.pricing-discount-badge-main {
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.2px;
-  color: #fff;
+.pricing-discount-badge-main,
+.pricing-discount-badge-sub {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #111;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.pricing-discount-badge-sub {
-  font-size: 14px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
+.pricing-discount-badge-main::after {
+  content: "·";
+  margin-left: 8px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .pricing-features-label {
