@@ -4593,11 +4593,11 @@ figcaption {
 }
 
 .client_marquee-wrapper {
-  gap: 80px;
-  grid-column-gap: 80px;
-  grid-row-gap: 80px;
+  gap: 24px;
   flex: none;
-  justify-content: center;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   align-items: center;
   width: max-content;
   max-width: none;
@@ -4633,11 +4633,13 @@ figcaption {
 .marquue-client {
   position: relative;
   overflow: hidden;
+  width: 100%;
 }
 
 .marquee.client-marquee {
-  display: block;
-  overflow: visible;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
 }
 
 .client-marquee-track {
@@ -4649,11 +4651,11 @@ figcaption {
 }
 
 .client-marquee-track--ltr {
-  animation: client-marquee-seamless 80s linear infinite;
+  animation: client-marquee-seamless 40s linear infinite;
 }
 
 .client-marquee-track--rtl {
-  animation: client-marquee-seamless-rtl 80s linear infinite backwards;
+  animation: client-marquee-seamless-rtl 40s linear infinite;
 }
 
 @keyframes client-marquee-seamless {
@@ -4671,14 +4673,6 @@ figcaption {
   }
   to {
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .client-marquee-track--ltr,
-  .client-marquee-track--rtl {
-    animation: none;
-    transform: none;
   }
 }
 
@@ -5971,7 +5965,8 @@ figcaption {
 }
 
 .div-block-19, .div-block-20 {
-  overflow: auto;
+  overflow: visible;
+  max-width: 100%;
 }
 
 .closing_div {
@@ -6573,7 +6568,10 @@ figcaption {
   background-color: var(--base-color-neutral--white);
   border-radius: 20px;
   flex-flow: column;
-  min-width: 1050px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 20px;
   display: flex;
 }
@@ -7807,7 +7805,8 @@ figcaption {
   }
 
   .option_table {
-    min-width: 800px;
+    min-width: 0;
+    width: 100%;
   }
 
   .option_header, .option_row {
@@ -8382,3 +8381,5 @@ figcaption {
     grid-column: span 1 / span 1;
   }
 }
+
+/* option_table: keep web table layout, just fit without scroll */

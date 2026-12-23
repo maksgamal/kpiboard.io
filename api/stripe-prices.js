@@ -3,7 +3,8 @@
 
 const STRIPE_PRICE_IDS = {
   // Monthly prices
-  'basic-monthly': 'price_1SSKW0IjrSulcnnCDy3WuKqc',
+  // Live Discount Price on prod_TrxRt48UF8jzXh (Payment Link: $1,990/mo)
+  'basic-monthly': 'price_1TKJIIIjrSulcnnCwuq4zEp5',
   'pro-monthly': 'price_1SSKW1IjrSulcnnCJgZ5Jg8n',
   'advanced-monthly': 'price_1SSKW2IjrSulcnnCQSxJfNab',
   'enterprise-monthly': 'price_1SSKW3IjrSulcnnCS4WAX35T',
@@ -24,7 +25,7 @@ const STRIPE_PRICE_IDS = {
 // Fallback: Price mapping for dynamic creation (if Price IDs not set)
 const PRICE_MAP = {
   // Monthly prices (in cents)
-  'basic-monthly': 300000,      // $3,000
+  'basic-monthly': 199000,      // $1,990 (Discount Price)
   'pro-monthly': 550000,        // $5,500
   'advanced-monthly': 1000000,  // $10,000
   'enterprise-monthly': 2000000, // $20,000
