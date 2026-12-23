@@ -273,5 +273,60 @@
     "headline": "⚡ Live numbers, not last Friday",
     "primary": "By the time a monthly pack lands, the month it describes is over. You are steering with a rear-view mirror.\n\nLive refresh — daily, weekly or real time — delivered to Teams, email or the workspace. Average 48 hours from request to live report.\n\nA dedicated BI team at $1,990/mo. 14-day trial, $0 due today.",
     "description": "Daily or real-time refresh"
+  },
+  {
+    "id": "ecom-offer",
+    "icp": "ecom",
+    "icp_label": "E-commerce / D2C",
+    "angle": "offer",
+    "framework": "4U",
+    "template": "duo",
+    "headline": "🧾 $259 once, or $1,990/mo",
+    "primary": "Two ways to work with us, and you do not have to guess which one you need.\n\nOne-off — $259, once. One report or dashboard: blended ROAS across Shopify, Meta and Google, or whatever single question is costing you money right now. Up to 5 data sources, unlimited revisions, 5–7 days, no subscription.\n\nSubscription — $1,990/mo. A whole BI team on your Microsoft tenant: unlimited dashboards, unlimited backlog, unlimited revisions, 48h average delivery. 14-day trial, $0 due today, pause or cancel anytime.\n\nMost people start with the one-off and move up once the questions keep coming.",
+    "description": "One report, or the whole team"
+  },
+  {
+    "id": "agency-offer",
+    "icp": "agency",
+    "icp_label": "Marketing agency",
+    "angle": "offer",
+    "framework": "4U",
+    "template": "duo",
+    "headline": "🧪 Test us on one client: $259",
+    "primary": "You do not hand a new partner all forty accounts on day one. So do not.\n\nOne-off — $259. Pick your messiest client. We build their report in MS Fabric (Power BI), up to 5 data sources, unlimited revisions, 5–7 days. Show it to them and see what they say.\n\nSubscription — $1,990/mo. One white-label template that serves every client, refreshes itself, with row-level security so each account sees only its own data. Unlimited dashboards and revisions, 48h average delivery, pause anytime.\n\n14-day trial on the subscription, $0 due today.",
+    "description": "Then $1,990/mo for all of them"
+  },
+  {
+    "id": "ops-offer",
+    "icp": "ops",
+    "icp_label": "Manufacturing / distribution",
+    "angle": "offer",
+    "framework": "4U",
+    "template": "duo",
+    "headline": "📦 One report $259 · or a team $1,990/mo",
+    "primary": "Sometimes you need one number by Friday. Sometimes you need the reporting to stop being somebody's second job.\n\nOne-off — $259. One report or dashboard: OEE, stock cover, margin by SKU, whatever the board keeps asking for. Up to 5 data sources, unlimited revisions, 5–7 days.\n\nSubscription — $1,990/mo. ERP, WMS, CRM and the spreadsheets pulled into one live Power BI model on your own tenant. Unlimited dashboards, unlimited backlog, 48h average delivery. 14-day trial, $0 due today, pause anytime.\n\nNo hiring, no ramp, no holiday cover.",
+    "description": "5–7 days, or 48h on tap"
+  },
+  {
+    "id": "saas-offer",
+    "icp": "saas",
+    "icp_label": "SaaS / subscription",
+    "angle": "offer",
+    "framework": "4U",
+    "template": "duo",
+    "headline": "🚀 Try it for $259, not $90k",
+    "primary": "Your analyst is building the board deck again instead of shipping product.\n\nOne-off — $259. We build one report: MRR, churn, cohorts, net revenue retention — the slide that takes your team three days. Up to 5 data sources, unlimited revisions, 5–7 days, no subscription.\n\nSubscription — $1,990/mo. Stripe, the product database, HubSpot and the ad accounts in one live model on your Microsoft tenant, with row-level security. Unlimited dashboards and revisions, 48h average delivery.\n\n14-day trial, $0 due today. Pause or cancel anytime.",
+    "description": "Or the full team at $1,990/mo"
+  },
+  {
+    "id": "cfo-offer",
+    "icp": "cfo",
+    "icp_label": "CEO / CFO mid-market",
+    "angle": "offer",
+    "framework": "4U",
+    "template": "duo",
+    "headline": "💳 $259 to test. $1,990/mo to keep.",
+    "primary": "Approving a $30,000/mo BI function takes a quarter. Approving $259 takes a card.\n\nOne-off — $259, once. One report or dashboard in MS Fabric (Power BI), up to 5 data sources, unlimited revisions, 5–7 days. Judge the work before you commit to anything.\n\nSubscription — $1,990/mo. The same four roles an in-house team would cost you ~$30,000/mo for: unlimited dashboards, unlimited backlog, 48h average delivery, built on your own tenant so the model stays yours.\n\n14-day trial, $0 due today. Not convinced after a week? 75% back, no questions.",
+    "description": "No headcount request needed"
   }
 ]

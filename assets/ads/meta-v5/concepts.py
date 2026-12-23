@@ -7,6 +7,7 @@ Facts here must trace to .claude/skills/meta-media-buyer/references/offer.md
 
 TRIAL = "14-day trial, $0 due today"
 PRICE = "$1,990/mo"
+ONCE = "$259 one-off"
 PAUSE = "Pause anytime"
 
 ICPS = {
@@ -23,6 +24,7 @@ ANGLES = {
     "price": {"label": "Price",        "framework": "4U",   "template": "compare"},
     "own":   {"label": "Ownership",    "framework": "FAB",  "template": "device"},
     "speed": {"label": "Speed",        "framework": "AIDA", "template": "stat"},
+    "offer": {"label": "Two products", "framework": "4U",   "template": "duo"},
 }
 
 # --------------------------------------------------------------------------
@@ -434,9 +436,102 @@ CONCEPTS = [
         headline="\u26A1 Live numbers, not last Friday",
         description="Daily or real-time refresh",
     ),
+
+    # ------------------------------------------------- OFFER (two products)
+    dict(
+        id="ecom-offer", icp="ecom", angle="offer",
+        kicker="Two ways in",
+        image_hero="A team every month,\nor one report once.",
+        image_sub="Start with the one-off. Upgrade when the backlog grows.",
+        primary=(
+            "Two ways to work with us, and you do not have to guess which one you need.\n\n"
+            "One-off \u2014 $259, once. One report or dashboard: blended ROAS across Shopify, "
+            "Meta and Google, or whatever single question is costing you money right now. "
+            "Up to 5 data sources, unlimited revisions, 5\u20137 days, no subscription.\n\n"
+            "Subscription \u2014 $1,990/mo. A whole BI team on your Microsoft tenant: unlimited "
+            "dashboards, unlimited backlog, unlimited revisions, 48h average delivery. "
+            "14-day trial, $0 due today, pause or cancel anytime.\n\n"
+            "Most people start with the one-off and move up once the questions keep coming."
+        ),
+        headline="\U0001F9FE $259 once, or $1,990/mo",
+        description="One report, or the whole team",
+    ),
+    dict(
+        id="agency-offer", icp="agency", angle="offer",
+        kicker="Two ways in",
+        image_hero="One client report,\nor every client.",
+        image_sub="Test us on one account before you hand over the stack.",
+        primary=(
+            "You do not hand a new partner all forty accounts on day one. So do not.\n\n"
+            "One-off \u2014 $259. Pick your messiest client. We build their report in MS Fabric "
+            "(Power BI), up to 5 data sources, unlimited revisions, 5\u20137 days. Show it to them "
+            "and see what they say.\n\n"
+            "Subscription \u2014 $1,990/mo. One white-label template that serves every client, "
+            "refreshes itself, with row-level security so each account sees only its own data. "
+            "Unlimited dashboards and revisions, 48h average delivery, pause anytime.\n\n"
+            "14-day trial on the subscription, $0 due today."
+        ),
+        headline="\U0001F9EA Test us on one client: $259",
+        description="Then $1,990/mo for all of them",
+    ),
+    dict(
+        id="ops-offer", icp="ops", angle="offer",
+        kicker="Two ways in",
+        image_hero="One answer,\nor the whole floor.",
+        image_sub="A single report in a week. Or a BI team on tap.",
+        primary=(
+            "Sometimes you need one number by Friday. Sometimes you need the reporting to stop "
+            "being somebody's second job.\n\n"
+            "One-off \u2014 $259. One report or dashboard: OEE, stock cover, margin by SKU, "
+            "whatever the board keeps asking for. Up to 5 data sources, unlimited revisions, "
+            "5\u20137 days.\n\n"
+            "Subscription \u2014 $1,990/mo. ERP, WMS, CRM and the spreadsheets pulled into one "
+            "live Power BI model on your own tenant. Unlimited dashboards, unlimited backlog, "
+            "48h average delivery. 14-day trial, $0 due today, pause anytime.\n\n"
+            "No hiring, no ramp, no holiday cover."
+        ),
+        headline="\U0001F4E6 One report $259 \u00b7 or a team $1,990/mo",
+        description="5\u20137 days, or 48h on tap",
+    ),
+    dict(
+        id="saas-offer", icp="saas", angle="offer",
+        kicker="Two ways in",
+        image_hero="Prove it on one\nboard deck first.",
+        image_sub="$259 to see the work. $1,990/mo to stop doing it yourself.",
+        primary=(
+            "Your analyst is building the board deck again instead of shipping product.\n\n"
+            "One-off \u2014 $259. We build one report: MRR, churn, cohorts, net revenue "
+            "retention \u2014 the slide that takes your team three days. Up to 5 data sources, "
+            "unlimited revisions, 5\u20137 days, no subscription.\n\n"
+            "Subscription \u2014 $1,990/mo. Stripe, the product database, HubSpot and the ad "
+            "accounts in one live model on your Microsoft tenant, with row-level security. "
+            "Unlimited dashboards and revisions, 48h average delivery.\n\n"
+            "14-day trial, $0 due today. Pause or cancel anytime."
+        ),
+        headline="\U0001F680 Try it for $259, not $90k",
+        description="Or the full team at $1,990/mo",
+    ),
+    dict(
+        id="cfo-offer", icp="cfo", angle="offer",
+        kicker="Two ways in",
+        image_hero="$259 to test us.\n$1,990 to keep us.",
+        image_sub="No procurement cycle. No headcount request.",
+        primary=(
+            "Approving a $30,000/mo BI function takes a quarter. Approving $259 takes a card.\n\n"
+            "One-off \u2014 $259, once. One report or dashboard in MS Fabric (Power BI), up to 5 "
+            "data sources, unlimited revisions, 5\u20137 days. Judge the work before you commit "
+            "to anything.\n\n"
+            "Subscription \u2014 $1,990/mo. The same four roles an in-house team would cost you "
+            "~$30,000/mo for: unlimited dashboards, unlimited backlog, 48h average delivery, "
+            "built on your own tenant so the model stays yours.\n\n"
+            "14-day trial, $0 due today. Not convinced after a week? 75% back, no questions."
+        ),
+        headline="\U0001F4B3 $259 to test. $1,990/mo to keep.",
+        description="No headcount request needed",
+    ),
 ]
 
-assert len(CONCEPTS) == 25, len(CONCEPTS)
+assert len(CONCEPTS) == 30, len(CONCEPTS)
 for _c in CONCEPTS:
     _c["template"] = ANGLES[_c["angle"]]["template"]
     _c["framework"] = ANGLES[_c["angle"]]["framework"]

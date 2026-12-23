@@ -61,7 +61,7 @@ campaign uses. That is 2-4x cheaper per lead and roughly half the show rate.
 
 ## Creative rotation
 
-25 creatives cannot all run at once on $15/day — six active ads is already the
+30 creatives cannot all run at once on $15/day — six active ads is already the
 ceiling before each one starves. The rotation:
 
 | Week | Live | Rule |
@@ -71,8 +71,17 @@ ceiling before each one starves. The rotation:
 | 3 | Winners + 4 new | Same |
 | 4 | Scale | Winner gets its own ad set; raise budget 20%/day, no more |
 
-Round 1 deliberately covers all five ICPs and four of the five angles, so one
+Round 1 deliberately covers all five ICPs and five of the six angles, so one
 week tells you which ICP to go deep on.
+
+### The two products
+
+The `offer` angle carries both prices side by side: the **BI team subscription**
+at $1,990/mo (list $2,995, 14-day trial, $0 due today, pause anytime) and the
+**one-off task** at $259 (list $390, one report or dashboard, 5-7 days, up to 5
+data sources, no subscription). It is the lowest-friction entry in the pack --
+$259 clears on a card where $1,990/mo needs a conversation -- so it belongs in
+round 1 and, on past form, should carry the cheapest cost per lead.
 
 | # | Ad | ICP | Angle |
 |---|---|---|---|
@@ -81,7 +90,7 @@ week tells you which ICP to go deep on.
 | 3 | `cfo-price` | CFO / finance lead | price |
 | 4 | `ops-proof` | Ops / COO | proof |
 | 5 | `saas-own` | SaaS founder | ownership |
-| 6 | `ecom-speed` | E-commerce owner | speed |
+| 6 | `cfo-offer` | CFO / finance lead | two products |
 
 ---
 

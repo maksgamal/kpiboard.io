@@ -1,12 +1,15 @@
-# KPI-BOARD | Meta | EU | $15/day — ad copy
+# KPI-BOARD | Meta | EU | $15/day - ad copy
 
-## Round 1 — the six ads that go live first
+30 creatives: 5 ICPs x 6 angles. Every claim traces to
+`.claude/skills/meta-media-buyer/references/offer.md`.
 
-### 1. `ecom-pain` — E-commerce / D2C / pain / PAS
+## Round 1 - the six ads that go live first
+
+### 1. `ecom-pain` - E-commerce / D2C / pain / PAS
 
 - **Headline:** 📊 3 tools, 3 revenue numbers  _(28 chars)_
 - **Description:** One number you can trust  _(24 chars)_
-- **Image:** `ecom-pain-4x5.jpg` (feed) · `ecom-pain-9x16.jpg` (stories/reels) · `ecom-pain-1x1.jpg`
+- **Image:** `ecom-pain-4x5.jpg` (feed) / `ecom-pain-9x16.jpg` (stories, reels) / `ecom-pain-1x1.jpg`
 
 **Primary text**
 
@@ -20,11 +23,11 @@ We connect Shopify, Meta, Google Ads, your CRM and your stock into one live Powe
 A full BI team — not a freelancer — for $1,990/mo. 14-day trial, $0 due today. Pause anytime.
 ```
 
-### 2. `agency-pain` — Marketing agency / pain / PAS
+### 2. `agency-pain` - Marketing agency / pain / PAS
 
 - **Headline:** ⏱️ Reporting week costs 60 hours  _(32 chars)_
 - **Description:** Automate it. Keep the margin.  _(29 chars)_
-- **Image:** `agency-pain-4x5.jpg` (feed) · `agency-pain-9x16.jpg` (stories/reels) · `agency-pain-1x1.jpg`
+- **Image:** `agency-pain-4x5.jpg` (feed) / `agency-pain-9x16.jpg` (stories, reels) / `agency-pain-1x1.jpg`
 
 **Primary text**
 
@@ -38,11 +41,11 @@ We build one Power BI template that serves every client, refreshes itself, and u
 $1,990/mo for the whole BI team. 14-day trial, $0 due today.
 ```
 
-### 3. `cfo-price` — CEO / CFO mid-market / price / 4U
+### 3. `cfo-price` - CEO / CFO mid-market / price / 4U
 
 - **Headline:** 💸 $30,000/mo in-house. $1,990 here.  _(35 chars)_
 - **Description:** ~93% less, same team  _(20 chars)_
-- **Image:** `cfo-price-4x5.jpg` (feed) · `cfo-price-9x16.jpg` (stories/reels) · `cfo-price-1x1.jpg`
+- **Image:** `cfo-price-4x5.jpg` (feed) / `cfo-price-9x16.jpg` (stories, reels) / `cfo-price-1x1.jpg`
 
 **Primary text**
 
@@ -54,11 +57,11 @@ The same capability on subscription is $1,990/mo, or $23,880 a year. Roughly $33
 14-day trial, $0 due today. Pause anytime — no twelve-month contract.
 ```
 
-### 4. `ops-proof` — Manufacturing / distribution / proof / BAB
+### 4. `ops-proof` - Manufacturing / distribution / proof / BAB
 
 - **Headline:** 📊 Margin by SKU, not by vibes  _(29 chars)_
 - **Description:** ERP + finance in one model  _(26 chars)_
-- **Image:** `ops-proof-4x5.jpg` (feed) · `ops-proof-9x16.jpg` (stories/reels) · `ops-proof-1x1.jpg`
+- **Image:** `ops-proof-4x5.jpg` (feed) / `ops-proof-9x16.jpg` (stories, reels) / `ops-proof-1x1.jpg`
 
 **Primary text**
 
@@ -70,11 +73,11 @@ After: one semantic model in Microsoft Fabric joining ERP, warehouse, finance an
 Built on your tenant. $1,990/mo. 14-day trial, $0 due today.
 ```
 
-### 5. `saas-own` — SaaS / subscription / own / FAB
+### 5. `saas-own` - SaaS / subscription / own / FAB
 
 - **Headline:** 🔒 Stripe + product + CRM, one model  _(35 chars)_
 - **Description:** You keep the model  _(18 chars)_
-- **Image:** `saas-own-4x5.jpg` (feed) · `saas-own-9x16.jpg` (stories/reels) · `saas-own-1x1.jpg`
+- **Image:** `saas-own-4x5.jpg` (feed) / `saas-own-9x16.jpg` (stories, reels) / `saas-own-1x1.jpg`
 
 **Primary text**
 
@@ -86,25 +89,27 @@ No SaaS middleman holding the model hostage. Role-based access and row-level sec
 $1,990/mo. 14-day trial, $0 due today. Pause anytime.
 ```
 
-### 6. `ecom-speed` — E-commerce / D2C / speed / AIDA
+### 6. `cfo-offer` - CEO / CFO mid-market / offer / 4U
 
-- **Headline:** ⚡ Dashboards in days, not months  _(32 chars)_
-- **Description:** 48h average turnaround  _(22 chars)_
-- **Image:** `ecom-speed-4x5.jpg` (feed) · `ecom-speed-9x16.jpg` (stories/reels) · `ecom-speed-1x1.jpg`
+- **Headline:** 💳 $259 to test. $1,990/mo to keep.  _(34 chars)_
+- **Description:** No headcount request needed  _(27 chars)_
+- **Image:** `cfo-offer-4x5.jpg` (feed) / `cfo-offer-9x16.jpg` (stories, reels) / `cfo-offer-1x1.jpg`
 
 **Primary text**
 
 ```
-You do not have three months to wait for analytics. Peak season does not wait.
+Approving a $30,000/mo BI function takes a quarter. Approving $259 takes a card.
 
-Average turnaround on a request is 48 hours. Simple updates and fixes in 2–3 days. A full dashboard or Fabric build in 1–2 weeks. Unlimited revisions until you sign it off.
+One-off — $259, once. One report or dashboard in MS Fabric (Power BI), up to 5 data sources, unlimited revisions, 5–7 days. Judge the work before you commit to anything.
 
-A dedicated BI team at $1,990/mo. 14-day trial, $0 due today.
+Subscription — $1,990/mo. The same four roles an in-house team would cost you ~$30,000/mo for: unlimited dashboards, unlimited backlog, 48h average delivery, built on your own tenant so the model stays yours.
+
+14-day trial, $0 due today. Not convinced after a week? 75% back, no questions.
 ```
 
 ---
 
-## Full matrix — 25 creatives, 5 ICPs x 5 angles
+## Full matrix - 30 creatives
 
 | # | id | ICP | Angle | Framework | Headline |
 |---|---|---|---|---|---|
@@ -133,3 +138,8 @@ A dedicated BI team at $1,990/mo. 14-day trial, $0 due today.
 | 23 | `cfo-price` | CEO / CFO mid-market | price | 4U | 💸 $30,000/mo in-house. $1,990 here. |
 | 24 | `cfo-own` | CEO / CFO mid-market | own | FAB | 🔒 You own the model. Not us. |
 | 25 | `cfo-speed` | CEO / CFO mid-market | speed | AIDA | ⚡ Live numbers, not last Friday |
+| 26 | `ecom-offer` | E-commerce / D2C | offer | 4U | 🧾 $259 once, or $1,990/mo |
+| 27 | `agency-offer` | Marketing agency | offer | 4U | 🧪 Test us on one client: $259 |
+| 28 | `ops-offer` | Manufacturing / distribution | offer | 4U | 📦 One report $259 · or a team $1,990/mo |
+| 29 | `saas-offer` | SaaS / subscription | offer | 4U | 🚀 Try it for $259, not $90k |
+| 30 | `cfo-offer` | CEO / CFO mid-market | offer | 4U | 💳 $259 to test. $1,990/mo to keep. |

@@ -213,6 +213,25 @@ main{{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 .stat{{font-weight:800;font-size:23vw;line-height:.86;letter-spacing:-.06em;color:var(--accent)}}
 .stat-hero{{font-size:5.6vw;font-weight:700;opacity:.92}}
 
+/* ---- duo (two products) ---- */
+.cards.duo .card{{gap:.75vw}}
+.card.plan{{background:{INK};color:#fff;border:.3vw solid var(--accent)}}
+.card.once{{background:rgba(10,14,19,.055);border:1px solid rgba(10,14,19,.14)}}
+.ad.dark .card.once{{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}}
+.card .was{{font-size:2vw;font-weight:600;opacity:.45;text-decoration:line-through;
+           text-decoration-thickness:.1vw;margin-bottom:-.3vw}}
+.card.plan .big{{color:var(--accent)}}
+.cards.duo .big{{font-size:5vw}}
+.cards.duo .big em{{font-style:normal;font-size:2.1vw;font-weight:700;opacity:.65;
+                   letter-spacing:0;margin-left:.15em}}
+.cards.duo .per{{font-size:1.6vw;font-weight:600;opacity:.6;margin-top:0}}
+.cards.duo li{{font-size:1.62vw;opacity:.82}}
+.card.plan li::before{{background:var(--accent);opacity:1}}
+.duo-hero{{font-size:6vw}}
+.tall .duo-hero{{font-size:7vw}}
+.tall .cards.duo .big{{font-size:5.6vw}}
+.tall .cards.duo li{{font-size:1.9vw}}
+
 /* ---- 9:16 scale-up ---- */
 .tall main{{gap:3.6vw}}
 .tall .hero{{font-size:9.6vw}}
@@ -254,6 +273,12 @@ def brand_row() -> str:
 
 
 def cta_row(variant: str = "trial") -> str:
+    if variant == "duo":
+        return """
+<footer class="cta">
+  <span class="pill">Pick your lane</span>
+  <span class="terms">$1,990/mo &middot; $0 due today &middot; pause anytime<br>or $259 once, no subscription</span>
+</footer>"""
     label = "Start 14-day trial" if variant == "trial" else "See how it works"
     return f"""
 <footer class="cta">
@@ -399,12 +424,55 @@ def tpl_stat(c, fmt) -> str:
 </div>"""
 
 
+def tpl_duo(c, fmt) -> str:
+    return f"""<div class="ad paper">
+{brand_row()}
+<main>
+  <div>
+    <span class="kicker">{c['kicker']}</span>
+    <h1 class="hero duo-hero" style="margin-top:1.6vw">{c['image_hero']}</h1>
+  </div>
+  <div class="cards duo">
+    <div class="card plan">
+      <h4>BI team subscription</h4>
+      <div class="was">$2,995</div>
+      <div class="big">$1,990<em>/mo</em></div>
+      <div class="per">14-day trial &middot; $0 due today</div>
+      <ul>
+        <li>Unlimited dashboards</li>
+        <li>Unlimited backlog, one active request</li>
+        <li>Unlimited revisions, sources, users</li>
+        <li>48h average delivery</li>
+        <li>Pause or cancel anytime</li>
+      </ul>
+    </div>
+    <div class="card once">
+      <h4>One-off task</h4>
+      <div class="was">$390</div>
+      <div class="big">$259<em> once</em></div>
+      <div class="per">One time &middot; no subscription</div>
+      <ul>
+        <li>1 report or dashboard</li>
+        <li>Typical 5&ndash;7 day delivery</li>
+        <li>Unlimited revisions</li>
+        <li>Up to 5 data sources</li>
+        <li>No monthly commitment</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub" style="max-width:100%">{c['image_sub']}</p>
+</main>
+{cta_row("duo")}
+</div>"""
+
+
 TEMPLATES = {
     "quote": tpl_quote,
     "split": tpl_split,
     "compare": tpl_compare,
     "device": tpl_device,
     "stat": tpl_stat,
+    "duo": tpl_duo,
 }
 
 FIT_JS = """
