@@ -135,3 +135,141 @@
     padding-right: 0;
   }
 }
+
+/* Lucide icons (metricmap / ExitFounder set) on yellow discs */
+.kpi-lucide,
+svg.lucide.kpi-lucide,
+i[data-lucide] {
+  display: block;
+  width: 1em;
+  height: 1em;
+  color: #111;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.hero_cards-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ffca3a;
+  color: #111;
+}
+.hero_cards-icon .kpi-lucide,
+.hero_cards-icon svg.lucide {
+  width: 22px;
+  height: 22px;
+}
+
+.services_card-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+  background: #ffca3a;
+  color: #111;
+}
+.services_card-icon .kpi-lucide,
+.services_card-icon svg.lucide {
+  width: 28px;
+  height: 28px;
+}
+
+.challenges_card .challenges_icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: #ffca3a;
+  color: #111;
+}
+.challenges_card .challenges_icon .kpi-lucide,
+.challenges_card .challenges_icon svg.lucide {
+  width: 32px;
+  height: 32px;
+}
+
+.challenge_card-block .challenges_icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 8px;
+  border-radius: 14px;
+  background: #ffca3a;
+  color: #111;
+}
+.challenge_card-block .challenges_icon .kpi-lucide,
+.challenge_card-block .challenges_icon svg.lucide {
+  width: 26px;
+  height: 26px;
+}
+
+.needs_card-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #ffca3a;
+  color: #111;
+}
+.needs_card-icon .kpi-lucide,
+.needs_card-icon svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+
+.solutions-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  background: #ffca3a;
+  color: #111;
+}
+.solutions-icon .kpi-lucide,
+.solutions-icon svg.lucide {
+  width: 32px;
+  height: 32px;
+}
+
+.code-embed-4 {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+}
+.code-embed-4 .kpi-lucide,
+.code-embed-4 svg.lucide {
+  width: 40px;
+  height: 40px;
+}
+
+.pricing-info-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+}
+.pricing-info-icon .kpi-lucide,
+.pricing-info-icon svg.lucide {
+  width: 22px;
+  height: 22px;
+}
