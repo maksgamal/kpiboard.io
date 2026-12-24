@@ -143,3 +143,18 @@
     overflow: hidden;
   }
 }
+
+/* Hero Cal.com link: global `a` is white, so it disappears on the light hero */
+.hero_sub-headings a[href="#calc.com"] {
+  color: #111;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #ffca3a;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.hero_sub-headings a[href="#calc.com"]:hover {
+  color: #111;
+  text-decoration-color: #e6b020;
+}
