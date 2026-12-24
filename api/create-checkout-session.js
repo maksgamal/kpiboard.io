@@ -16,6 +16,7 @@ function getStripe() {
 
 // Plan names mapping
 const PLAN_NAMES = {
+  'club': 'Monthly Club',
   'basic': 'Basic',
   'pro': 'Pro',
   'advanced': 'Advanced',
@@ -73,8 +74,10 @@ module.exports = async (req, res) => {
   }
 
   const priceKey = `${plan}-${billingCycle}`;
-  const priceId = STRIPE_PRICE_IDS[priceKey];
-  const amount = PRICE_MAP[priceKey];
+  const priceId =
+    STRIPE_PRICE_IDS[priceKey] ||
+    (plan === 'club' ? STRIPE_PRICE_IDS['club-monthly'] : '');
+  const amount = PRICE_MAP[priceKey] || (plan === 'club' ? PRICE_MAP['club-monthly'] : undefined);
 
   if (!amount && !priceId) {
     return res.status(400).json({ error: 'Invalid plan or billing cycle' });
@@ -149,6 +152,9 @@ module.exports = async (req, res) => {
         ...(promotionCode ? { promotionCode: promotionCode } : {}),
       },
     };
+    if (plan === 'club' || priceKey === 'club-monthly' || priceKey === 'basic-monthly') {
+      sessionOptions.subscription_data = { trial_period_days: 14 };
+    }
 
     if (discounts.length > 0) {
       sessionOptions.discounts = discounts;

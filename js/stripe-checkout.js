@@ -1,5 +1,4 @@
-// Stripe Checkout Integration for KPI BOARD Subscription
-// Offer: -30% for 2 slots using promo code KPIBOARD34
+// Stripe Checkout Integration for KPI BOARD Subscription ($1,990/mo)
 (function() {
   const checkoutButton = document.getElementById('stripe-checkout-btn');
   if (!checkoutButton) {
@@ -12,15 +11,12 @@
     return;
   }
 
-  const PROMO_CODE = 'KPIBOARD34';
-
-  // This card ("Monthly Club") maps to the "basic" monthly subscription in our Stripe backend.
-  const STRIPE_PLAN = 'basic';
+  const STRIPE_PLAN = 'club';
   const STRIPE_BILLING_CYCLE = 'monthly';
 
   const STRIPE_PUBLISHABLE_KEY =
     window.STRIPE_PUBLISHABLE_KEY ||
-    'pk_live_51SRstvIjrSulcnnC6b9JAPyxUiE8dWPJTjgYbBOwhok9yTl5SQQKdXXMKoX7EGVEMsMyFEAHfGTVsm0CBTgDjjd700V0vcujQP';
+    'pk_live_51Uq8hP4fMjfkQFgt595t2DrNqbR9SNHINTa4h1LYsbn1CqFAxwjkxuFfZOzf3HT3P1CQg9IF5cu3SlILrgP1Dr2900Go8aWPOJ';
 
   const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
   checkoutButton.setAttribute('data-stripe-type', 'checkout-session');
@@ -58,7 +54,6 @@
         body: JSON.stringify({
           plan: STRIPE_PLAN,
           billingCycle: STRIPE_BILLING_CYCLE,
-          promotionCode: PROMO_CODE,
         }),
       });
 
