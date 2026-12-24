@@ -126,9 +126,9 @@ CONCEPTS = [
             "Reporting week. Someone on your team exports Meta, Google Ads, GA4 and the CRM into "
             "a template, forty times, and bills none of it.\n\n"
             "Then a client finds the error before you do.\n\n"
-            "We build one Power BI template that serves every client, refreshes itself, and uses "
-            "row-level security so each account sees only its own data. White-label, on your "
-            "tenant.\n\n"
+            "We build the reporting once, in your own Power BI tenant. Fabric pipelines refresh "
+            "it, row-level security walls every account off, and it carries your brand, not "
+            "ours.\n\n"
             f"{PRICE} for the whole BI team. {TRIAL}."
         ),
         headline="\u23F1\uFE0F Reporting week costs 60 hours",
@@ -137,17 +137,17 @@ CONCEPTS = [
     dict(
         id="agency-proof", icp="agency", angle="proof",
         kicker="Before / after",
-        image_hero="One template.\nEvery client.",
-        image_sub="Row-level security, white-labelled",
+        image_hero="Built by hand.\nOr built once.",
+        image_sub="Pipelines refresh it. RLS keeps clients apart.",
         primary=(
             "Before: 40 decks assembled by hand, late, and inconsistent between account managers.\n\n"
-            "After: one Power BI model, one template, every client \u2014 refreshed automatically, "
-            "white-labelled, with RLS so each client sees only their rows.\n\n"
+            "After: the reporting is built once in Power BI and refreshed by Fabric pipelines. "
+            "Row-level security means each client sees only their own rows.\n\n"
             "Looker Studio breaks at fifteen clients. Fabric does not.\n\n"
             f"{PRICE}. Unlimited dashboards and revisions. {TRIAL}."
         ),
-        headline="\U0001F4C8 One template. Every client.",
-        description="White-label, auto-refreshed",
+        headline="\U0001F4C8 Built once, refreshed by itself",
+        description="Not rebuilt every month",
     ),
     dict(
         id="agency-price", icp="agency", angle="price",
@@ -166,7 +166,7 @@ CONCEPTS = [
     ),
     dict(
         id="agency-own", icp="agency", angle="own",
-        kicker="White-label",
+        kicker="Your tenant",
         image_hero="Your tenant.\nYour logo.",
         image_sub="Clients never see a third party",
         primary=(
@@ -176,7 +176,7 @@ CONCEPTS = [
             "and the reports \u2014 if you stop the subscription, none of it goes dark.\n\n"
             f"{PRICE}. {TRIAL}. {PAUSE}."
         ),
-        headline="\U0001F512 White-label. Your tenant. RLS.",
+        headline="\U0001F512 Your tenant. Your brand. RLS.",
         description="You own the model",
     ),
     dict(
@@ -466,8 +466,9 @@ CONCEPTS = [
             "One-off \u2014 $259. Pick your messiest client. We build their report in MS Fabric "
             "(Power BI), up to 5 data sources, unlimited revisions, 5\u20137 days. Show it to them "
             "and see what they say.\n\n"
-            "Subscription \u2014 $1,990/mo. One white-label template that serves every client, "
-            "refreshes itself, with row-level security so each account sees only its own data. "
+            "Subscription \u2014 $1,990/mo. The reporting for every client, built once in your "
+            "own tenant and refreshed by Fabric pipelines, with row-level security so each "
+            "account sees only its own data. "
             "Unlimited dashboards and revisions, 48h average delivery, pause anytime.\n\n"
             "14-day trial on the subscription, $0 due today."
         ),

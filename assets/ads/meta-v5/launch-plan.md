@@ -102,10 +102,13 @@ nobody scrolling has asked yet. Every creative here leads with the pain in type
 large enough to read at thumbnail size, and the dashboard shows up only after
 the click.
 
-The texture under the headline -- scattered sticky notes and half-finished
-report cards -- is drawn in CSS from a per-concept seed, not photographed and
-not generated. It carries the feeling of the mess without competing with the
-words, and it re-renders identically every time.
+The texture under the headline is a drift of tilted spreadsheets -- green tab
+bar, grey header row, a few cells gone red -- drawn in CSS from a per-concept
+seed, not photographed and not generated. The spreadsheet is the thing every
+one of these headlines is arguing with, so it is the right texture: it carries
+the mess without competing with the words, and it re-renders identically every
+time. The pieces sit on a jittered grid rather than a free scatter, so no
+corner of the band is ever left bare.
 
 Templates:
 

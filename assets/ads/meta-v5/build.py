@@ -42,41 +42,47 @@ def furl(p: Path) -> str:
 
 # --------------------------------------------------------------------------- art
 
-_NOTE_COLOURS = ["#FFC83D", "#FFD97A", "#F2456A", "#0ED8A5", "#8B6CFF", "#5AC8FA"]
-
-
-def art_band(seed: str, density: int = 24) -> str:
-    """A wall of tilted sticky notes and report cards, drawn in CSS.
+def art_band(seed: str, density: int = 20) -> str:
+    """A drift of tilted spreadsheets, drawn in CSS.
 
     Deterministic per concept, so a re-render is stable. This is what replaces
-    the dashboard screenshot: texture that reads as "the mess", never a product
-    shot competing with the headline.
+    the dashboard screenshot: the thing the headline is arguing with, as
+    texture - never a product shot competing with the words.
     """
     rnd = random.Random(seed)
+    cols = 5
+    rows = -(-density // cols)          # ceil
+    slots = [(c, r) for r in range(rows) for c in range(cols)]
+    if len(slots) > density:            # drop spares at random, never a whole corner
+        slots = rnd.sample(slots, density)
+    rnd.shuffle(slots)                  # jitter the stacking order, not the cover
     out = []
-    for _ in range(density):
-        x = rnd.uniform(-6, 98)
-        y = rnd.uniform(-4, 80)
-        rot = rnd.uniform(-13, 13)
-        if rnd.random() < 0.58:
-            side = rnd.uniform(9, 15.5)
-            col = rnd.choice(_NOTE_COLOURS)
-            out.append(
-                f'<b style="left:{x:.1f}%;top:{y:.1f}%;width:{side:.1f}vw;'
-                f'height:{side * rnd.uniform(.86, 1.04):.1f}vw;background:{col};'
-                f'transform:rotate({rot:.1f}deg)"></b>'
-            )
-        else:
-            w = rnd.uniform(13, 22)
-            h = w * rnd.uniform(.56, .78)
-            bars = "".join(
-                f'<s style="width:{rnd.uniform(28, 96):.0f}%"></s>'
-                for _ in range(rnd.randint(3, 5))
-            )
-            out.append(
-                f'<b class="card" style="left:{x:.1f}%;top:{y:.1f}%;width:{w:.1f}vw;'
-                f'height:{h:.1f}vw;transform:rotate({rot:.1f}deg)">{bars}</b>'
-            )
+    for col, row in slots:
+        # a jittered grid, so the band has no holes and no clumps
+        x = -10 + col * (112 / cols) + rnd.uniform(-4.5, 4.5)
+        y = -8 + row * (92 / rows) + rnd.uniform(-4, 4)
+        rot = rnd.uniform(-12, 12)
+        w = rnd.uniform(14, 27)
+        h = w * rnd.uniform(.60, .82)
+        gc = rnd.randint(4, 6)
+        gr = rnd.randint(4, 6)
+        cells = []
+        for r in range(gr):
+            for c in range(gc):
+                if r == 0 or c == 0:
+                    cells.append('<u class="h"></u>')
+                elif rnd.random() < .09:
+                    cells.append('<u class="e"><s></s></u>')
+                elif rnd.random() < .58:
+                    cells.append(f'<u><s style="width:{rnd.uniform(36, 88):.0f}%"></s></u>')
+                else:
+                    cells.append("<u></u>")
+        out.append(
+            f'<b style="left:{x:.1f}%;top:{y:.1f}%;width:{w:.1f}vw;'
+            f'height:{h:.1f}vw;transform:rotate({rot:.1f}deg)"><i></i>'
+            f'<div class="grid" style="grid-template-columns:repeat({gc},1fr);'
+            f'grid-template-rows:repeat({gr},1fr)">{"".join(cells)}</div></b>'
+        )
     return '<div class="art">' + "".join(out) + "</div>"
 
 
@@ -281,19 +287,31 @@ main{{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
 
 /* the textured band that replaces the screenshot */
 .art{{position:absolute;left:0;right:0;bottom:0;height:{art_h};z-index:1;overflow:hidden}}
-.art b{{position:absolute;display:block;border-radius:.7vw;
-       box-shadow:0 1.4vw 3.4vw rgba(0,0,0,.30)}}
-.art b.card{{background:#fff;padding:.9vw;display:flex;flex-direction:column;
-            justify-content:flex-end;gap:.5vw}}
-.art b.card s{{display:block;height:.46vw;border-radius:.3vw;background:#B4C0D0;
-              text-decoration:none}}
+.art b{{position:absolute;display:flex;flex-direction:column;background:#fff;
+       border-radius:.55vw;overflow:hidden;box-shadow:0 1.4vw 3.4vw rgba(0,0,0,.34)}}
+.art b i{{flex:0 0 1.5vw;background:#0F9D58}}
+.art .grid{{flex:1;display:grid}}
+.art .grid u{{border-right:1px solid #E3E8ED;border-bottom:1px solid #E3E8ED;
+             display:flex;align-items:center;padding:0 .22vw;text-decoration:none}}
+.art .grid u.h{{background:#EDF1F5}}
+.art .grid u.e{{background:#FBDCDC}}
+.art .grid s{{display:block;width:62%;height:.24vw;border-radius:.2vw;
+             background:#A9B5C3;text-decoration:none}}
+.art .grid u.e s{{width:70%;background:#D93B33}}
 .art::after{{content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to bottom,{INK} 0%,rgba(10,14,19,.16) 28%,
              rgba(10,14,19,.55) 62%,rgba(10,14,19,.93) 86%,{INK} 100%)}}
 .ad.paper .art::after{{background:linear-gradient(to bottom,{PAPER} 0%,
-  rgba(246,243,234,.34) 26%,rgba(246,243,234,.78) 76%,{PAPER} 100%)}}
-.ad.paper .art b{{box-shadow:0 1.2vw 3vw rgba(10,14,19,.13)}}
-.ad.paper .art b.card s{{background:#9AA7B8}}
+  rgba(246,243,234,.14) 20%,rgba(246,243,234,.52) 66%,
+  rgba(246,243,234,.9) 88%,{PAPER} 100%)}}
+.ad.paper .art b{{box-shadow:0 1vw 2.6vw rgba(10,14,19,.20)}}
+.ad.paper .art .grid u{{border-color:#D3DAE2}}
+/* 9:16 puts the CTA far above the frame bottom - fade the band out before it */
+.tall .art::after{{background:linear-gradient(to bottom,{INK} 0%,rgba(10,14,19,.14) 20%,
+  rgba(10,14,19,.50) 42%,rgba(10,14,19,.95) 60%,{INK} 70%)}}
+.tall.paper .art::after{{background:linear-gradient(to bottom,{PAPER} 0%,
+  rgba(246,243,234,.12) 20%,rgba(246,243,234,.48) 42%,
+  rgba(246,243,234,.95) 60%,{PAPER} 70%)}}
 
 .poster .chips{{position:relative;z-index:3;margin-top:.6vw}}
 .poster .stat{{font-size:26vw;line-height:.84}}
@@ -391,7 +409,7 @@ def tpl_quote(c, fmt) -> str:
 def tpl_split(c, fmt) -> str:
     """Before / after, told in words rather than two screenshots."""
     return f"""<div class="ad paper poster band">
-{art_band(c['id'], density=28)}
+{art_band(c['id'], density=24)}
 {brand_row()}
 <main>
   <span class="kicker">{c['kicker']}</span>
@@ -461,7 +479,7 @@ def tpl_stat(c, fmt) -> str:
     """Speed. One number, big enough to stop a thumb."""
     return f"""<div class="ad dark poster band">
 <div class="glow"></div>
-{art_band(c['id'], density=14)}
+{art_band(c['id'], density=15)}
 {brand_row()}
 <main>
   <span class="kicker">{c['kicker']}</span>

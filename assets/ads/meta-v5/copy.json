@@ -62,7 +62,7 @@
     "framework": "PAS",
     "template": "quote",
     "headline": "⏱️ Reporting week costs 60 hours",
-    "primary": "Reporting week. Someone on your team exports Meta, Google Ads, GA4 and the CRM into a template, forty times, and bills none of it.\n\nThen a client finds the error before you do.\n\nWe build one Power BI template that serves every client, refreshes itself, and uses row-level security so each account sees only its own data. White-label, on your tenant.\n\n$1,990/mo for the whole BI team. 14-day trial, $0 due today.",
+    "primary": "Reporting week. Someone on your team exports Meta, Google Ads, GA4 and the CRM into a template, forty times, and bills none of it.\n\nThen a client finds the error before you do.\n\nWe build the reporting once, in your own Power BI tenant. Fabric pipelines refresh it, row-level security walls every account off, and it carries your brand, not ours.\n\n$1,990/mo for the whole BI team. 14-day trial, $0 due today.",
     "description": "Automate it. Keep the margin."
   },
   {
@@ -72,9 +72,9 @@
     "angle": "proof",
     "framework": "BAB",
     "template": "split",
-    "headline": "📈 One template. Every client.",
-    "primary": "Before: 40 decks assembled by hand, late, and inconsistent between account managers.\n\nAfter: one Power BI model, one template, every client — refreshed automatically, white-labelled, with RLS so each client sees only their rows.\n\nLooker Studio breaks at fifteen clients. Fabric does not.\n\n$1,990/mo. Unlimited dashboards and revisions. 14-day trial, $0 due today.",
-    "description": "White-label, auto-refreshed"
+    "headline": "📈 Built once, refreshed by itself",
+    "primary": "Before: 40 decks assembled by hand, late, and inconsistent between account managers.\n\nAfter: the reporting is built once in Power BI and refreshed by Fabric pipelines. Row-level security means each client sees only their own rows.\n\nLooker Studio breaks at fifteen clients. Fabric does not.\n\n$1,990/mo. Unlimited dashboards and revisions. 14-day trial, $0 due today.",
+    "description": "Not rebuilt every month"
   },
   {
     "id": "agency-price",
@@ -94,7 +94,7 @@
     "angle": "own",
     "framework": "FAB",
     "template": "device",
-    "headline": "🔒 White-label. Your tenant. RLS.",
+    "headline": "🔒 Your tenant. Your brand. RLS.",
     "primary": "Everything is built in your Microsoft tenant, under your brand. Your clients log into your workspace, see your logo, and never meet a third-party vendor.\n\nRow-level security keeps every account walled off. You own the model, the pipelines and the reports — if you stop the subscription, none of it goes dark.\n\n$1,990/mo. 14-day trial, $0 due today. Pause anytime.",
     "description": "You own the model"
   },
@@ -293,7 +293,7 @@
     "framework": "4U",
     "template": "duo",
     "headline": "🧪 Test us on one client: $259",
-    "primary": "You do not hand a new partner all forty accounts on day one. So do not.\n\nOne-off — $259. Pick your messiest client. We build their report in MS Fabric (Power BI), up to 5 data sources, unlimited revisions, 5–7 days. Show it to them and see what they say.\n\nSubscription — $1,990/mo. One white-label template that serves every client, refreshes itself, with row-level security so each account sees only its own data. Unlimited dashboards and revisions, 48h average delivery, pause anytime.\n\n14-day trial on the subscription, $0 due today.",
+    "primary": "You do not hand a new partner all forty accounts on day one. So do not.\n\nOne-off — $259. Pick your messiest client. We build their report in MS Fabric (Power BI), up to 5 data sources, unlimited revisions, 5–7 days. Show it to them and see what they say.\n\nSubscription — $1,990/mo. The reporting for every client, built once in your own tenant and refreshed by Fabric pipelines, with row-level security so each account sees only its own data. Unlimited dashboards and revisions, 48h average delivery, pause anytime.\n\n14-day trial on the subscription, $0 due today.",
     "description": "Then $1,990/mo for all of them"
   },
   {

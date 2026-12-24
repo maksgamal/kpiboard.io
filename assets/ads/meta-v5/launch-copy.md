@@ -36,7 +36,7 @@ Reporting week. Someone on your team exports Meta, Google Ads, GA4 and the CRM i
 
 Then a client finds the error before you do.
 
-We build one Power BI template that serves every client, refreshes itself, and uses row-level security so each account sees only its own data. White-label, on your tenant.
+We build the reporting once, in your own Power BI tenant. Fabric pipelines refresh it, row-level security walls every account off, and it carries your brand, not ours.
 
 $1,990/mo for the whole BI team. 14-day trial, $0 due today.
 ```
@@ -119,9 +119,9 @@ Subscription — $1,990/mo. The same four roles an in-house team would cost you 
 | 4 | `ecom-own` | E-commerce / D2C | own | FAB | 🔒 Your data stays on your tenant |
 | 5 | `ecom-speed` | E-commerce / D2C | speed | AIDA | ⚡ Dashboards in days, not months |
 | 6 | `agency-pain` | Marketing agency | pain | PAS | ⏱️ Reporting week costs 60 hours |
-| 7 | `agency-proof` | Marketing agency | proof | BAB | 📈 One template. Every client. |
+| 7 | `agency-proof` | Marketing agency | proof | BAB | 📈 Built once, refreshed by itself |
 | 8 | `agency-price` | Marketing agency | price | 4U | 💸 $1,990/mo for the whole team |
-| 9 | `agency-own` | Marketing agency | own | FAB | 🔒 White-label. Your tenant. RLS. |
+| 9 | `agency-own` | Marketing agency | own | FAB | 🔒 Your tenant. Your brand. RLS. |
 | 10 | `agency-speed` | Marketing agency | speed | AIDA | ⚡ Client dashboards in 48 hours |
 | 11 | `ops-pain` | Manufacturing / distribution | pain | PAS | 🧩 Your ERP has it. Nobody reads it. |
 | 12 | `ops-proof` | Manufacturing / distribution | proof | BAB | 📊 Margin by SKU, not by vibes |
