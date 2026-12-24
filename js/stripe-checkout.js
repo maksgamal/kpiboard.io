@@ -1,5 +1,28 @@
 // Stripe Checkout Integration for KPI BOARD Subscription ($1,990/mo)
 (function() {
+  const EUROZONE = {
+    AT: 1, BE: 1, CY: 1, DE: 1, EE: 1, ES: 1, FI: 1, FR: 1, GR: 1, HR: 1,
+    IE: 1, IT: 1, LT: 1, LU: 1, LV: 1, MT: 1, NL: 1, PT: 1, SI: 1, SK: 1,
+  };
+  const EURO_TZ = /Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Brussels|Busingen|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Monaco|Paris|Rome|San_Marino|Tallinn|Vatican|Vienna|Vilnius)/;
+  const inEurozone = () => {
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+    if (EURO_TZ.test(tz)) return true;
+    const langs = [navigator.language].concat(navigator.languages || []);
+    for (let i = 0; i < langs.length; i++) {
+      const m = String(langs[i] || '').match(/-([A-Za-z]{2})$/);
+      if (m && EUROZONE[m[1].toUpperCase()]) return true;
+    }
+    return false;
+  };
+  if (inEurozone()) {
+    document.querySelectorAll('a.pricing-cta-btn[data-stripe-eur-link]').forEach((a) => {
+      a.setAttribute('href', a.getAttribute('data-stripe-eur-link'));
+      const eurPrice = a.getAttribute('data-stripe-eur-price-id');
+      if (eurPrice) a.setAttribute('data-stripe-price-id', eurPrice);
+    });
+  }
+
   const checkoutButton = document.getElementById('stripe-checkout-btn');
   if (!checkoutButton) {
     console.warn('Stripe checkout button not found');
