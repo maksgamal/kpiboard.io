@@ -141,7 +141,6 @@ module.exports = async (req, res) => {
 
     // Stripe: never send both `discounts` and `allow_promotion_codes` (even `false` counts).
     const sessionOptions = {
-      payment_method_types: ['card'],
       line_items: lineItems,
       mode: 'subscription',
       success_url: `${safeOrigin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
