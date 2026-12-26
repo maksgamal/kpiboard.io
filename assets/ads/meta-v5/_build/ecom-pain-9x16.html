@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+.ad{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  display:flex;flex-direction:column;
+  --accent:#F2456A;
+  --pad:6.2vw;
+  padding:calc(var(--pad) + 13%) var(--pad) calc(var(--pad) + 17%);
+}
+.ad.dark{background:#0A0E13;color:#fff}
+.ad.paper{background:#F6F3EA;color:#0A0E13}
+
+/* ---- brand row ---- */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:2vw;flex:0 0 auto}
+.lockup{display:flex;align-items:center;gap:1.5vw}
+.bars{display:flex;align-items:flex-end;gap:.52vw;height:4.4vw}
+.bars i{display:block;width:1.15vw;border-radius:.18vw}
+.bars i:nth-child(1){height:72%;background:#FFC83D}
+.bars i:nth-child(2){height:60%;background:#FFD97A}
+.bars i:nth-child(3){height:46%;background:#F2456A}
+.bars i:nth-child(4){height:100%;background:#0ED8A5}
+.bars i:nth-child(5){height:88%;background:#0ED8A5}
+.wordmark{font-weight:800;font-size:3.35vw;letter-spacing:-.045em}
+.ad.dark .wordmark{color:#fff}
+.ad.paper .wordmark{color:#0A0E13}
+
+.stack{display:flex;align-items:center;gap:1.15vw;
+        background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+        border-radius:99vw;padding:1vw 1.7vw}
+.ad.paper .stack{background:rgba(10,14,19,.05);border-color:rgba(10,14,19,.1)}
+.stack .lab{
+  font-size:1.12vw;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  opacity:.5;line-height:1.15;text-align:right;white-space:nowrap;
+}
+.stack img{height:3.5vw;width:auto;display:block}
+.stack .pbi{height:3.9vw}
+.stack .div{width:1px;height:3vw;background:currentColor;opacity:.18}
+
+/* ---- shared type ---- */
+.kicker{
+  display:inline-flex;align-items:center;gap:.9vw;
+  font-size:1.65vw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{content:'';width:2.6vw;height:.42vw;background:var(--accent);border-radius:.3vw}
+.hero{
+  font-weight:800;letter-spacing:-.042em;line-height:1.06;
+  white-space:pre-line;font-size:8.4vw;padding-bottom:.12em;
+}
+.sub{font-size:2.5vw;font-weight:500;line-height:1.32;opacity:.68;max-width:78%}
+.ad.paper .sub{opacity:.62}
+
+main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;
+     gap:2.6vw;min-height:0;padding:3vw 0}
+
+/* ---- cta ---- */
+.cta{display:flex;align-items:center;gap:2vw;flex:0 0 auto}
+.pill{
+  background:#FFCA3A;color:#0A0E13;font-weight:800;font-size:2.35vw;
+  padding:1.65vw 3.4vw;border-radius:99vw;white-space:nowrap;letter-spacing:-.01em;
+}
+.terms{font-size:1.72vw;font-weight:500;line-height:1.35;opacity:.55}
+
+/* ---- quote (pain) ---- */
+.glow{
+  position:absolute;width:85vw;height:85vw;border-radius:50%;
+  background:var(--accent);filter:blur(28vw);opacity:.17;
+  top:-28vw;right:-32vw;pointer-events:none;
+}
+.rule{width:14vw;height:.7vw;background:var(--accent);border-radius:1vw}
+.strip{
+  position:relative;height:21vw;border-radius:1.6vw;overflow:hidden;flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.14);margin-bottom:3vw;
+}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;
+            filter:saturate(1.02) contrast(1.02)}
+.strip::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(10,14,19,0) 30%,rgba(10,14,19,.92) 100%)}
+
+/* ---- split (before / after) ---- */
+.split{display:flex;flex-direction:column;gap:1.4vw;flex:1 1 auto;min-height:0}
+.panel{position:relative;flex:1 1 0;border-radius:1.8vw;overflow:hidden;min-height:0}
+.panel img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.panel.before img{filter:grayscale(.72) contrast(1.05) brightness(.85);object-position:0 0}
+.panel.before::after{content:'';position:absolute;inset:0;background:#F2456A;opacity:.17}
+
+/* the "before" panel, drawn rather than screenshotted */
+.sheet{position:relative;width:100%;height:100%;background:#fff;overflow:hidden;
+       font-family:'Inter',sans-serif;color:#202124}
+.sheet .tabs{display:flex;align-items:center;gap:1.2vw;background:#188038;color:#fff;
+             padding:.85vw 1.4vw;font-size:1.28vw;font-weight:600;white-space:nowrap}
+.sheet .tabs s{opacity:.6;text-decoration:none;font-weight:500}
+.sheet table{width:100%;border-collapse:collapse;font-size:1.22vw;table-layout:fixed}
+.sheet td,.sheet th{border:1px solid #E3E5E8;padding:.5vw .7vw;text-align:left;
+                    overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sheet th{background:#F1F3F4;font-weight:700;font-size:1.18vw}
+.sheet .err{color:#D93025;font-weight:700}
+.sheet .note{position:absolute;right:2vw;top:5.6vw;width:23vw;background:#FFF8C5;
+             border:1px solid #E6DA8A;border-radius:.5vw;padding:1.3vw 1.5vw;
+             font-size:1.3vw;line-height:1.45;box-shadow:0 1vw 2.4vw rgba(0,0,0,.14);
+             transform:rotate(-1.4deg)}
+.sheet .note b{display:block;margin-bottom:.5vw;font-size:1.38vw}
+.panel.before .sheet{filter:grayscale(.25) contrast(1.02)}
+.panel.after{border:.28vw solid var(--accent)}
+.tag{
+  position:absolute;left:1.5vw;bottom:1.5vw;z-index:2;
+  font-size:1.45vw;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  padding:.75vw 1.6vw;border-radius:99vw;background:rgba(10,14,19,.82);color:#fff;
+  backdrop-filter:blur(6px);
+}
+.panel.after .tag{background:var(--accent);color:#0A0E13}
+.midband{flex:0 0 auto;padding:.4vw 0 .2vw}
+.split-hero{font-size:6.6vw}
+
+/* ---- compare (price) ---- */
+.cards{display:flex;gap:1.8vw;flex:0 0 auto}
+.card{
+  flex:1 1 0;border-radius:2vw;padding:2.8vw 2.4vw;
+  display:flex;flex-direction:column;gap:1.1vw;
+}
+.card.old{background:rgba(10,14,19,.055);border:1px solid rgba(10,14,19,.12)}
+.ad.dark .card.old{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.card.new{background:#0A0E13;color:#fff;border:.3vw solid var(--accent)}
+.card h4{font-size:1.6vw;font-weight:800;letter-spacing:.13em;text-transform:uppercase;opacity:.5}
+.card .big{font-size:5.6vw;font-weight:800;letter-spacing:-.045em;line-height:1}
+.card.new .big{color:var(--accent)}
+.card .per{font-size:1.75vw;font-weight:600;opacity:.55;margin-top:-.5vw}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:.72vw;margin-top:.6vw}
+.card li{font-size:1.72vw;font-weight:500;line-height:1.3;opacity:.78;
+         padding-left:2.2vw;position:relative}
+.card li::before{content:'';position:absolute;left:0;top:.62vw;width:1.1vw;height:1.1vw;
+                 border-radius:50%;background:currentColor;opacity:.3}
+.card.new li::before{background:var(--accent);opacity:1}
+.card.old li{text-decoration:line-through;text-decoration-thickness:.1vw;opacity:.5}
+.compare-hero{font-size:6.2vw;line-height:.96}
+
+/* ---- device (ownership) ---- */
+.browser{
+  border-radius:1.6vw;overflow:hidden;background:#11161d;flex:0 0 auto;
+  box-shadow:0 3vw 7vw rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);
+}
+.ad.paper .browser{box-shadow:0 2.4vw 6vw rgba(10,14,19,.22);border-color:rgba(10,14,19,.1)}
+.bar{display:flex;align-items:center;gap:.8vw;padding:1.1vw 1.4vw;background:#1A212B}
+.bar u{width:1.05vw;height:1.05vw;border-radius:50%;background:#394455;display:block}
+.bar .url{
+  margin-left:1vw;flex:1;background:#0E131A;border-radius:99vw;padding:.72vw 1.6vw;
+  font-size:1.35vw;color:#8C98A8;font-weight:500;
+}
+.browser img{width:100%;display:block;height:30vw;object-fit:cover;object-position:50% 12%}
+.chips{display:flex;gap:1vw;flex-wrap:wrap;flex:0 0 auto}
+.chip{
+  font-size:1.72vw;font-weight:700;padding:1.1vw 2.1vw;border-radius:99vw;
+  border:1px solid currentColor;opacity:.55;
+}
+.chip.on{opacity:1;color:var(--accent);border-color:var(--accent)}
+.device-hero{font-size:6.4vw}
+
+/* ---- stat (speed) ---- */
+.stat{font-weight:800;font-size:23vw;line-height:.86;letter-spacing:-.06em;color:var(--accent)}
+.stat-hero{font-size:5.6vw;font-weight:700;opacity:.92}
+
+/* ---- poster: the headline is the creative ---- */
+.hero.cap{
+  white-space:pre;text-transform:uppercase;font-weight:900;font-size:12.6vw;
+  line-height:.93;letter-spacing:-.048em;padding-bottom:.06em;
+}
+.hero.cap em{font-style:normal;color:var(--accent)}
+.ad.paper .hero.cap em{color:#D62B52}
+.tall .hero.cap{font-size:13.4vw}
+.poster main{justify-content:center;gap:2.2vw;padding:3.4vw 0}
+.poster.band main{padding-bottom:calc(34% - 6vw)}
+.tall.poster main{gap:3vw}
+.tall.poster.band main{padding-bottom:calc(34% - 2vw)}
+.poster .sub{max-width:84%;font-weight:600;opacity:.75}
+.poster .cta{position:relative;z-index:3}
+.poster .brand{position:relative;z-index:3}
+.poster main{position:relative;z-index:2}
+
+/* the textured band that replaces the screenshot */
+.art{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;overflow:hidden}
+.art b{position:absolute;display:flex;flex-direction:column;background:#fff;
+       border-radius:.55vw;overflow:hidden;box-shadow:0 1.4vw 3.4vw rgba(0,0,0,.34)}
+.art b i{flex:0 0 1.5vw;background:#0F9D58}
+.art .grid{flex:1;display:grid}
+.art .grid u{border-right:1px solid #E3E8ED;border-bottom:1px solid #E3E8ED;
+             display:flex;align-items:center;padding:0 .22vw;text-decoration:none}
+.art .grid u.h{background:#EDF1F5}
+.art .grid u.e{background:#FBDCDC}
+.art .grid s{display:block;width:62%;height:.24vw;border-radius:.2vw;
+             background:#A9B5C3;text-decoration:none}
+.art .grid u.e s{width:70%;background:#D93B33}
+.art::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,#0A0E13 0%,rgba(10,14,19,.16) 28%,
+             rgba(10,14,19,.55) 62%,rgba(10,14,19,.93) 86%,#0A0E13 100%)}
+.ad.paper .art::after{background:linear-gradient(to bottom,#F6F3EA 0%,
+  rgba(246,243,234,.14) 20%,rgba(246,243,234,.52) 66%,
+  rgba(246,243,234,.9) 88%,#F6F3EA 100%)}
+.ad.paper .art b{box-shadow:0 1vw 2.6vw rgba(10,14,19,.20)}
+.ad.paper .art .grid u{border-color:#D3DAE2}
+/* 9:16 puts the CTA far above the frame bottom - fade the band out before it */
+.tall .art::after{background:linear-gradient(to bottom,#0A0E13 0%,rgba(10,14,19,.14) 20%,
+  rgba(10,14,19,.50) 42%,rgba(10,14,19,.95) 60%,#0A0E13 70%)}
+.tall.paper .art::after{background:linear-gradient(to bottom,#F6F3EA 0%,
+  rgba(246,243,234,.12) 20%,rgba(246,243,234,.48) 42%,
+  rgba(246,243,234,.95) 60%,#F6F3EA 70%)}
+
+.poster .chips{position:relative;z-index:3;margin-top:.6vw}
+.poster .stat{font-size:26vw;line-height:.84}
+.tall.poster .stat{font-size:30vw}
+
+/* ---- duo (two products) ---- */
+.cards.duo .card{gap:.75vw}
+.card.plan{background:#0A0E13;color:#fff;border:.3vw solid var(--accent)}
+.card.once{background:rgba(10,14,19,.055);border:1px solid rgba(10,14,19,.14)}
+.ad.dark .card.once{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.card .was{font-size:2vw;font-weight:600;opacity:.45;text-decoration:line-through;
+           text-decoration-thickness:.1vw;margin-bottom:-.3vw}
+.card.plan .big{color:var(--accent)}
+.cards.duo .big{font-size:5vw}
+.cards.duo .big em{font-style:normal;font-size:2.1vw;font-weight:700;opacity:.65;
+                   letter-spacing:0;margin-left:.15em}
+.cards.duo .per{font-size:1.6vw;font-weight:600;opacity:.6;margin-top:0}
+.cards.duo li{font-size:1.62vw;opacity:.82}
+.card.plan li::before{background:var(--accent);opacity:1}
+.duo-hero{font-size:6vw;line-height:.96}
+.tall .duo-hero{font-size:7vw}
+.tall .cards.duo .big{font-size:5.6vw}
+.tall .cards.duo li{font-size:1.9vw}
+
+/* ---- 9:16 scale-up ---- */
+.tall main{gap:3.6vw}
+.tall .hero{font-size:9.6vw}
+.tall .split-hero{font-size:7.4vw}
+.tall .device-hero,.tall .compare-hero{font-size:7.2vw}
+.tall .stat-hero{font-size:6.2vw}
+.tall .stat{font-size:27vw}
+.tall .sub{font-size:2.9vw}
+.tall .strip{height:30vw}
+.tall .browser img{height:44vw}
+.tall .kicker{font-size:1.95vw}
+.tall .pill{font-size:2.7vw}
+.tall .terms{font-size:2vw}
+.tall .card .big{font-size:6.4vw}
+.tall .card li{font-size:2vw}
+.tall .chip{font-size:2vw}
+</style></head><body><div class="ad tall dark poster band">
+<div class="glow"></div>
+<div class="art"><b style="left:-9.7%;top:-10.6%;width:14.3vw;height:10.0vw;transform:rotate(5.6deg)"><i></i><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u></u><u><s style="width:87%"></s></u><u><s style="width:62%"></s></u><u class="h"></u><u><s style="width:43%"></s></u><u><s style="width:38%"></s></u><u></u><u class="h"></u><u><s style="width:45%"></s></u><u><s style="width:68%"></s></u><u class="e"><s></s></u><u class="h"></u><u></u><u><s style="width:83%"></s></u><u><s style="width:73%"></s></u><u class="h"></u><u class="e"><s></s></u><u></u><u><s style="width:48%"></s></u></div></b><b style="left:30.4%;top:-5.0%;width:15.1vw;height:10.3vw;transform:rotate(-3.7deg)"><i></i><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u></u><u></u><u><s style="width:50%"></s></u><u class="h"></u><u><s style="width:56%"></s></u><u><s style="width:59%"></s></u><u><s style="width:66%"></s></u><u class="h"></u><u><s style="width:59%"></s></u><u><s style="width:82%"></s></u><u><s style="width:83%"></s></u><u class="h"></u><u></u><u><s style="width:65%"></s></u><u></u></div></b><b style="left:30.7%;top:59.7%;width:16.3vw;height:12.7vw;transform:rotate(2.6deg)"><i></i><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:73%"></s></u><u><s style="width:51%"></s></u><u><s style="width:55%"></s></u><u class="h"></u><u><s style="width:45%"></s></u><u></u><u><s style="width:37%"></s></u><u class="h"></u><u><s style="width:82%"></s></u><u><s style="width:71%"></s></u><u><s style="width:37%"></s></u><u class="h"></u><u></u><u></u><u><s style="width:62%"></s></u><u class="h"></u><u><s style="width:70%"></s></u><u><s style="width:87%"></s></u><u><s style="width:65%"></s></u></div></b><b style="left:13.6%;top:-9.9%;width:19.4vw;height:13.3vw;transform:rotate(-2.6deg)"><i></i><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:51%"></s></u><u><s style="width:55%"></s></u><u></u><u class="h"></u><u><s style="width:48%"></s></u><u><s style="width:86%"></s></u><u><s style="width:44%"></s></u><u class="h"></u><u><s style="width:49%"></s></u><u><s style="width:70%"></s></u><u class="e"><s></s></u></div></b><b style="left:77.3%;top:38.0%;width:15.8vw;height:11.6vw;transform:rotate(-9.0deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="e"><s></s></u><u><s style="width:38%"></s></u><u><s style="width:39%"></s></u><u></u><u><s style="width:84%"></s></u><u class="h"></u><u class="e"><s></s></u><u><s style="width:84%"></s></u><u><s style="width:40%"></s></u><u class="e"><s></s></u><u></u><u class="h"></u><u></u><u><s style="width:83%"></s></u><u><s style="width:38%"></s></u><u><s style="width:83%"></s></u><u class="e"><s></s></u></div></b><b style="left:60.4%;top:12.8%;width:17.7vw;height:11.1vw;transform:rotate(-4.1deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u></u><u></u><u class="e"><s></s></u><u></u><u></u><u class="h"></u><u></u><u class="e"><s></s></u><u><s style="width:41%"></s></u><u></u><u><s style="width:50%"></s></u><u class="h"></u><u></u><u><s style="width:85%"></s></u><u><s style="width:81%"></s></u><u class="e"><s></s></u><u><s style="width:60%"></s></u></div></b><b style="left:82.6%;top:-10.5%;width:14.4vw;height:8.6vw;transform:rotate(1.9deg)"><i></i><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="e"><s></s></u><u></u><u></u><u class="h"></u><u><s style="width:43%"></s></u><u><s style="width:50%"></s></u><u></u><u class="h"></u><u></u><u><s style="width:52%"></s></u><u class="e"><s></s></u><u class="h"></u><u class="e"><s></s></u><u><s style="width:38%"></s></u><u><s style="width:84%"></s></u><u class="h"></u><u><s style="width:50%"></s></u><u></u><u class="e"><s></s></u></div></b><b style="left:31.4%;top:11.3%;width:22.1vw;height:13.5vw;transform:rotate(-10.1deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u></u><u></u><u class="e"><s></s></u><u><s style="width:71%"></s></u><u></u><u class="h"></u><u><s style="width:82%"></s></u><u></u><u></u><u></u><u><s style="width:51%"></s></u><u class="h"></u><u></u><u></u><u><s style="width:45%"></s></u><u></u><u></u><u class="h"></u><u><s style="width:51%"></s></u><u></u><u></u><u><s style="width:42%"></s></u><u><s style="width:67%"></s></u></div></b><b style="left:53.5%;top:62.0%;width:25.7vw;height:15.7vw;transform:rotate(3.4deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:75%"></s></u><u></u><u><s style="width:46%"></s></u><u class="e"><s></s></u><u><s style="width:76%"></s></u><u class="h"></u><u class="e"><s></s></u><u></u><u><s style="width:42%"></s></u><u><s style="width:78%"></s></u><u></u><u class="h"></u><u><s style="width:75%"></s></u><u><s style="width:53%"></s></u><u><s style="width:40%"></s></u><u><s style="width:71%"></s></u><u><s style="width:64%"></s></u></div></b><b style="left:-7.4%;top:17.1%;width:26.2vw;height:19.9vw;transform:rotate(0.9deg)"><i></i><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:39%"></s></u><u><s style="width:58%"></s></u><u class="e"><s></s></u><u class="h"></u><u><s style="width:85%"></s></u><u><s style="width:69%"></s></u><u><s style="width:39%"></s></u><u class="h"></u><u></u><u></u><u><s style="width:48%"></s></u><u class="h"></u><u><s style="width:75%"></s></u><u></u><u><s style="width:73%"></s></u><u class="h"></u><u></u><u></u><u><s style="width:50%"></s></u></div></b><b style="left:10.4%;top:16.3%;width:23.9vw;height:15.2vw;transform:rotate(-6.0deg)"><i></i><div class="grid" style="grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u></u><u></u><u class="e"><s></s></u><u><s style="width:75%"></s></u><u class="h"></u><u></u><u><s style="width:54%"></s></u><u class="e"><s></s></u><u></u><u class="h"></u><u><s style="width:59%"></s></u><u><s style="width:79%"></s></u><u><s style="width:64%"></s></u><u><s style="width:64%"></s></u><u class="h"></u><u><s style="width:50%"></s></u><u class="e"><s></s></u><u class="e"><s></s></u><u><s style="width:71%"></s></u><u class="h"></u><u><s style="width:86%"></s></u><u><s style="width:79%"></s></u><u></u><u><s style="width:76%"></s></u></div></b><b style="left:77.9%;top:18.7%;width:26.6vw;height:20.7vw;transform:rotate(-7.2deg)"><i></i><div class="grid" style="grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:69%"></s></u><u class="e"><s></s></u><u><s style="width:53%"></s></u><u class="e"><s></s></u><u class="h"></u><u><s style="width:78%"></s></u><u><s style="width:54%"></s></u><u></u><u><s style="width:55%"></s></u><u class="h"></u><u></u><u><s style="width:85%"></s></u><u><s style="width:46%"></s></u><u></u><u class="h"></u><u><s style="width:86%"></s></u><u></u><u class="e"><s></s></u><u><s style="width:85%"></s></u><u class="h"></u><u><s style="width:80%"></s></u><u><s style="width:52%"></s></u><u><s style="width:51%"></s></u><u><s style="width:82%"></s></u></div></b><b style="left:16.3%;top:64.8%;width:19.6vw;height:12.8vw;transform:rotate(8.6deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:52%"></s></u><u><s style="width:70%"></s></u><u></u><u></u><u></u><u class="h"></u><u></u><u></u><u><s style="width:64%"></s></u><u></u><u></u><u class="h"></u><u></u><u><s style="width:39%"></s></u><u><s style="width:55%"></s></u><u class="e"><s></s></u><u><s style="width:57%"></s></u><u class="h"></u><u></u><u><s style="width:81%"></s></u><u><s style="width:74%"></s></u><u><s style="width:74%"></s></u><u><s style="width:69%"></s></u></div></b><b style="left:10.6%;top:40.6%;width:23.4vw;height:14.8vw;transform:rotate(-7.7deg)"><i></i><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:84%"></s></u><u></u><u><s style="width:37%"></s></u><u class="h"></u><u></u><u><s style="width:37%"></s></u><u><s style="width:46%"></s></u><u class="h"></u><u></u><u class="e"><s></s></u><u><s style="width:71%"></s></u><u class="h"></u><u></u><u><s style="width:59%"></s></u><u><s style="width:55%"></s></u><u class="h"></u><u></u><u><s style="width:86%"></s></u><u></u></div></b><b style="left:55.1%;top:34.7%;width:15.2vw;height:10.6vw;transform:rotate(-7.7deg)"><i></i><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u></u><u><s style="width:37%"></s></u><u><s style="width:69%"></s></u><u class="h"></u><u></u><u><s style="width:40%"></s></u><u></u><u class="h"></u><u></u><u><s style="width:81%"></s></u><u class="e"><s></s></u><u class="h"></u><u></u><u><s style="width:77%"></s></u><u></u></div></b><b style="left:-14.5%;top:61.8%;width:24.4vw;height:16.7vw;transform:rotate(-6.7deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:84%"></s></u><u></u><u></u><u><s style="width:71%"></s></u><u><s style="width:86%"></s></u><u class="h"></u><u class="e"><s></s></u><u><s style="width:53%"></s></u><u><s style="width:42%"></s></u><u><s style="width:73%"></s></u><u><s style="width:45%"></s></u><u class="h"></u><u><s style="width:71%"></s></u><u><s style="width:76%"></s></u><u><s style="width:68%"></s></u><u></u><u></u></div></b><b style="left:39.0%;top:36.5%;width:19.8vw;height:12.7vw;transform:rotate(0.2deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u></u><u><s style="width:53%"></s></u><u><s style="width:37%"></s></u><u><s style="width:37%"></s></u><u><s style="width:59%"></s></u><u class="h"></u><u><s style="width:77%"></s></u><u></u><u></u><u></u><u></u><u class="h"></u><u><s style="width:80%"></s></u><u><s style="width:85%"></s></u><u></u><u><s style="width:77%"></s></u><u><s style="width:81%"></s></u><u class="h"></u><u></u><u><s style="width:56%"></s></u><u><s style="width:65%"></s></u><u><s style="width:85%"></s></u><u><s style="width:52%"></s></u></div></b><b style="left:-9.2%;top:40.3%;width:26.8vw;height:19.5vw;transform:rotate(-4.0deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="e"><s></s></u><u></u><u></u><u><s style="width:57%"></s></u><u><s style="width:63%"></s></u><u class="h"></u><u><s style="width:70%"></s></u><u></u><u><s style="width:56%"></s></u><u></u><u><s style="width:52%"></s></u><u class="h"></u><u></u><u><s style="width:55%"></s></u><u></u><u><s style="width:84%"></s></u><u class="e"><s></s></u><u class="h"></u><u><s style="width:38%"></s></u><u><s style="width:68%"></s></u><u class="e"><s></s></u><u><s style="width:48%"></s></u><u><s style="width:71%"></s></u><u class="h"></u><u><s style="width:52%"></s></u><u class="e"><s></s></u><u><s style="width:42%"></s></u><u><s style="width:83%"></s></u><u><s style="width:46%"></s></u></div></b><b style="left:83.8%;top:64.0%;width:16.5vw;height:11.2vw;transform:rotate(-9.8deg)"><i></i><div class="grid" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u></u><u><s style="width:39%"></s></u><u><s style="width:39%"></s></u><u></u><u></u><u class="h"></u><u><s style="width:73%"></s></u><u><s style="width:57%"></s></u><u><s style="width:81%"></s></u><u></u><u></u><u class="h"></u><u><s style="width:59%"></s></u><u></u><u></u><u><s style="width:38%"></s></u><u><s style="width:77%"></s></u><u class="h"></u><u><s style="width:38%"></s></u><u></u><u></u><u class="e"><s></s></u><u></u><u class="h"></u><u><s style="width:86%"></s></u><u></u><u><s style="width:75%"></s></u><u></u><u><s style="width:74%"></s></u></div></b><b style="left:59.4%;top:-5.1%;width:19.0vw;height:14.2vw;transform:rotate(-8.3deg)"><i></i><div class="grid" style="grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)"><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u class="h"></u><u><s style="width:37%"></s></u><u><s style="width:81%"></s></u><u class="e"><s></s></u><u></u><u class="h"></u><u><s style="width:70%"></s></u><u></u><u></u><u><s style="width:57%"></s></u><u class="h"></u><u></u><u><s style="width:65%"></s></u><u></u><u><s style="width:56%"></s></u><u class="h"></u><u><s style="width:86%"></s></u><u></u><u><s style="width:77%"></s></u><u></u></div></b></div>
+
+<header class="brand">
+  <div class="lockup">
+    <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="wordmark">KPI BOARD</span>
+  </div>
+  <div class="stack">
+    <span class="lab">Built<br>in</span>
+    <img class="pbi" src="file:///C:/Users/m.gamal/Documents/Cursor/kpiboard_io/kpiboard.io/.claude/worktrees/meta-ads-launch-1e02c9/assets/ads/meta-v5/src/powerbi.svg" alt="Power BI">
+    <span class="div"></span>
+    <img src="file:///C:/Users/m.gamal/Documents/Cursor/kpiboard_io/kpiboard.io/.claude/worktrees/meta-ads-launch-1e02c9/assets/ads/meta-v5/src/fabric.svg" alt="Microsoft Fabric">
+  </div>
+</header>
+<main>
+  <span class="kicker">Monday, 9:04 AM</span>
+  <h1 class="hero cap">Shopify says 27.
+Meta says 61.</h1>
+  <p class="sub">Which number goes to the board?</p>
+</main>
+
+<footer class="cta">
+  <span class="pill">Start 14-day trial</span>
+  <span class="terms">$1,990/mo &middot; $0 due today<br>Pause or cancel anytime</span>
+</footer>
+</div></body></html>
