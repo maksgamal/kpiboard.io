@@ -32,3 +32,67 @@
     margin-right: auto;
   }
 }
+
+/* The mobile menu. Webflow's own nav script never runs on this export -- the
+ * menu carries the class nav_menu, not w-nav-menu -- so nothing collapses it
+ * and nothing opens it. The home page had both halves patched inline; every
+ * other page showed the menu permanently unrolled under 992px. This is the
+ * collapsing half, and js/mobile-menu-fix.js is the opening half. */
+@media screen and (max-width: 991px) {
+  .nav_menu {
+    height: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.w-nav-overlay {
+  display: none !important;
+}
+
+/* The booking block on the thank-you page. The page is a dead end otherwise:
+ * someone who has just written to us has nothing to do there. */
+.thankyou_booking {
+  background-color: var(--base-color-neutral--white, #fff);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.thankyou_booking h2 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.thankyou_booking p {
+  margin: 0 0 1.5rem;
+  max-width: 44ch;
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+.thankyou_cal {
+  width: 100%;
+  min-height: 720px;
+}
+
+.thankyou_cal iframe {
+  width: 100% !important;
+  min-height: 700px !important;
+}
+
+@media screen and (max-width: 767px) {
+  .thankyou_booking {
+    padding: 2rem 1rem;
+  }
+  .thankyou_booking h2 {
+    font-size: 1.75rem;
+  }
+}
