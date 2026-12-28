@@ -103,7 +103,28 @@
       );
       fbq("init", "1455970695151297");
       fbq("track", "PageView");
-      fbq("track", "Lead");
+      // The request form reports this Lead twice already, from the browser and
+      // from the server, both carrying one id. Reusing that id here keeps the
+      // three as one conversion. Arriving without an id, from a form that
+      // still ends on this page, reports the Lead as before.
+      (function () {
+        var eid = null;
+        try {
+          eid = new URL(window.location.href).searchParams.get("eid");
+        } catch (_) {}
+        if (eid) {
+          fbq("track", "Lead", {}, { eventID: eid });
+          var clean = new URL(window.location.href);
+          clean.searchParams.delete("eid");
+          window.history.replaceState(
+            {},
+            document.title,
+            clean.pathname + clean.search + clean.hash
+          );
+        } else {
+          fbq("track", "Lead");
+        }
+      })();
     </script>
     <style>
       .w-nav-overlay {

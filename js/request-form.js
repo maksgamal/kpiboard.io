@@ -168,8 +168,12 @@
         })
           .then(function (response) {
             if (response.ok) {
-              form.style.display = "none";
-              show(done, true);
+              // The form ends on /thankyou.html, the way it did before the
+              // export. The event id rides along so the Lead that page fires
+              // is this same conversion, not a third one.
+              window.location.assign(
+                "/thankyou.html?eid=" + encodeURIComponent(eventId)
+              );
               return;
             }
             return response
