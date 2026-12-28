@@ -126,6 +126,12 @@
           // anywhere yet. Send it from the browser and from the server under
           // one id, the way the request form does, so a blocked pixel does
           // not simply lose the conversion.
+          // A reload, or the back button, lands here again and would report
+          // the same person a second time. The page has always done that; it
+          // matters more now that the server reports it too, reliably.
+          if (sessionStorage.getItem("kpiboard_thankyou_lead")) return;
+          sessionStorage.setItem("kpiboard_thankyou_lead", "1");
+
           var own =
             window.crypto && window.crypto.randomUUID
               ? window.crypto.randomUUID()
