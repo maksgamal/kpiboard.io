@@ -20,20 +20,25 @@
 
         if (!sessionId) return null;
 
+        // The id is kept for one call to our own server, which is the only
+        // thing that can turn it into an amount. What goes into sessionStorage
+        // to stop a reload reporting the same payment twice is a hash of it.
+        var conversionId;
         try {
           var bytes = new TextEncoder().encode(sessionId);
           var digest = await crypto.subtle.digest("SHA-256", bytes);
-          sessionId = "";
-          return Array.from(new Uint8Array(digest))
+          conversionId = Array.from(new Uint8Array(digest))
             .map(function (byte) {
               return byte.toString(16).padStart(2, "0");
             })
             .join("")
             .slice(0, 32);
         } catch (_) {
-          sessionId = "";
-          return crypto.randomUUID ? crypto.randomUUID() : "payment-" + Date.now();
+          conversionId = crypto.randomUUID
+            ? crypto.randomUUID()
+            : "payment-" + Date.now();
         }
+        return { sessionId: sessionId, conversionId: conversionId };
       })();
     </script>
     <title>Payment successful — KPI BOARD</title>
@@ -965,27 +970,55 @@ a,
     ></script>
     <script type="text/javascript">
       (async function () {
-        var conversionId = await window.__kpiboardConversionReady;
-        if (!conversionId) return;
-        var sentKey = "kpiboard_conversion_" + conversionId;
+        var ready = await window.__kpiboardConversionReady;
+        if (!ready) return;
+        var sentKey = "kpiboard_conversion_" + ready.conversionId;
         if (sessionStorage.getItem(sentKey)) return;
         sessionStorage.setItem(sentKey, "1");
 
+        // Stripe knows what was paid; this page does not, and the numbers that
+        // used to sit here were invented. The server reads the checkout
+        // session, reports the conversion through the Conversions API, and
+        // hands back the same event id, so the copy sent from the browser is
+        // recognised as that one conversion rather than counted again.
+        var report = null;
+        try {
+          var response = await fetch("/api/purchase", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              sessionId: ready.sessionId,
+              pageUrl: window.location.href,
+            }),
+          });
+          if (response.ok) report = (await response.json()).report;
+        } catch (_) {}
+
+        // No report means there is nothing to report: a reload, or a session
+        // that was never completed. Better silence than a made-up figure.
+        if (!report) return;
+
         var purchasePayload = {
-          transaction_id: conversionId,
-          currency: "USD",
+          transaction_id: ready.conversionId,
+          currency: report.currency,
+          value: report.value,
         };
         if (typeof gtag === "function") {
           gtag("event", "purchase", purchasePayload);
           gtag("event", "ads_conversion_PURCHASE_1", purchasePayload);
         }
         if (typeof fbq === "function") {
-          fbq("track", "StartTrial", { currency: "USD", value: 0 });
-          fbq("track", "Subscribe", { currency: "USD", value: 1990 });
-          fbq("track", "Purchase", { currency: "USD", value: 1990 });
+          fbq(
+            "track",
+            report.event,
+            { currency: report.currency, value: report.value },
+            { eventID: report.eventId }
+          );
         }
         if (window.plausible) {
-          plausible("Payment Success");
+          plausible("Payment Success", {
+            revenue: { currency: report.currency, amount: report.value },
+          });
         }
       })();
     </script>
