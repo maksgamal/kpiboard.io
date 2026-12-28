@@ -140,6 +140,18 @@
           show(fail, true);
         }
 
+        // One id for both copies of this conversion. The server sends the
+        // same Lead through the Conversions API, and Meta keeps one of the
+        // pair rather than counting the request twice.
+        var eventId =
+          window.crypto && window.crypto.randomUUID
+            ? window.crypto.randomUUID()
+            : String(Date.now()) + "-" + Math.random().toString(16).slice(2);
+
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "Lead", { content_name: "Request form" }, { eventID: eventId });
+        }
+
         fetch("/api/request", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -149,6 +161,8 @@
             phone: value('[name="Phone-2"]'),
             source: "homepage",
             locale: document.documentElement.lang || "en",
+            eventId: eventId,
+            pageUrl: window.location.href,
             company: honeypot.value,
           }),
         })

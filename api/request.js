@@ -10,6 +10,8 @@
 // are not secret, and keeping them here rather than in a shared config module
 // keeps this endpoint readable on its own.
 
+const crypto = require("crypto");
+
 const {
   applyCors,
   hasDisallowedOrigin,
@@ -29,6 +31,92 @@ const FIELD = {
 const SOURCE_SITE_FORM = "8e6117e0-8369-430e-afc3-029dcf483bc4";
 
 const CONTACT_EMAIL = "hello@kpiboard.io";
+
+// The pixel the site loads, read out of index.html rather than assumed. A
+// dataset id is not a secret; the token that writes to it is, and lives in
+// META_CAPI_TOKEN.
+const META_DATASET_ID = process.env.META_DATASET_ID || "1455970695151297";
+const META_API_VERSION = "v21.0";
+
+/**
+ * Conversions API wants its personal fields normalized and then hashed, so
+ * Meta can match the person without ever receiving the address itself.
+ */
+function hashed(value) {
+  if (!value) return undefined;
+  return crypto.createHash("sha256").update(String(value).trim().toLowerCase()).digest("hex");
+}
+
+function hashedPhone(value) {
+  var digits = String(value || "").replace(/\D/g, "");
+  if (!digits) return undefined;
+  return crypto.createHash("sha256").update(digits).digest("hex");
+}
+
+function cookie(req, name) {
+  var header = req.headers.cookie || "";
+  var match = header.match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
+  return match ? decodeURIComponent(match[1]) : undefined;
+}
+
+function clientIp(req) {
+  var forwarded = req.headers["x-forwarded-for"];
+  var value = Array.isArray(forwarded) ? forwarded[0] : String(forwarded || "").split(",")[0];
+  return value.trim() || undefined;
+}
+
+/**
+ * Tell Meta a lead came in.
+ *
+ * The browser fires the same Lead with the same eventId, and Meta keeps one
+ * of the pair. Sending from here as well is the point of the exercise: an ad
+ * blocker, Safari or a person who never reaches a thank-you page all stop the
+ * browser copy, and this one still arrives.
+ *
+ * Never allowed to fail the request. A lead that reached ClickUp but not Meta
+ * is a reporting gap; a lead lost because Meta was slow is a lost customer.
+ */
+async function sendLeadToMeta(req, lead) {
+  var token = process.env.META_CAPI_TOKEN;
+  if (!token) return { sent: false, reason: "META_CAPI_TOKEN is not set" };
+
+  var payload = {
+    data: [
+      {
+        event_name: "Lead",
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: lead.eventId,
+        event_source_url: lead.pageUrl,
+        action_source: "website",
+        user_data: {
+          em: [hashed(lead.email)].filter(Boolean),
+          ph: [hashedPhone(lead.phone)].filter(Boolean),
+          fn: [hashed(lead.name.split(" ")[0])].filter(Boolean),
+          client_ip_address: clientIp(req),
+          client_user_agent: req.headers["user-agent"],
+          fbp: cookie(req, "_fbp"),
+          fbc: cookie(req, "_fbc"),
+        },
+        custom_data: {
+          content_name: "Request form",
+          custom_properties: { where: lead.where, locale: lead.locale },
+        },
+      },
+    ],
+  };
+
+  var res = await fetch(
+    `https://graph.facebook.com/${META_API_VERSION}/${META_DATASET_ID}/events?access_token=${encodeURIComponent(token)}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }
+  );
+  var text = await res.text();
+  if (!res.ok) throw new Error(`Meta ${res.status}: ${text.slice(0, 300)}`);
+  return { sent: true, response: text };
+}
 
 function parseBody(req) {
   if (typeof req.body === "string") {
@@ -90,6 +178,9 @@ module.exports = async function requestHandler(req, res) {
   const message = cleanText(body.message, 1500);
   const where = cleanText(body.source, 40) || "homepage";
   const locale = cleanText(body.locale, 8) || "en";
+  // The browser makes this id and fires its own Lead with it, so Meta can see
+  // the two copies are one event.
+  const eventId = cleanText(body.eventId, 64) || crypto.randomUUID();
 
   // A field no person can see. Filled in means a bot: answer as though it
   // worked, and store nothing.
@@ -110,6 +201,29 @@ module.exports = async function requestHandler(req, res) {
     });
     return res.status(503).json({
       message: `We could not record your request. Please email us at ${CONTACT_EMAIL}.`,
+    });
+  }
+
+  // Before ClickUp, so that a ClickUp outage cannot also cost the ad account
+  // its conversion signal. Wrapped, because Meta must never break a lead.
+  let metaSent = false;
+  try {
+    const result = await sendLeadToMeta(req, {
+      eventId,
+      name,
+      email,
+      phone,
+      where,
+      locale,
+      pageUrl: cleanText(body.pageUrl, 500),
+    });
+    metaSent = result.sent;
+    if (!result.sent) {
+      console.warn("Request form: the Meta conversion was not sent.", { reason: result.reason });
+    }
+  } catch (error) {
+    console.error("Request form: Meta refused the conversion.", {
+      message: error instanceof Error ? error.message : "Unknown error",
     });
   }
 
@@ -149,7 +263,7 @@ module.exports = async function requestHandler(req, res) {
       }
     }
 
-    return res.status(201).json({ ok: true });
+    return res.status(201).json({ ok: true, metaSent });
   } catch (error) {
     console.error("Request form: ClickUp refused the lead.", {
       email,
