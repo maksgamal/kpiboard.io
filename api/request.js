@@ -105,6 +105,15 @@ async function sendLeadToMeta(req, lead) {
     ],
   };
 
+  // Events Manager has a "Test events" tab with its own code. While
+  // META_TEST_EVENT_CODE is set, events carry that code and appear there as
+  // they arrive, which is the only way to watch the server's half of this
+  // land. It is meant to be set for a check and then removed: Meta still
+  // processes a test event as a real one, so leaving it on would not keep
+  // checks out of the real numbers, it would only hide them from this tab.
+  var testCode = process.env.META_TEST_EVENT_CODE;
+  if (testCode) payload.test_event_code = testCode;
+
   var res = await fetch(
     `https://graph.facebook.com/${META_API_VERSION}/${META_DATASET_ID}/events?access_token=${encodeURIComponent(token)}`,
     {
