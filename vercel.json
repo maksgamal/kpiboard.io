@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
       "source": "/bi-team",
       "destination": "/bi-team/index.html"
     },
@@ -70,4 +74,3 @@
     }
   ]
 }
-
