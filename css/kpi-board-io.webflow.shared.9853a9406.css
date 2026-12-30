@@ -8382,3 +8382,29 @@ figcaption {
     grid-column: span 1 / span 1;
   }
 }
+
+/* Keep the additional About navigation item within the desktop toolbar
+   at the narrow desktop breakpoint. Mobile retains its existing menu. */
+@media screen and (min-width: 992px) and (max-width: 1200px) {
+  .nav_container:has(.nav_menu a[href="/about"]) {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .nav_container:has(.nav_menu a[href="/about"]) .nav_logo {
+    width: 136px;
+  }
+  .nav_inner:has(a[href="/about"]) {
+    gap: 6px;
+  }
+  .nav_inner:has(a[href="/about"]) .nav_menu_link {
+    font-size: 14px !important;
+    white-space: nowrap;
+  }
+  .nav_container:has(.nav_menu a[href="/about"]) .nav_button-wrapper {
+    gap: 8px;
+  }
+  .nav_container:has(.nav_menu a[href="/about"]) .nav_btn {
+    padding: 10px 13px !important;
+    gap: 8px;
+  }
+}
