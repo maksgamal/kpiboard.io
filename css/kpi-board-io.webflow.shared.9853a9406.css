@@ -3095,7 +3095,7 @@ figcaption {
 
 .container-large {
   width: 100%;
-  max-width: 80rem;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -3324,7 +3324,7 @@ figcaption {
 
 .container-medium {
   width: 100%;
-  max-width: 976px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -3435,7 +3435,7 @@ figcaption {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 1296px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
   padding: 15px 60px;
@@ -3781,7 +3781,7 @@ figcaption {
 }
 
 .container-1313 {
-  max-width: 1313px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -4071,7 +4071,7 @@ figcaption {
 }
 
 .container-1244 {
-  max-width: 1244px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -4593,11 +4593,11 @@ figcaption {
 }
 
 .client_marquee-wrapper {
-  gap: 80px;
-  grid-column-gap: 80px;
-  grid-row-gap: 80px;
+  gap: 24px;
   flex: none;
-  justify-content: center;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   align-items: center;
   width: max-content;
   max-width: none;
@@ -4633,11 +4633,13 @@ figcaption {
 .marquue-client {
   position: relative;
   overflow: hidden;
+  width: 100%;
 }
 
 .marquee.client-marquee {
-  display: block;
-  overflow: visible;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
 }
 
 .client-marquee-track {
@@ -4649,11 +4651,11 @@ figcaption {
 }
 
 .client-marquee-track--ltr {
-  animation: client-marquee-seamless 80s linear infinite;
+  animation: client-marquee-seamless 40s linear infinite;
 }
 
 .client-marquee-track--rtl {
-  animation: client-marquee-seamless-rtl 80s linear infinite backwards;
+  animation: client-marquee-seamless-rtl 40s linear infinite;
 }
 
 @keyframes client-marquee-seamless {
@@ -4671,14 +4673,6 @@ figcaption {
   }
   to {
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .client-marquee-track--ltr,
-  .client-marquee-track--rtl {
-    animation: none;
-    transform: none;
   }
 }
 
@@ -4795,7 +4789,7 @@ figcaption {
 }
 
 .container_1195 {
-  max-width: 1204px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -4921,7 +4915,7 @@ figcaption {
 }
 
 .container-1295 {
-  max-width: 1295px;
+  max-width: 1185px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -5971,7 +5965,8 @@ figcaption {
 }
 
 .div-block-19, .div-block-20 {
-  overflow: auto;
+  overflow: visible;
+  max-width: 100%;
 }
 
 .closing_div {
@@ -6217,7 +6212,7 @@ figcaption {
 .slider-img {
   object-fit: contain;
   width: 100%;
-  max-width: 1300px;
+  max-width: 1185px;
   height: auto;
 }
 
@@ -6292,11 +6287,11 @@ figcaption {
 }
 
 .div-block-30 {
-  max-width: 1250px;
+  max-width: 1185px;
 }
 
 .div-block-31 {
-  max-width: 1215px;
+  max-width: 1185px;
 }
 
 /* Ensure dashboard slider media is centered in every slide */
@@ -6573,7 +6568,10 @@ figcaption {
   background-color: var(--base-color-neutral--white);
   border-radius: 20px;
   flex-flow: column;
-  min-width: 1050px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 20px;
   display: flex;
 }
@@ -7807,7 +7805,8 @@ figcaption {
   }
 
   .option_table {
-    min-width: 800px;
+    min-width: 0;
+    width: 100%;
   }
 
   .option_header, .option_row {
@@ -8383,28 +8382,4 @@ figcaption {
   }
 }
 
-/* Keep the additional About navigation item within the desktop toolbar
-   at the narrow desktop breakpoint. Mobile retains its existing menu. */
-@media screen and (min-width: 992px) and (max-width: 1200px) {
-  .nav_container:has(.nav_menu a[href="/about"]) {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-  .nav_container:has(.nav_menu a[href="/about"]) .nav_logo {
-    width: 136px;
-  }
-  .nav_inner:has(a[href="/about"]) {
-    gap: 6px;
-  }
-  .nav_inner:has(a[href="/about"]) .nav_menu_link {
-    font-size: 14px !important;
-    white-space: nowrap;
-  }
-  .nav_container:has(.nav_menu a[href="/about"]) .nav_button-wrapper {
-    gap: 8px;
-  }
-  .nav_container:has(.nav_menu a[href="/about"]) .nav_btn {
-    padding: 10px 13px !important;
-    gap: 8px;
-  }
-}
+/* option_table: keep web table layout, just fit without scroll */

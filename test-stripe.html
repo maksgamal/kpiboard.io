@@ -84,7 +84,7 @@
                 } else if (data.sessionId) {
                     // Use Stripe.js if available
                     if (window.Stripe) {
-                        const stripe = Stripe('pk_live_51SRstvIjrSulcnnC6b9JAPyxUiE8dWPJTjgYbBOwhok9yTl5SQQKdXXMKoX7EGVEMsMyFEAHfGTVsm0CBTgDjjd700V0vcujQP');
+                        const stripe = Stripe('pk_live_51Uq8hP4fMjfkQFgt595t2DrNqbR9SNHINTa4h1LYsbn1CqFAxwjkxuFfZOzf3HT3P1CQg9IF5cu3SlILrgP1Dr2900Go8aWPOJ');
                         const { error } = await stripe.redirectToCheckout({ sessionId: data.sessionId });
                         if (error) {
                             alert('Error: ' + error.message);

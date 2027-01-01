@@ -2,8 +2,11 @@
 // Update this file manually with Price IDs from Stripe Dashboard
 
 const STRIPE_PRICE_IDS = {
+  // Monthly Club — NEW Stripe account (acct_1Uq8hP4fMjfkQFgt)
+  'club-monthly': process.env.STRIPE_PRICE_MONTHLY_CLUB || 'price_1Uq8qy4fMjfkQFgt3Gr7oMyU',
+  'oneoff': process.env.STRIPE_PRICE_ONEOFF || 'price_1Uq8qz4fMjfkQFgtEELWlvUU',
   // Monthly prices
-  'basic-monthly': 'price_1SSKW0IjrSulcnnCDy3WuKqc',
+  'basic-monthly': process.env.STRIPE_PRICE_MONTHLY_CLUB || 'price_1Uq8qy4fMjfkQFgt3Gr7oMyU',
   'pro-monthly': 'price_1SSKW1IjrSulcnnCJgZ5Jg8n',
   'advanced-monthly': 'price_1SSKW2IjrSulcnnCQSxJfNab',
   'enterprise-monthly': 'price_1SSKW3IjrSulcnnCS4WAX35T',
@@ -23,8 +26,10 @@ const STRIPE_PRICE_IDS = {
 
 // Fallback: Price mapping for dynamic creation (if Price IDs not set)
 const PRICE_MAP = {
+  'club-monthly': 199000, // $1,990
+  'oneoff': 25900, // $259
   // Monthly prices (in cents)
-  'basic-monthly': 300000,      // $3,000
+  'basic-monthly': 199000,      // $1,990
   'pro-monthly': 550000,        // $5,500
   'advanced-monthly': 1000000,  // $10,000
   'enterprise-monthly': 2000000, // $20,000

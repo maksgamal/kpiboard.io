@@ -1,277 +1,43 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About Maksym Hamal | KPI Board</title>
-  <meta name="description" content="Meet Maksym Hamal, founder of KPI Board and a data and BI engineer specializing in Power BI, Microsoft Fabric, SQL and business reporting.">
-  <link rel="canonical" href="https://www.kpiboard.io/about">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Meet Maksym Hamal | KPI Board">
-  <meta property="og:description" content="Practical business intelligence, data engineering and flexible B2B delivery.">
-  <meta property="og:url" content="https://www.kpiboard.io/about">
-  <link rel="icon" href="https://cdn.prod.website-files.com/67df2cb3d3ad1c8c0bab5b28/67df2cb3d3ad1c8c0bab5ce1_Frame%201437253911%20(1).png">
-  <link rel="stylesheet" href="/css/google-fonts.css">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #2d2d2d;
-      --muted: #5b6064;
-      --white: #fff;
-      --paper: #faf9f5;
-      --green: #06d6a0;
-      --yellow: #ffca3a;
-      --line: #e5e3dc;
-      --green-wash: #e8fbf3;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, Arial, sans-serif; font-size: 16px; line-height: 1.65; }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid #1a2b88; outline-offset: 5px; }
-    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
-    .skip { position: absolute; top: 8px; left: 8px; transform: translateY(-160%); background: white; padding: 8px 12px; z-index: 3; }
-    .skip:focus { transform: none; }
-    .site-header { padding: 18px 0 0; }
-    .site-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; border: 1px solid var(--line); border-radius: 40px; padding: 16px 24px; background: white; }
-    .logo { display: flex; align-items: center; flex-shrink: 0; }
-    .logo img { display: block; width: 171px; max-width: 100%; height: auto; }
-    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
-    .nav-links a { text-decoration: none; font-size: 14px; font-weight: 600; }
-    .nav-links a[aria-current="page"] { box-shadow: inset 0 -2px var(--green); }
-    .nav-links a:hover, .footer a:hover { text-decoration: underline; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; border-radius: 999px; border: 1px solid var(--ink); font-weight: 700; padding: 12px 22px; min-height: 46px; line-height: 1.25; text-align: center; transition: transform .15s ease,box-shadow .15s ease; }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #2d2d2d1a; }
-    .button-primary { background: var(--yellow); border-color: var(--yellow); }
-    .button-quiet { border-color: var(--line); background: white; }
-    .nav-action { border-color: var(--yellow); padding: 10px 19px; font-size: 14px; min-height: 42px; }
-    .hero { padding: 64px 0 48px; display: grid; grid-template-columns: 1.18fr .82fr; align-items: stretch; gap: 36px; }
-    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 14px; }
-    .eyebrow::before { content: ""; display: inline-block; height: 9px; width: 9px; border-radius: 50%; background: var(--green); margin-right: .65em; }
-    h1,h2,h3,p { margin: 0; }
-    h1 { font-size: clamp(40px,5.1vw,66px); letter-spacing: -.055em; line-height: 1.04; font-weight: 700; margin-bottom: 15px; }
-    .role { font-size: clamp(22px,2.6vw,29px); line-height: 1.3; font-weight: 600; margin-bottom: 20px; max-width: 26ch; }
-    .intro { color: var(--muted); font-size: 18px; max-width: 58ch; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 27px; }
-    .profile { position: relative; overflow: hidden; background: var(--green-wash); border: 1px solid #ccebdd; border-radius: 30px; padding: 27px 30px; }
-    .profile-top { display: flex; align-items: center; gap: 17px; margin-bottom: 27px; }
-    .monogram { display: grid; place-items: center; width: 74px; height: 74px; flex-shrink: 0; background: var(--ink); color: var(--white); border: 4px solid white; border-radius: 22px; font-weight: 700; font-size: 28px; letter-spacing: -.05em; }
-    .profile-name { font-size: 20px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
-    .profile-sub { font-size: 14px; color: var(--muted); }
-    .profile-download { display: inline-flex; margin-top: 24px; padding: 12px 16px; background: white; border: 1px solid #c9e9dc; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; }
-    .profile-download:hover { text-decoration: underline; }
-    .facts { display: grid; gap: 16px; margin: 0; }
-    .fact { border-top: 1px solid #c9e9dc; padding-top: 12px; }
-    .fact dt { font-weight: 700; font-size: 17px; }
-    .fact dd { font-size: 14px; color: var(--muted); margin: 3px 0 0; }
-    .section { padding: 28px 0 38px; }
-    .section h2 { font-size: clamp(27px,3.3vw,36px); line-height: 1.18; letter-spacing: -.035em; margin-bottom: 10px; }
-    .section-intro { color: var(--muted); max-width: 70ch; margin-bottom: 22px; }
-    .skills { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
-    .card { border: 1px solid var(--line); border-radius: 22px; background: white; padding: 23px 22px; }
-    .card-mark { display: grid; place-items: center; background: var(--green-wash); border: 1px solid #d0ebde; color: var(--ink); width: 40px; height: 40px; border-radius: 12px; font-weight: 700; font-size: 14px; margin-bottom: 13px; }
-    .card h3 { font-size: 19px; line-height: 1.3; margin-bottom: 9px; }
-    .card p { color: var(--muted); font-size: 15px; line-height: 1.55; }
-    .project-card { display: block; text-decoration: none; transition: border-color .15s ease; }
-    .project-card:hover { border-color: #2d2d2d; }
-    .project-card h3 { display: flex; gap: 12px; justify-content: space-between; overflow-wrap: anywhere; }
-    .project-card h3 span { flex-shrink: 0; }
-    .arrangement { padding: 32px; background: #fff8df; border: 1px solid #f1e2af; border-radius: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; }
-    .arrangement h2 { grid-column: 1/-1; margin-bottom: 0; }
-    .arrangement h3 { font-size: 20px; line-height: 1.25; margin-bottom: 10px; }
-    .arrangement p { color: var(--muted); }
-    .arrangement .note { font-size: 14px; border-top: 1px solid #e8dbaa; padding-top: 17px; grid-column: 1/-1; }
-    .closing { margin-top: 10px; margin-bottom: 44px; border-radius: 25px; padding: 32px; background: var(--ink); color: white; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-    .closing h2 { font-size: clamp(24px,3vw,32px); line-height: 1.25; }
-    .closing p { color: #e5e5e5; margin-top: 8px; max-width: 65ch; }
-    .closing .button { color: var(--ink); }
-    .footer { background: white; border-top: 1px solid var(--line); padding: 21px 0; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    @media (max-width: 950px) {
-      .hero { grid-template-columns: 1fr; gap: 25px; padding-top: 42px; }
-      .profile { padding: 24px; }
-      .facts { grid-template-columns: repeat(3,minmax(0,1fr)); }
-      .site-nav { border-radius: 25px; }
-      .nav-links { order: 3; flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 10px; }
-    }
-    @media (max-width: 650px) {
-      .wrap { width: calc(100% - 32px); }
-      .site-nav { padding: 13px; gap: 12px; }
-      .logo img { width: 136px; }
-      .nav-action { padding: 9px 13px; }
-      .nav-links { gap: 10px 16px; }
-      .hero { padding-top: 36px; padding-bottom: 25px; }
-      .intro { font-size: 16px; }
-      .actions { align-items: stretch; gap: 9px; }
-      .actions .button { width: 100%; }
-      .skills, .facts, .arrangement { grid-template-columns: 1fr; }
-      .arrangement, .closing { padding: 25px 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .button { transition: none; }
-      .button:hover { transform: none; }
-    }
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to main content</a>
-  <header class="site-header wrap">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="logo" href="/" aria-label="KPI Board home"><img src="/assets/kpiboard-logo.svg" alt="KPI Board"></a>
-      <div class="nav-links">
-        <a href="/#services">Services</a>
-        <a href="/#how-it-works">How it works</a>
-        <a href="/#Pricing">Pricing</a>
-        <a href="/#Dashboard-examples">Examples</a>
-        <a href="/demo-reports/index.html">Live demos</a>
-        <a href="/blogs">Blogs</a>
-        <a href="/about" aria-current="page">About</a>
-      </div>
-      <a class="button nav-action" href="/#book">Book a call</a>
-    </nav>
-  </header>
-  <main class="wrap" id="main">
-    <section class="hero" aria-labelledby="about-heading">
-      <div>
-        <p class="eyebrow">The person behind KPI Board</p>
-        <h1 id="about-heading">Hi, I'm Max.</h1>
-        <p class="role">Business intelligence &amp; data engineering for better decisions.</p>
-        <p class="intro">I'm Maksym Hamal, founder of KPI Board. I help businesses move from fragmented spreadsheets and operational systems to clear, dependable reporting. My work combines hands-on data engineering with an understanding of finance, operations and the decisions people need to make.</p>
-        <div class="actions">
-          <a class="button button-primary" href="/#book">Book a 15-minute call <span aria-hidden="true">↗</span></a>
-          <a class="button button-quiet" href="/demo-reports/index.html">Explore interactive demos</a>
-        </div>
-      </div>
-      <aside class="profile" aria-label="Professional profile">
-        <div class="profile-top">
-          <div class="monogram" aria-hidden="true">MH</div>
-          <div>
-            <p class="profile-name">Maksym Hamal</p>
-            <p class="profile-sub">Founder · Data &amp; BI engineer</p>
-          </div>
-        </div>
-        <dl class="facts">
-          <div class="fact"><dt>7+ years</dt><dd>Data and business intelligence engineering experience.</dd></div>
-          <div class="fact"><dt>Finance background</dt><dd>Master's degree in finance, connecting technical work to business needs.</dd></div>
-          <div class="fact"><dt>Remote collaboration</dt><dd>Focused BI support for businesses and implementation partners.</dd></div>
-        </dl>
-        <a class="profile-download" href="/assets/maksym-hamal-consultant-profile.pdf" download>Download consultant profile (PDF) <span aria-hidden="true">↓</span></a>
-        <a class="profile-download" href="https://www.linkedin.com/in/maksym-hamal/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-      </aside>
-    </section>
-    <section class="section" aria-labelledby="specialties">
-      <h2 id="specialties">What I can help with</h2>
-      <p class="section-intro">From connecting business data to delivering reporting models your team can understand, maintain and trust.</p>
-      <div class="skills">
-        <article class="card">
-          <span class="card-mark" aria-hidden="true">BI</span>
-          <h3>Power BI reporting</h3>
-          <p>Dashboards, DAX measures, semantic models, dimensional modelling and accessible reporting for business users.</p>
-        </article>
-        <article class="card">
-          <span class="card-mark" aria-hidden="true">F</span>
-          <h3>Microsoft Fabric</h3>
-          <p>Data ingestion, transformation and modelling across lakehouse and warehouse environments.</p>
-        </article>
-        <article class="card">
-          <span class="card-mark" aria-hidden="true">SQL</span>
-          <h3>Data engineering</h3>
-          <p>SQL and T-SQL, ETL/ELT workflows, Azure Data Factory, data integration and performance optimization.</p>
-        </article>
-        <article class="card">
-          <span class="card-mark" aria-hidden="true">01</span>
-          <h3>Data source integration</h3>
-          <p>Connect ERP, CRM, e-commerce, finance and logistics data for consistent operational reporting.</p>
-        </article>
-        <article class="card">
-          <span class="card-mark" aria-hidden="true">02</span>
-          <h3>Reliability &amp; validation</h3>
-          <p>Investigate inconsistent numbers, validate KPIs and improve the accuracy and maintainability of reports.</p>
-        </article>
-        <article class="card">
-          <span class="card-mark" aria-hidden="true">03</span>
-          <h3>Reporting delivery</h3>
-          <p>Translate a defined business question into a clear analytical model, actionable reporting and documented handover.</p>
-        </article>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="collaborate">
-      <div class="arrangement">
-        <h2 id="collaborate">Flexible ways to work together</h2>
-        <div>
-          <h3>Direct business engagement</h3>
-          <p>Need an individual dashboard, model improvement or ongoing support for your data and reporting? Discuss your requirements and choose from KPI Board's existing services.</p>
-        </div>
-        <div>
-          <h3>Partner or subcontractor</h3>
-          <p>For BI and ERP consultancies, I can take on a clearly scoped reporting or data engineering workstream within your delivery process.</p>
-        </div>
-        <p class="note">I can work as an independent entrepreneur or through my Estonian company, 0372 Holdings OÜ, on a B2B basis. Engagement structure, availability and commercial terms are agreed according to each project's requirements.</p>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="projects">
-      <h2 id="projects">My projects</h2>
-      <p class="section-intro">Beyond BI consulting, I build independent software projects that bring data, automation and digital workflows together. Explore the individual project websites below.</p>
-      <div class="skills project-grid">
-        <a class="card project-card" href="https://www.kpiboard.io/" target="_blank" rel="noopener noreferrer">
-          <h3>KpiBoard.io <span aria-hidden="true">↗</span></h3>
-          <p>Business intelligence &amp; data engineering</p>
-        </a>
-        <a class="card project-card" href="https://www.metricmap.app/" target="_blank" rel="noopener noreferrer">
-          <h3>MetricMap.app <span aria-hidden="true">↗</span></h3>
-          <p>Analytics for SaaS and e-commerce</p>
-        </a>
-        <a class="card project-card" href="https://www.postroutine.io/" target="_blank" rel="noopener noreferrer">
-          <h3>PostRoutine.io <span aria-hidden="true">↗</span></h3>
-          <p>Social publishing and automation</p>
-        </a>
-        <a class="card project-card" href="https://herculeradar.com/" target="_blank" rel="noopener noreferrer">
-          <h3>HerculeRadar.com <span aria-hidden="true">↗</span></h3>
-          <p>Social listening and brand monitoring</p>
-        </a>
-        <a class="card project-card" href="https://videototext.click/" target="_blank" rel="noopener noreferrer">
-          <h3>VideoToText.click <span aria-hidden="true">↗</span></h3>
-          <p>Video transcription and text export</p>
-        </a>
-        <a class="card project-card" href="https://commenthunter.click/" target="_blank" rel="noopener noreferrer">
-          <h3>CommentHunter.click <span aria-hidden="true">↗</span></h3>
-          <p>Comment and review data export</p>
-        </a>
-        <a class="card project-card" href="https://www.humantext.click/" target="_blank" rel="noopener noreferrer">
-          <h3>HumanText.click <span aria-hidden="true">↗</span></h3>
-          <p>AI writing tools</p>
-        </a>
-        <a class="card project-card" href="https://ugcclone.app/" target="_blank" rel="noopener noreferrer">
-          <h3>UgcClone.app <span aria-hidden="true">↗</span></h3>
-          <p>Content project</p>
-        </a>
-        <a class="card project-card" href="https://retrocar.app/" target="_blank" rel="noopener noreferrer">
-          <h3>RetroCar.app <span aria-hidden="true">↗</span></h3>
-          <p>Classic car discovery</p>
-        </a>
-      </div>
-    </section>
-    <section class="closing" aria-labelledby="contact-heading">
-      <div>
-        <h2 id="contact-heading">Let's discuss your reporting challenge.</h2>
-        <p>Bring the business question, the systems you use and what's holding the reporting process back. We'll discuss whether KPI Board is a fit.</p>
-      </div>
-      <a class="button button-primary" href="/#book">Book a call <span aria-hidden="true">↗</span></a>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>© KPI Board</span>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/#services">Services</a>
-        <a href="/#Pricing">Pricing</a>
-        <a href="/#book">Book a call</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
-
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Maksym Hamal | KPI Board</title>
+<meta name="description" content="Meet Maksym Hamal, founder of KPI Board, senior data and BI engineer with 7+ years of experience in Power BI, Microsoft Fabric, SQL and business reporting.">
+<link rel="canonical" href="https://www.kpiboard.io/about">
+<meta property="og:type" content="website"><meta property="og:title" content="About Maksym Hamal | KPI Board"><meta property="og:description" content="7+ years in business intelligence and data engineering. Explore my professional experience, technology stack and projects."><meta property="og:url" content="https://www.kpiboard.io/about">
+<link rel="icon" href="https://cdn.prod.website-files.com/67df2cb3d3ad1c8c0bab5b28/67df2cb3d3ad1c8c0bab5ce1_Frame%201437253911%20(1).png">
+<link rel="stylesheet" href="/css/kpi-board-io.webflow.shared.9853a9406.css"><link rel="stylesheet" href="/css/google-fonts.css"><style>
+:root{--ink:#2d2d2d;--yellow:#ffca3a;--green:#06d6a0;--paper:#f5f1ec;--lavender:#f6f5ff;--white:#fff}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"PT Sans",Arial,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3,p{margin:0}a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a2b88;outline-offset:5px}
+h1,h2{font-family:"Clashdisplay Variable","Clashdisplay",Arial,sans-serif;font-weight:600;letter-spacing:-.025em}h1{font-size:clamp(40px,5.2vw,60px);line-height:1.1}h2{font-size:clamp(29px,4vw,46px);line-height:1.2}h3{font-weight:700;font-size:22px;line-height:1.2}
+.wrap{max-width:1185px;width:calc(100% - 80px);margin:auto}
+.skip{position:fixed;top:8px;left:8px;padding:10px;background:#fff;z-index:20;transform:translateY(-160%)}.skip:focus{transform:none}
+.about-nav{position:sticky;top:0;z-index:9;background:var(--lavender);padding:24px 0 0}
+.nav-shell{max-width:1185px;width:calc(100% - 80px);margin:auto;background:#fff;border-radius:60px;padding:15px 36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{width:171px;height:auto;display:block}.nav-menu{display:flex;align-items:center;gap:15px}.nav-menu a{font-size:16px;text-decoration:none;white-space:nowrap}.nav-menu a[aria-current=page]{font-weight:700;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:7px;text-decoration-thickness:2px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;padding:15px 24px;min-height:49px;border:1px solid var(--yellow);border-radius:30px;color:var(--ink);background:var(--yellow);transition:background .15s,border-color .15s;text-align:center;line-height:1.25}.cta:hover{background:transparent;border-color:var(--ink)}.cta.secondary{background:transparent}.cta.secondary:hover{background:var(--yellow);border-color:var(--yellow)}.nav-cta{white-space:nowrap}.menu-toggle{display:none;padding:10px;background:transparent;border:0;font-size:25px;line-height:1;color:var(--ink);cursor:pointer}
+.hero{background-image:radial-gradient(circle at 100% 20%,#06d6a033,transparent 36%),radial-gradient(circle at 0 100%,#06d6a026,transparent 25%),radial-gradient(circle at 50% 0,#06d6a026,transparent 48%),linear-gradient(#f6f5ff,#f6f5ff);padding:84px 0 80px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}.eyebrow{font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:17px}.eyebrow:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--green)}.hero-role{font-weight:700;font-size:24px;line-height:1.35;margin:18px 0 14px}.intro{font-size:18px;max-width:600px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.profile{position:relative;background:#fff;border-radius:20px;padding:30px;box-shadow:0 18px 55px #1a2b8811}.profile-top{display:flex;align-items:center;gap:18px;margin-bottom:26px}.monogram{width:82px;height:82px;display:grid;place-items:center;background:var(--yellow);border-radius:15px;font-family:"Clashdisplay Variable",Arial,sans-serif;font-weight:600;font-size:34px;flex-shrink:0}.profile-sub{font-size:16px;color:#666}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--lavender);border-radius:15px;padding:16px;min-width:0}.stat strong{display:block;font-family:"Clashdisplay Variable","Clashdisplay",Arial,sans-serif;font-size:33px;line-height:1.15}.stat span{display:block;font-size:15px;margin-top:5px}.profile-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.profile-actions a{flex:1;min-width:130px;padding:12px 16px}.profile-note{margin-top:17px;font-size:15px;color:#555}
+.section{padding:72px 0}.section-title{text-align:center;max-width:760px;margin:0 auto 36px}.section-title p{margin-top:12px;font-size:18px;color:#555}.services{background-image:radial-gradient(circle at 110% 70%,#06d6a026,transparent 29%),radial-gradient(circle at 15% 30%,#ffca3a40,transparent 30%),linear-gradient(#f6f5ff,transparent 43%)}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.skill-card,.career-card,.edu-card,.project-card{background:white;border-radius:20px;padding:28px}.skill-icon,.project-mark{min-width:44px;height:44px;background:var(--yellow);display:grid;place-items:center;font-size:17px;font-weight:700;border-radius:9px;margin-bottom:16px}.skill-card h3{margin-bottom:10px}.skill-card p,.career-card li,.project-card p{color:#505050}
+.career{background:var(--white)}.timeline{display:grid;gap:16px}.career-card{background:#f6f5ff;padding:30px 34px;border-left:5px solid var(--green)}.career-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:16px;color:#555;margin-bottom:8px}.company{color:var(--ink);font-weight:700}.career-card h3{font-size:26px;margin-bottom:15px}.career-card ul,.course ul{padding-left:20px;margin:0}.career-card li+li,.course li+li{margin-top:6px}
+.education{background:radial-gradient(circle at 0 20%,#06d6a026,transparent 35%),var(--paper)}.education-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.edu-card{height:100%}.edu-card h3{margin-bottom:12px}.edu-card p+p{margin-top:14px}.course{padding:15px 0;border-top:1px solid #ddd}.course summary{display:flex;justify-content:space-between;font-weight:700;cursor:pointer;list-style:none;gap:10px}.course summary::-webkit-details-marker{display:none}.course[open] summary span{transform:rotate(45deg)}.course ul{margin:12px 0 0}
+.partners{background:var(--white)}.engage-card{border-radius:20px;background:linear-gradient(120deg,#f6f5ff,#dff8ee);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.engage-card h2{grid-column:1/-1}.engage-card h3{margin-bottom:10px}.engage-note{grid-column:1/-1;border-top:1px solid #c6dbcf;padding-top:20px}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.project-card{display:flex;align-items:center;gap:14px;text-decoration:none;padding:22px;min-width:0;transition:background .2s,color .2s}.project-card:hover{background:var(--ink);color:white}.project-card:hover p{color:white}.project-mark{width:44px;flex-shrink:0;margin:0;background:#fff;color:var(--ink);overflow:hidden}.project-mark img{display:block;width:40px;height:40px;object-fit:contain;border-radius:7px}.project-card h3{font-size:19px;overflow-wrap:anywhere}.project-card p{font-size:14px;margin-top:5px}.arrow{margin-left:auto;align-self:flex-start;font-weight:700;font-size:20px}
+.closing{background:var(--ink);color:#fff;padding:54px 0}.closing-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.closing p{margin-top:13px;font-size:18px;color:#ddd;max-width:680px}.closing .cta:hover{color:#fff;border-color:#fff}.footer-line{background:#222;color:#ddd;padding:22px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.footer-inner a{margin-left:12px;text-decoration:none}
+@media(max-width:1100px){.nav-shell{padding:15px 24px}.nav-menu{gap:10px}.nav-menu a{font-size:14px}.nav-logo{width:150px}}
+@media(max-width:991px){.wrap,.nav-shell{width:calc(100% - 40px)}.about-nav{padding:14px 0 0}.nav-shell{border-radius:26px;position:relative;flex-wrap:wrap;padding:13px 18px}.menu-toggle{display:block;margin-left:auto}.nav-cta{order:1;padding:11px 16px;min-height:40px}.menu-toggle{order:2}.nav-menu{display:none;order:3;flex-basis:100%;align-items:stretch;flex-direction:column;padding:12px 0;border-top:1px solid #eee}.nav-menu.open{display:flex}.nav-menu a{font-size:16px;padding:5px 2px}.hero{padding:46px 0 55px}.hero-grid{grid-template-columns:1fr;gap:28px}.section{padding:50px 0}.skill-grid,.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap,.nav-shell{width:calc(100% - 32px)}.nav-logo{width:130px}.nav-shell{gap:9px;padding:12px 13px}.nav-cta{font-size:13px;padding:9px 14px;min-height:38px}.menu-toggle{font-size:23px;padding:7px}.hero{padding:38px 0 40px}.hero-role{font-size:21px}.intro{font-size:17px}.actions .cta{width:100%}.profile{padding:22px}.monogram{width:66px;height:66px;font-size:28px}.stat{padding:13px}.stat strong{font-size:29px}.stat span{font-size:14px}.profile-actions a{flex-basis:100%}.section{padding:42px 0}.section-title{margin-bottom:24px}.skill-grid,.project-grid,.education-grid,.engage-card{grid-template-columns:1fr}.skill-card,.career-card,.edu-card{padding:23px}.career-meta{gap:5px}.career-card h3{font-size:24px}.engage-card{padding:25px}.closing-inner{flex-direction:column;align-items:stretch}.closing .cta{width:100%}.footer-inner a{margin-left:0;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header class="about-nav"><nav class="nav-shell" aria-label="Main navigation"><a href="/" aria-label="KPI Board home"><img class="nav-logo" src="/assets/kpiboard-logo.svg" alt="KPI Board"></a><div id="nav-menu" class="nav-menu"><a href="/#services">Services</a><a href="/#how-it-works">Stages</a><a href="/#Pricing">Pricing</a><a href="/#Dashboard-examples">Examples</a><a href="/#FAQ">FAQ</a><a href="/blogs">Blogs</a><a href="/about" aria-current="page">About</a></div><a class="cta secondary nav-cta" href="https://cal.com/kpiboard.io/15mins">Book a call ↗</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">☰</button></nav></header>
+<main id="main"><section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">The person behind KPI Board</p><h1>Hi, I’m Max.<br>Business intelligence that works.</h1><p class="hero-role">Senior Data &amp; BI Engineer · Founder of KPI Board</p><p class="intro">I’m Maksym Hamal, founder of KPI Board and a senior data and BI engineer. I have 7+ years of experience building enterprise analytics, data integration and reporting solutions using SQL, Microsoft Fabric, Azure Data Factory, Python and Power BI. I connect business requirements to dependable data, clear metrics and maintainable reporting.</p><div class="actions"><a class="cta" href="https://cal.com/kpiboard.io/15mins">Book a 15-minute call ↗</a><a class="cta secondary" href="/#Dashboard-examples">See dashboard examples</a></div></div>
+<aside class="profile" aria-label="Professional profile"><div class="profile-top"><div class="monogram" aria-hidden="true">MH</div><div><h3>Maksym Hamal</h3><p class="profile-sub">Microsoft Fabric · Power BI · SQL</p></div></div><div class="stats"><div class="stat"><strong>7+</strong><span>Years in BI &amp; data engineering</span></div><div class="stat"><strong>50+</strong><span>Dashboards &amp; analytical solutions</span></div><div class="stat"><strong>2,000+</strong><span>Users supported with secure analytics</span></div><div class="stat"><strong>2012</strong><span>Started in retail analytics</span></div></div><div class="profile-actions"><a class="cta" href="/assets/maksym-hamal-consultant-profile.pdf" download>Download CV ↓</a><a class="cta secondary" href="https://www.linkedin.com/in/maksym-hamal/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><p class="profile-note">Based in Ukraine · Remote B2B collaboration</p></aside></div></section>
+<section class="section services" aria-labelledby="expertise"><div class="wrap"><div class="section-title"><h2 id="expertise">What I work with</h2><p>From raw data and operational systems to decision-ready dashboards.</p></div><div class="skill-grid"><article class="skill-card"><div class="skill-icon">01</div><h3>Data Engineering</h3><p>ETL/ELT, batch pipelines, ingestion, transformation, orchestration, validation, integration, dimensional modelling, warehouse and lakehouse concepts</p></article><article class="skill-card"><div class="skill-icon">02</div><h3>Cloud &amp; Data Platforms</h3><p>Microsoft Fabric, Fabric Data Factory, Lakehouse, Warehouse, OneLake, Azure Data Factory, Azure Databricks, Snowflake, Google BigQuery, AWS Redshift</p></article><article class="skill-card"><div class="skill-icon">03</div><h3>Programming &amp; Transformation</h3><p>SQL, T-SQL, Python (Pandas, PyODBC, NumPy), PySpark, Power Query, REST APIs, stored procedures, views, query tuning</p></article><article class="skill-card"><div class="skill-icon">04</div><h3>Analytics Engineering</h3><p>dbt Core, SQL models, sources, tests, documentation, staging/intermediate/mart layers, snapshots, incremental models, Jinja</p></article><article class="skill-card"><div class="skill-icon">05</div><h3>Databases</h3><p>SQL Server, PostgreSQL, MySQL, Oracle, ClickHouse, Supabase, MongoDB, OLAP</p></article><article class="skill-card"><div class="skill-icon">06</div><h3>Development Tools</h3><p>Git, GitHub, Cursor, GitHub Copilot, VS Code, Miro, Lucidchart, Figma</p></article><article class="skill-card"><div class="skill-icon">07</div><h3>BI &amp; Semantic Layer</h3><p>Power BI, Fabric semantic models, DAX, SSAS Tabular, SSRS, MDX, Looker Studio, Tableau, Metabase</p></article><article class="skill-card"><div class="skill-icon">08</div><h3>Integration &amp; Automation</h3><p>SSIS, Power Automate, n8n, Make.com, Zapier, Airtable; ERP/CRM/API integration: Salesforce, SAP, Oracle, Shopify, HubSpot, Dynamics 365</p></article><article class="skill-card"><div class="skill-icon">09</div><h3>Business &amp; Communication</h3><p>Stakeholder and C-level communication, presentations, systematic workflows, problem solving, process automation and improvement</p></article></div></div></section>
+<section class="section career" aria-labelledby="career"><div class="wrap"><div class="section-title"><h2 id="career">Professional experience</h2><p>Enterprise retail, freelance consulting, data engineering and business automation.</p></div><div class="timeline"><article class="career-card"><div class="career-meta"><div class="company">EpicentrK</div><div class="date">Apr 2019 – Present</div></div><h3>Senior Business Intelligence Developer</h3><ul><li>Design and maintain ETL workflows and data transformations using SQL, Azure Data Factory, Microsoft Fabric, Power Query and enterprise data sources.</li><li>Develop reusable SQL logic, stored procedures, views, data models and OLAP structures for sales, supply chain, inventory, finance, marketing, customer support and operations.</li><li>Delivered 50+ Power BI and Microsoft Fabric dashboards and analytical solutions; consolidated fragmented reporting and standardized KPI monitoring.</li><li>Optimize warehouse queries, refresh workflows, semantic models and report performance; integrate ERP, CRM, e-commerce, marketing, files, APIs and relational databases.</li><li>Implemented and administered row-level security for 2,000+ users to support secure role-based enterprise analytics and data governance.</li><li>Build inventory optimization, ABC-XYZ, RFM, cohort, SLA, NPS, sales funnel and attribution models; collaborate with stakeholders and technical teams on requirements, documentation and data quality.</li></ul></article><article class="career-card"><div class="career-meta"><div class="company">Self-employed</div><div class="date">2022 – 2024</div></div><h3>Freelance Business Intelligence Developer</h3><ul><li>Delivered data integration, automation and analytics solutions in e-commerce, retail, fitness, hospitality, logistics, marketing and services.</li><li>Designed ETL and reporting workflows with SQL, Python, Azure Data Factory, REST APIs, Power BI and Looker Studio.</li><li>Structured reusable SQL transformations with dbt Core concepts: staging, intermediate and mart layers, sources, tests, documentation, snapshots and incremental models.</li><li>Used Cursor and GitHub Copilot for development, debugging, refactoring, documentation and test creation with manual review and validation.</li><li>Built centralized analytical datasets and dimensional models for sales, inventory, finance, cohort, LTV, customer and marketing performance.</li><li>Automated recurring workflows with n8n, Make.com, Zapier, Power Automate and Airtable; translated business needs into models, pipelines and KPI definitions.</li></ul></article><article class="career-card"><div class="career-meta"><div class="company">EpicentrK</div><div class="date">Jun 2016 – Apr 2019</div></div><h3>Supply Chain Automation Manager</h3><ul><li>Automated supply-chain ordering processes across 50+ stores, improving operational accuracy and consistency.</li><li>Developed analytics and control models for stock levels, product availability, turnover, supplier performance and replenishment.</li><li>Collaborated with automation and cross-functional teams to implement scalable systems, reports and workflows.</li></ul></article><article class="career-card"><div class="career-meta"><div class="company">EpicentrK</div><div class="date">Feb 2012 – May 2016</div></div><h3>Financial Analyst – Retail Operations</h3><ul><li>Financial and operational analytics in retail; reporting and control models for stock, product availability, turnover, supplier performance and replenishment.</li></ul></article></div></div></section>
+<section class="section education" aria-labelledby="education"><div class="wrap"><div class="section-title"><h2 id="education">Education &amp; continuous learning</h2></div><div class="education-grid"><article class="edu-card"><h3>Education</h3><p>Master’s Degree in Finance, Yuriy Fedkovych Chernivtsi National University, Ukraine (2007–2012). Work and Travel USA Program (2009).</p><h3 style="margin-top:24px">Languages</h3><p>English: professional • Ukrainian: native • Russian: native</p><h3 style="margin-top:24px">Interests</h3><p>CrossFit competitions, charity mini-marathons and local tennis tournaments.</p></article><article class="edu-card"><h3>Courses &amp; professional development</h3><details class="course"><summary>Microsoft Fabric &amp; Power BI <span>+</span></summary><ul><li>Microsoft Fabric – The Complete Guide (Udemy, 2025)</li><li>Advanced Power BI (2023)</li></ul></details><details class="course"><summary>SQL &amp; Data Engineering <span>+</span></summary><ul><li>Joining Data in SQL (DataCamp, 2025)</li><li>Writing Functions and Stored Procedures in SQL Server (DataCamp, 2024)</li><li>Intermediate SQL Server (DataCamp, 2024)</li><li>SQL Database Design (DataCamp, 2024)</li><li>Intermediate SQL (DataCamp, 2023)</li><li>Snowflake – The Complete Masterclass (Udemy, 2026)</li></ul></details><details class="course"><summary>Azure &amp; Cloud Computing <span>+</span></summary><ul><li>Microsoft Azure Fundamentals (AZ-900) (DataCamp, 2024)</li><li>Microsoft Azure for Data Engineering (Microsoft, 2024)</li><li>Data Storage in Microsoft Azure (Microsoft, 2024)</li><li>Understanding Cloud Computing (DataCamp, 2024)</li><li>Understanding Microsoft Azure Architecture and Services (DataCamp, 2024)</li><li>Understanding Microsoft Azure Management and Governance (DataCamp, 2024)</li><li>AWS Concepts (DataCamp, 2024)</li><li>Databricks (DataCamp, 2024)</li></ul></details><details class="course"><summary>Workflow Automation &amp; Project Management <span>+</span></summary><ul><li>Workflow automation with Make.com – Advanced, Intermediate, Basics (Make, 2024–2025)</li><li>Advanced project management and workflow optimization (ClickUp, 2024)</li></ul></details></article></div></div></section>
+<section class="section partners" aria-labelledby="collaborate"><div class="wrap"><div class="engage-card"><h2 id="collaborate">Flexible ways to work together</h2><div><h3>Direct business engagement</h3><p>Reporting, model improvements, data integration or ongoing support within KPI Board’s existing services.</p></div><div><h3>Partner or subcontractor</h3><p>For BI and ERP consultancies, I can take on clearly scoped workstreams in your delivery process.</p></div><p class="engage-note">I can work as an independent entrepreneur or through my Estonian company, 0372 Holdings OÜ, on a B2B basis. Scope, availability and commercial terms are agreed for each project.</p></div></div></section>
+<section class="section" aria-labelledby="demo-reports"><div class="wrap"><div class="engage-card"><h2 id="demo-reports">Interactive BI report examples</h2><p>Explore 30 clickable report templates with illustrative synthetic data, date controls, filterable charts and detail tables.</p><p><a class="cta" href="/demo-reports/index.html">Explore demo reports ↗</a></p></div></div></section><section class="section" aria-labelledby="projects"><div class="wrap"><div class="section-title"><h2 id="projects">My projects</h2><p>Independent software projects bringing data, automation and digital workflows together.</p></div><div class="project-grid"><a href="https://www.kpiboard.io/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/kpiboard.png" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>KpiBoard.io</h3><p>Business intelligence &amp; data engineering</p></div><span class="arrow" aria-hidden="true">↗</span></a><a href="https://www.metricmap.app/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/metricmap.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>MetricMap.app</h3><p>Analytics for SaaS and e-commerce</p></div><span class="arrow" aria-hidden="true">↗</span></a><a href="https://www.postroutine.io/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/postroutine.png" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>PostRoutine.io</h3><p>Social publishing and automation</p></div><span class="arrow" aria-hidden="true">↗</span></a><a href="https://herculeradar.com/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/herculeradar.png" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>HerculeRadar.com</h3><p>Social listening and brand monitoring</p></div><span class="arrow" aria-hidden="true">↗</span></a><a href="https://videototext.click/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/videototext.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>VideoToText.click</h3><p>Video transcription and text export</p></div><span class="arrow" aria-hidden="true">↗</span></a><a href="https://commenthunter.click/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/commenthunter.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>CommentHunter.click</h3><p>Comment and review data export</p></div><span class="arrow" aria-hidden="true">↗</span></a><a href="https://www.humantext.click/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/humantext.png" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>HumanText.click</h3><p>AI writing tools</p></div><span class="arrow" aria-hidden="true">↗</span></a><a href="https://ugcclone.app/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/ugcclone.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>UgcClone.app</h3><p>Content project</p></div><span class="arrow" aria-hidden="true">↗</span></a><a href="https://retrocar.app/" class="project-card" target="_blank" rel="noopener noreferrer"><div class="project-mark" aria-hidden="true"><img src="/assets/project-icons/retrocar.png" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div><h3>RetroCar.app</h3><p>Classic car discovery</p></div><span class="arrow" aria-hidden="true">↗</span></a></div></div></section>
+<section class="closing"><div class="wrap closing-inner"><div><h2>Let’s solve your reporting challenge.</h2><p>Bring your business question, your data sources and what is holding the process back. We’ll discuss the right next step.</p></div><a class="cta" href="https://cal.com/kpiboard.io/15mins">Book a call ↗</a></div></section></main>
+<footer class="footer-line"><div class="wrap footer-inner"><span>© KPI Board</span><div><a href="/">Home</a><a href="/#services">Services</a><a href="/#Pricing">Pricing</a><a href="https://cal.com/kpiboard.io/15mins">Book a call</a></div></div></footer>
+<script>const toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('nav-menu');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');toggle.textContent=open?'×':'☰'});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle.click();toggle.focus()}});</script></body></html>

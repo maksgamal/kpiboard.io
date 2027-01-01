@@ -9,6 +9,38 @@
 >
   <head>
     <meta charset="utf-8" />
+    <script type="text/javascript">
+      window.__kpiboardConversionReady = (async function () {
+        var url = new URL(window.location.href);
+        var sessionId = url.searchParams.get("session_id");
+        url.searchParams.delete("session_id");
+        url.searchParams.delete("amount");
+        url.searchParams.delete("value");
+        window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+
+        if (!sessionId) return null;
+
+        // The id is kept for one call to our own server, which is the only
+        // thing that can turn it into an amount. What goes into sessionStorage
+        // to stop a reload reporting the same payment twice is a hash of it.
+        var conversionId;
+        try {
+          var bytes = new TextEncoder().encode(sessionId);
+          var digest = await crypto.subtle.digest("SHA-256", bytes);
+          conversionId = Array.from(new Uint8Array(digest))
+            .map(function (byte) {
+              return byte.toString(16).padStart(2, "0");
+            })
+            .join("")
+            .slice(0, 32);
+        } catch (_) {
+          conversionId = crypto.randomUUID
+            ? crypto.randomUUID()
+            : "payment-" + Date.now();
+        }
+        return { sessionId: sessionId, conversionId: conversionId };
+      })();
+    </script>
     <title>Payment successful — KPI BOARD</title>
     <meta content="Payment successful — KPI BOARD" property="og:title" />
     <meta content="Payment successful — KPI BOARD" property="twitter:title" />
@@ -103,7 +135,7 @@
         "script",
         "https://connect.facebook.net/en_US/fbevents.js"
       );
-      fbq("init", "674236568587848");
+      fbq("init", "1455970695151297");
       fbq("track", "PageView");
     </script>
     <style>
@@ -199,12 +231,11 @@
     <script defer src="/_vercel/insights/script.js"></script>
 
     <!-- MetricMap Analytics -->
-    <script
-      defer
-      data-website-id="1874b142-9754-4fb7-a69c-095e402364a9"
-      data-domain="kpiboard.io"
-      src="https://metricmap.tech/js/script.js">
-    </script>
+<script
+  defer
+  data-site="pk_Cn9D5VJlLufd"
+  src="https://www.metricmap.app/metricmap.js"
+></script>
     <style>
 /* Hide Webflow badge */
 .w-webflow-badge {
@@ -221,6 +252,7 @@
       src="js/nq4v4hjm-1.1.1.js"
       type="text/javascript"
     ></script>
+      <link href="/css/site-fixes.css" rel="stylesheet" type="text/css"/>
   </head>
   <body>
     <div class="page-wrapper welcome">
@@ -299,7 +331,7 @@
                     </div>
                     <div class="footer_link-wrap">
                       <a
-                        href="https://www.kpiboard.io/#book"
+                        href="https://www.kpiboard.io/#calc.com"
                         class="nav_menu_link w-nav-link"
                         >Book time</a
                       >
@@ -638,7 +670,7 @@ a,
                     <a
                       id="billing-portal-btn"
                       class="button-home w-button"
-                      href="https://billing.stripe.com/p/login/dRmcN54er42ccFe5mT4wM00"
+                      href="https://billing.stripe.com/p/login/fZuaEQ1xA1yx1Db4GZ2cg00"
                       rel="noopener noreferrer"
                       >Open billing portal</a>
                   </div>
@@ -938,30 +970,59 @@ a,
       type="text/javascript"
     ></script>
     <script type="text/javascript">
-      (function () {
-        var params = new URLSearchParams(window.location.search);
-        var sid = params.get("session_id");
-        if (!sid) return;
-        var amountParam = params.get("amount") || params.get("value");
+      (async function () {
+        var ready = await window.__kpiboardConversionReady;
+        if (!ready) return;
+        var sentKey = "kpiboard_conversion_" + ready.conversionId;
+        if (sessionStorage.getItem(sentKey)) return;
+        sessionStorage.setItem(sentKey, "1");
+
+        // Stripe knows what was paid; this page does not, and the numbers that
+        // used to sit here were invented. The server reads the checkout
+        // session, reports the conversion through the Conversions API, and
+        // hands back the same event id, so the copy sent from the browser is
+        // recognised as that one conversion rather than counted again.
+        var report = null;
+        try {
+          var response = await fetch("/api/purchase", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              sessionId: ready.sessionId,
+              pageUrl: window.location.href,
+            }),
+          });
+          if (response.ok) report = (await response.json()).report;
+        } catch (_) {}
+
+        // No report means there is nothing to report: a reload, or a session
+        // that was never completed. Better silence than a made-up figure.
+        if (!report) return;
+
         var purchasePayload = {
-          transaction_id: sid,
-          currency: "USD",
+          transaction_id: ready.conversionId,
+          currency: report.currency,
+          value: report.value,
         };
-        if (amountParam != null && amountParam !== "") {
-          var parsed = parseFloat(amountParam);
-          if (!isNaN(parsed)) purchasePayload.value = parsed;
-        }
         if (typeof gtag === "function") {
           gtag("event", "purchase", purchasePayload);
           gtag("event", "ads_conversion_PURCHASE_1", purchasePayload);
         }
         if (typeof fbq === "function") {
-          fbq("track", "Subscribe", {currency: "USD"});
+          fbq(
+            "track",
+            report.event,
+            { currency: report.currency, value: report.value },
+            { eventID: report.eventId }
+          );
         }
         if (window.plausible) {
-          plausible("Payment Success");
+          plausible("Payment Success", {
+            revenue: { currency: report.currency, amount: report.value },
+          });
         }
       })();
     </script>
-  <script src="js/site-fixes.js" defer></script></body>
+      <script src="/js/mobile-menu-fix.js"></script>
+  </body>
 </html>

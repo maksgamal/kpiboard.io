@@ -1,0 +1,98 @@
+/*
+ * Fixes for the exported site that belong in CSS rather than in the 645 KB
+ * pages. Keep each one commented with what it is for.
+ */
+
+/* The services grid was shrink-wrapped. Its wrapper centres its children
+ * (.div-block has align-items: center), so the grid sized itself to its
+ * content instead of the container, and the cards came out far narrower than
+ * the section around them. Letting both fill the container is the whole fix:
+ * the column count still comes from the grid, which already steps 3 -> 2 -> 1
+ * down the breakpoints. */
+.services_content-wrapper > .div-block,
+.services_cards-wrapper {
+  width: 100%;
+}
+
+/* Seven cards do not divide into rows of three, so the last one sits alone and
+ * hangs off to the left. Centre it on its row instead. The same happens at the
+ * two-column breakpoint, where it has to span both tracks and then be pulled
+ * back to one card's width. */
+@media screen and (min-width: 992px) {
+  .services_cards-wrapper > :last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .services_cards-wrapper > :last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    width: calc(50% - 15px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* The mobile menu. Webflow's own nav script never runs on this export -- the
+ * menu carries the class nav_menu, not w-nav-menu -- so nothing collapses it
+ * and nothing opens it. The home page had both halves patched inline; every
+ * other page showed the menu permanently unrolled under 992px. This is the
+ * collapsing half, and js/mobile-menu-fix.js is the opening half. */
+@media screen and (max-width: 991px) {
+  .nav_menu {
+    height: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.w-nav-overlay {
+  display: none !important;
+}
+
+/* The booking block on the thank-you page. The page is a dead end otherwise:
+ * someone who has just written to us has nothing to do there. */
+.thankyou_booking {
+  background-color: var(--base-color-neutral--white, #fff);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.thankyou_booking h2 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.thankyou_booking p {
+  margin: 0 0 1.5rem;
+  max-width: 44ch;
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+.thankyou_cal {
+  width: 100%;
+  min-height: 720px;
+}
+
+.thankyou_cal iframe {
+  width: 100% !important;
+  min-height: 700px !important;
+}
+
+@media screen and (max-width: 767px) {
+  .thankyou_booking {
+    padding: 2rem 1rem;
+  }
+  .thankyou_booking h2 {
+    font-size: 1.75rem;
+  }
+}
