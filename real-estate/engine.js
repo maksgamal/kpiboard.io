@@ -39,7 +39,7 @@ function generate(){
  }
  for(const m of markets)for(const agent of m.agents)for(let d=0;d<nDays;d++){
   const day=shift(start,d),dow=new Date(epoch(day)).getUTCDay(),work=dow!==0&&dow!==6;
-  budget.push({market:m.market,agent,day,planGci:work?round(270*m.fx):0,overhead:round((work?72:22)*m.fx),planExpense:round((work?115:35)*m.fx)});
+  budget.push({market:m.market,agent,day,planGci:work?round(1120*m.fx):0,overhead:round((work?72:22)*m.fx),planExpense:round((work?210:65)*m.fx)});
  }
  for(let i=0;i<32;i++){
   const m=markets[i%4],city=pick(m.cities),agent=pick(m.agents),type=pick(['Apartment','Villa']),property='STR-'+String(i+1).padStart(3,'0');
