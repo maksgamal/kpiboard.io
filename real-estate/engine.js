@@ -33,8 +33,8 @@ function generate(){
    if(win)deals.push(lead);
    // Portal activity fact, correlated with generated lead without joining raw deals to all impressions.
    const spend=source==='Direct / referral'?0:round(int(10,65)*m.fx);
-   portal.push({...dim,source,day:ld,views:int(32,440),saves:int(0,18),contacts:1,spend});
-   portal.push({...dim,source,day:shift(ld,-int(0,Math.min(6,days(created,ld)))),views:int(20,220),saves:int(0,12),contacts:0,spend:source==='Direct / referral'?0:round(int(0,24)*m.fx)});
+   portal.push({...dim,source,id:'P-'+i+'-'+j+'-1',day:ld,views:int(32,440),saves:int(0,18),contacts:1,spend});
+   portal.push({...dim,source,id:'P-'+i+'-'+j+'-2',day:shift(ld,-int(0,Math.min(6,days(created,ld)))),views:int(20,220),saves:int(0,12),contacts:0,spend:source==='Direct / referral'?0:round(int(0,24)*m.fx)});
   }
  }
  for(const m of markets)for(const agent of m.agents)for(let d=0;d<nDays;d++){
@@ -130,7 +130,7 @@ const propertiesById=new Map(properties.map(p=>[p.property,p]));
 function match(r,f){return Object.entries(f).every(([k,v])=>v==='All'||k==='stage'||dimsFor(r,k)===v)}
 function collect(report,a,b,filters={}){
  const result=[];if(report.direction&&(!filters.direction||filters.direction==='All'))filters={...filters,direction:'Sale'};
- const put=(r,day,kind,fields)=>result.push({...Object.fromEntries(report.dims.map(d=>[d,dimsFor(r,d)])),day,kind,...fields});
+ const put=(r,day,kind,fields)=>result.push({...Object.fromEntries(report.dims.map(d=>[d,dimsFor(r,d)])),day,kind,recordId:r.id||[r.property||r.agent,day,kind].join(':'),...fields});
  for(const kind of alias[report.id])for(const r of data[kind]){
   if(!match(r,filters))continue;
   if(kind==='properties'){
