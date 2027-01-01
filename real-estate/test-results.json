@@ -1,0 +1,23 @@
+{
+  "checks": 1371,
+  "reports": 10,
+  "properties": 900,
+  "leads": 9135,
+  "deals": 564,
+  "portalEvents": 18270,
+  "budgetRows": 8760,
+  "propertyNights": 23360,
+  "totalDistinctFacts": 60425,
+  "december": {
+    "executive": 469844.64999999997,
+    "inventory": 304,
+    "funnel": 501,
+    "marketing": 1087,
+    "agents": 469844.64999999997,
+    "pipeline": 6635899.7799999835,
+    "commission": 234742.49999999994,
+    "finance": 171888.95,
+    "pricing": 17674974.19,
+    "rentals": 104916.03000000007
+  }
+}

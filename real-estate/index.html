@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KPI Board | Real Estate Intelligence · interactive demo</title><meta name="description" content="Synthetic interactive real estate analytics demo for agencies, brokerages and vacation rental managers."><meta name="robots" content="noindex,nofollow"><style>:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#19221f;background:#f4f6f4;--surface:#fff;--bg:#f4f6f4;--ink:#19221f;--muted:#66756e;--border:#e1e6e2;--accent:#4b7957;--green:#e4f1df;--green2:#b9d4a5;--purple:#b6a1e0;--red:#a84747;--positive:#256845;--warning:#af710b;--shadow:0 2px 10px #22342106;color-scheme:light}
+[data-theme=dark]{--surface:#222825;--bg:#161c19;--ink:#edf2ed;--muted:#a9b9ae;--border:#39443c;--accent:#a9d69b;--green:#344b38;--green2:#729668;--purple:#bca5e4;--red:#ffa9a9;--positive:#9ce0b0;--warning:#f1c370;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}body{background:var(--bg);color:var(--ink);font-size:14px}button,input,select{font:inherit;color:var(--ink)}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--accent)}button{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:9px 12px}button:hover{border-color:var(--accent)}button[aria-pressed=true],.active{background:var(--green)!important;color:var(--ink);font-weight:650;border-color:var(--accent)!important}button:disabled{cursor:not-allowed;opacity:.45}.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.side{height:100vh;position:sticky;top:0;overflow:auto;padding:20px 14px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:22px}.brand{display:flex;gap:10px;align-items:center}.logo{background:#244638;display:grid;place-items:center;width:35px;height:35px;border-radius:9px;color:#d8eec9;font-size:22px;font-weight:750}.brand strong{display:block;font-size:14px;letter-spacing:.01em}.brand small{font-size:10px;color:var(--muted)}.workspace{border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:10px;display:grid;gap:5px}.workspace strong{font-size:12px}.mini,.subtle{color:var(--muted);font-size:11px}.nav-group{display:grid;gap:4px;margin-bottom:15px}.nav-label{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.10em;font-size:10px;padding:5px 8px}.nav-button{border:0;padding:9px 10px;text-align:left;font-size:12px;display:flex;gap:10px;align-items:center;border-radius:7px}.nav-button b{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}.nav-button.active{color:var(--ink)}.side-bottom{margin-top:auto;font-size:11px;color:var(--muted);line-height:1.5}.main{min-width:0;padding:22px clamp(12px,2.4vw,40px) 50px;max-width:1750px;margin:auto;width:100%}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;flex-wrap:wrap}.crumb{font-size:12px;color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:20px;background:var(--green);font-size:11px;font-weight:700;color:var(--ink)}.status-dot{height:7px;width:7px;border-radius:50%;background:var(--accent)}.top-actions{display:flex;align-items:center;gap:6px}.heading{display:flex;align-items:flex-start;gap:16px;justify-content:space-between;flex-wrap:wrap;margin:12px 0 16px}.heading h1{margin:4px 0;font-size:clamp(25px,3.3vw,37px);letter-spacing:-.045em;line-height:1.1}.heading p{max-width:850px;margin:7px 0;font-size:13px;line-height:1.5;color:var(--muted)}a.cta{display:inline-flex;align-items:center;background:#d4eeb4;color:#203b22;padding:12px 16px;border-radius:9px;text-decoration:none;font-size:12px;font-weight:750}.card{background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);min-width:0}.controls{padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}.controls label,.ctl label{font-size:11px;color:var(--muted);font-weight:650;display:grid;gap:4px;min-width:0}.controls select,.controls input,.ctl select,.ctl input{border:1px solid var(--border);border-radius:8px;padding:8px 9px;min-height:38px;background:var(--surface);max-width:100%;font-size:13px}.buttons{display:flex;gap:5px;flex-wrap:wrap}.buttons button{padding:8px 10px;font-size:12px;white-space:nowrap}.period-note{font-size:12px;color:var(--muted);width:100%;padding:4px 0 0}.chips{padding:9px 13px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.chip{background:var(--green);border:1px solid var(--border);font-size:11px;padding:7px 10px;border-radius:20px;max-width:100%;overflow-wrap:anywhere}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:12px 0}.metric{padding:14px;min-height:116px;text-align:left;position:relative;display:flex;flex-direction:column;gap:8px}.metric:hover{border-color:var(--accent)}.metric .name{font-size:11px;font-weight:650;color:var(--muted);line-height:1.2}.metric .value{font-size:clamp(18px,2.4vw,29px);font-weight:760;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.delta{font-size:11px;font-weight:650;display:inline-block}.pos{color:var(--positive)}.neg{color:var(--red)}.neutral{color:var(--muted)}.previous{font-size:11px;color:var(--muted);margin-left:6px}.chart-grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:12px;margin:12px 0}.chart-card{padding:16px;min-width:0}.chart-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap}.chart-head h3,.section-head h3{margin:0;font-size:15px;letter-spacing:-.02em}.chart-head p,.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.4}.chart-head .mini{white-space:normal}.trend{width:100%;display:block;height:auto;min-height:160px}.trend text{fill:var(--muted);font-size:11px;font-family:inherit}.trend circle{cursor:pointer}.legend{display:flex;gap:12px;color:var(--muted);font-size:11px;flex-wrap:wrap}.legend i{width:9px;height:9px;display:inline-block;border-radius:3px;margin-right:4px;background:var(--accent)}.legend i.prev{background:var(--purple)}.bars{display:grid;gap:7px}.bar-row{display:grid;grid-template-columns:minmax(81px,1fr) minmax(80px,1.4fr) minmax(65px,auto);gap:9px;align-items:center;padding:6px 0;width:100%;background:transparent;border:0;text-align:left}.bar-row:hover{background:var(--bg)}.bar-row .bar-label{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track{height:12px;background:var(--bg);border-radius:4px;overflow:hidden;position:relative}.track>i{height:100%;display:block;background:var(--green2);border-radius:4px;min-width:0}.bar-row .bar-val{text-align:right;font-variant-numeric:tabular-nums;font-size:11px;font-weight:650}.section-head{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;padding:15px 16px;border-bottom:1px solid var(--border)}.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.tablewrap{overflow:auto;max-width:100%;min-width:0}.tablewrap table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}.tablewrap th{background:var(--bg);color:var(--muted);font-weight:650;text-align:right;padding:10px;white-space:nowrap;border-bottom:1px solid var(--border)}.tablewrap td{padding:10px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}.tablewrap th:first-child,.tablewrap td:first-child{text-align:left}.tablewrap tr:last-child td{border-bottom:0}.tablewrap tr:hover td{background:var(--bg)}.clickable{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}.tablewrap .total{font-weight:750;background:var(--green)}.tablewrap td.heat{background:color-mix(in srgb,var(--green2) var(--heat,0%),transparent)}.table-footer{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:11px;flex-wrap:wrap}.wide-card{margin:12px 0}.insight{margin:12px 0;padding:13px 16px;border-left:3px solid var(--accent);display:flex;align-items:center;gap:12px;line-height:1.5;font-size:12px}.insight strong{color:var(--ink)}.insight p{margin:0;color:var(--muted)}details{padding:14px 16px;margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:13px}.passport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.passport>div{border:1px solid var(--border);padding:10px;border-radius:8px}.passport strong{font-size:12px}.passport p{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.55}.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source{border:1px solid var(--border);border-radius:8px;padding:10px;font-size:12px;line-height:1.5}.source p{margin:6px 0;color:var(--muted)}.footer{margin:24px 0;color:var(--muted);font-size:11px;line-height:1.6}.mobile-report{display:none}.empty{padding:24px;text-align:center;color:var(--muted)}.link-button{border:0;background:transparent;font-size:11px;color:var(--accent);text-decoration:underline;padding:0}.funnel-track{height:24px;background:var(--green2);border-radius:4px}.funnel-title{font-size:12px}.matrix-legend{padding:12px 16px;font-size:11px;color:var(--muted)}.labelled{font-size:10px;text-transform:uppercase;letter-spacing:.10em;color:var(--accent);font-weight:750}.no-wrap{white-space:nowrap}
+@media(max-width:1040px){.app{grid-template-columns:180px minmax(0,1fr)}.side{padding:15px 8px}.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.chart-card{padding:14px}}
+@media(max-width:760px){.app{display:block}.side{display:none}.mobile-report{display:block;width:100%;padding:11px;border:1px solid var(--border);background:var(--surface);border-radius:9px;font-size:15px;margin:8px 0 12px}.main{padding:12px 11px 30px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric{padding:11px;min-height:100px}.metric .value{font-size:22px}.metric .name{font-size:11px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.controls .buttons,.controls .period-note{grid-column:1/-1;min-width:0}.controls select,.controls input{width:100%;min-height:42px}.buttons button{min-height:38px}.heading{margin:10px 0;gap:8px}.heading p{font-size:12px}.topline{margin:0}.top-actions button{font-size:11px;padding:7px}.chart-card{padding:12px}.chart-grid{gap:8px}.passport,.source-grid{grid-template-columns:1fr}.section-head{padding:12px}.section-head .ctl{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ctl label select,.ctl label input{width:100%}.tablewrap table{font-size:11px}.tablewrap td,.tablewrap th{padding:8px}.bar-row{grid-template-columns:minmax(65px,1fr) minmax(60px,1.5fr) minmax(60px,auto);gap:6px}.bar-row .bar-label{font-size:11px}}
+@media(max-width:350px){.metric .value{font-size:18px}.controls{grid-template-columns:1fr}.metric-grid{gap:5px}.top-actions{flex-wrap:wrap}}
+</style></head><body><div class="app"><aside class="side"><div class="brand"><div class="logo">k.</div><div><strong>KPI BOARD</strong><small>Real Estate Intelligence</small></div></div><div class="workspace"><span class="mini">DEMO WORKSPACE</span><strong>Atlas Realty Group</strong><span class="subtle">Fictional multi-market agency</span></div><nav id="nav" aria-label="Reports"></nav><div class="side-bottom"><strong>2025–2026 demonstration</strong><br>Spain · Italy · Switzerland · United States<br><br>Independent analytics · synthetic data. No integrations activated.</div></aside><main class="main"><div class="topline"><div><span class="crumb">KPI Board / Real Estate / Demo</span> <span class="pill"><i class="status-dot"></i> Synthetic dataset</span></div><div class="top-actions"><span class="mini" id="demo-count"></span><button id="theme">◐ Dark</button></div></div><select id="mob" class="mobile-report" aria-label="Choose report"></select><header id="heading" class="heading"></header><section id="controls" class="card controls"></section><section id="chips" class="card chips"></section><div id="metrics" class="metric-grid"></div><div id="charts" class="chart-grid"></div><div id="extras" class="chart-grid"></div><section id="insight" class="card insight"></section><section id="summary" class="card wide-card"></section><section id="pivot" class="card wide-card"></section><section id="raw" class="card wide-card"></section><details class="card" id="passport"></details><details class="card" id="sources"></details><p class="footer">KPI Board Real Estate Intelligence · original concept demo. All people, records, prices, agency names and FX rates fictional/illustrative; not actual portal performance, valuation, financial reports or investment advice. No client information uploaded. No live integration. <a href="https://www.kpiboard.io/">KPI Board</a></p></main></div><script>/* Original KPI Board demo calculation engine. No customer or market data. */
+(function(root){
+const DAY=86400000, start='2025-01-01', end='2026-12-31';
+const epoch=d=>Date.parse(d+'T00:00:00Z'),date=n=>new Date(n).toISOString().slice(0,10),shift=(d,n)=>date(epoch(d)+DAY*n),days=(a,b)=>Math.round((epoch(b)-epoch(a))/DAY),inPeriod=(d,a,b)=>d&&d>=a&&d<=b;
+let seed=4291;const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),int=(a,b)=>Math.floor(a+random()*(b-a+1)),pick=a=>a[int(0,a.length-1)],round=v=>Math.round(v*100)/100;
+const markets=[
+{market:'Spain',country:'ES',currency:'EUR',fx:1.09,cities:['Marbella','Valencia','Barcelona'],portal:['idealista','Fotocasa','Direct / referral'],agents:['Lucía M.','Álvaro R.','Sofia V.']},
+{market:'Italy',country:'IT',currency:'EUR',fx:1.09,cities:['Como','Milan','Florence'],portal:['Immobiliare.it','idealista','Direct / referral'],agents:['Giulia B.','Marco F.','Elena C.']},
+{market:'Switzerland',country:'CH',currency:'CHF',fx:1.12,cities:['Geneva','Zurich','Lugano'],portal:['Homegate','ImmoScout24','Direct / referral'],agents:['Nina S.','Luca P.','Marc D.']},
+{market:'United States',country:'US',currency:'USD',fx:1,cities:['Miami','Austin','San Diego'],portal:['Zillow','MLS / IDX','Direct / referral'],agents:['Alex T.','Jordan W.','Taylor K.']}
+];
+const properties=[],leads=[],portal=[],deals=[],budget=[],nights=[];
+const stageWeight={New:.02,Contacted:.08,Qualified:.18,Viewing:.32,Offer:.55,Contract:.85,Closed:1,Lost:0};
+const nDays=days(start,end)+1;
+const base=(m,agent,city,type,direction,property)=>({market:m.market,agent,city,type,direction,property});
+function generate(){
+ for(let i=0;i<900;i++){
+  const m=markets[i%4],agent=pick(m.agents),city=pick(m.cities),type=pick(['Apartment','Villa','Townhouse','Commercial']),direction=random()<.78?'Sale':'Long-term rental',id='RE-'+String(i+1).padStart(4,'0'),created=shift(start,int(0,nDays-1)),sqm=int(55,type==='Villa'?370:180);
+  const priceLocal=Math.round((direction==='Sale'?(m.market==='Switzerland'?9400: m.market==='United States'?5100:3900)*sqm*(.65+random()*.9):sqm*11*(.6+random()*1.8))/100)*100;
+  const ask=round(priceLocal*m.fx),dom=int(22,195),exit=shift(created,dom),outcome=random()<.64?'Closed':random()<.42?'Withdrawn':'Open';
+  const closing=outcome==='Closed'?exit:null,withdrawal=outcome==='Withdrawn'?exit:null,activeUntil=closing||withdrawal||shift(end,300);
+  const actual=round(ask*(.88+random()*.15)),dim=base(m,agent,city,type,direction,id);
+  const p={...dim,created,closing,withdrawal,ask,priceLocal,currency:m.currency,sqm,exclusive:random()<.62,actual,activeUntil};
+  properties.push(p);
+  let n=int(5,15),winIndex=outcome==='Closed'?int(0,n-1):-1;
+  for(let j=0;j<n;j++){
+   const win=j===winIndex, maxLead=Math.max(0,Math.min(days(created,activeUntil)-1,days(created,end))), lag=win?Math.max(0,Math.min(dom-18,maxLead)):int(0,maxLead),ld=shift(created,lag),source=pick(m.portal),respond=random()<.89||win,qual=respond&&(random()<.68||win),view=qual&&(random()<.72||win),offer=view&&(random()<.34||win),contract=offer&&(random()<.30||win),rmin=respond?int(3,180):null;
+   const contact=respond?shift(ld, rmin>120?1:0):null,qualDate=qual?shift(ld,win?2:int(1,6)):null,viewDate=view?shift(qualDate,win?3:int(2,12)):null,offerDate=offer?shift(viewDate,win?3:int(1,10)):null,contractDate=contract?shift(offerDate,win?3:int(2,15)):null;
+   const closeDate=win?closing:null, candidateLost=!win&&random()<.7?shift(ld,int(16,120)):null, lostDate=!win&&(closing||withdrawal)?[candidateLost,closing||withdrawal].filter(Boolean).sort()[0]:candidateLost;
+   const actualGci=win?round(actual*(direction==='Sale'?(.015+random()*.025):(.45+random()*.5))):0, split=round(actualGci*(.37+random()*.22)),referral=source==='Direct / referral'?round(actualGci*.08):0,bonus=win&&random()<.22?round(actualGci*.04):0,payDate=win?shift(closeDate,int(2,45)):null;
+   const lead={...dim,source,id:'L-'+i+'-'+j,day:ld,contact,qualDate,viewDate,offerDate,contractDate,closeDate,lostDate,responseMinutes:rmin,ask,actual,actualGci,split,referral,bonus,payDate,sqm,currency:m.currency,originalPrice:round(actual/m.fx)};
+   leads.push(lead);
+   if(win)deals.push(lead);
+   // Portal activity fact, correlated with generated lead without joining raw deals to all impressions.
+   const spend=source==='Direct / referral'?0:round(int(10,65)*m.fx);
+   portal.push({...dim,source,day:ld,views:int(32,440),saves:int(0,18),contacts:1,spend});
+   portal.push({...dim,source,day:shift(ld,-int(0,Math.min(6,days(created,ld)))),views:int(20,220),saves:int(0,12),contacts:0,spend:source==='Direct / referral'?0:round(int(0,24)*m.fx)});
+  }
+ }
+ for(const m of markets)for(const agent of m.agents)for(let d=0;d<nDays;d++){
+  const day=shift(start,d),dow=new Date(epoch(day)).getUTCDay(),work=dow!==0&&dow!==6;
+  budget.push({market:m.market,agent,day,planGci:work?round(270*m.fx):0,overhead:round((work?72:22)*m.fx),planExpense:round((work?115:35)*m.fx)});
+ }
+ for(let i=0;i<32;i++){
+  const m=markets[i%4],city=pick(m.cities),agent=pick(m.agents),type=pick(['Apartment','Villa']),property='STR-'+String(i+1).padStart(3,'0');
+  for(let d=0;d<nDays;d++){
+   const day=shift(start,d),month=Number(day.slice(5,7)),peak=m.market==='Switzerland'?[12,1,2,7,8].includes(month):[6,7,8,9].includes(month),available=random()>.10,booked=available&&random()<(peak?.82:.43),source=booked?pick(['Airbnb','Booking.com','VRBO','Direct booking']):'Unbooked',revenue=booked?round((type==='Villa'?230:98)*(peak?1.5:1)*m.fx*(.8+random()*.5)):0;
+   nights.push({...base(m,agent,city,type,'Vacation rental',property),source,day,available:+available,booked:+booked,revenue,channelFee:round(revenue*(source==='Direct booking'?.04:.13)),ownerNet:round(revenue*.71)});
+  }
+ }
+}
+generate();
+const metrics={
+ leads:['CRM leads','count','Lead-created date; one distinct synthetic CRM inquiry.'],
+ contacted:['Contacted leads','count','Created in period and contacted by period end.'],
+ qualified:['Qualified leads','count','Created in period and qualified by period end.'],
+ viewings:['Leads with viewing','count','Created in period, at least one viewing by period end; not appointment count.'],
+ offers:['Leads with offer','count','Created in period, offer by period end.'],
+ contracts:['Leads under contract','count','Created in period, reached contract by period end.'],
+ cohortClosed:['Cohort closings','count','Lead-created cohort closing by period end; not all closings in period.'],
+ cohortConversion:['Lead → closed','rate','Cohort closings / leads; recent cohorts have less time to mature.'],
+ response:['Avg response','minutes','Sum of first response minutes / contacted leads.'],
+ fast:['Response ≤ 15 min','rate','Contacted within 15 minutes / leads contacted in the cohort.'],
+ listings:['Active listings','count','Distinct listing inventory at period end, never sum across dates.'],
+ newListings:['New listings','count','Listing-created date in period.'],
+ aged:['Active > 90 days','count','Still-active listings with days on market > 90 at period end.'],
+ dom:['Avg active DOM','days','Days of active inventory at end / active listings.'],
+ exclusive:['Exclusive share','rate','Exclusive active listings / active inventory.'],
+ activeAsk:['Active ask value','money','Sum of asking price at period end (synthetic USD equivalent).'],
+ views:['Listing views','count','Portal detail views, not unique people.'],
+ saves:['Favorites','count','Synthetic portal favorites.'],
+ contacts:['Portal enquiries','count','Provider event count; not deduplicated people across portals.'],
+ contactRate:['Enquiries / views','rate','Portal enquiries divided by portal detail views.'],
+ spend:['Marketing spend','money','Cost of portal / campaign events in period.'],
+ cpl:['Cost / enquiry','money','Marketing spend divided by portal enquiries.'],
+ cohortGci:['Cohort GCI realized','money','Commission on closes by period end attributed to leads created within period; not same as period-close GCI.'],
+ roi:['Cohort GCI / spend','multiple','Cohort commission / tracked portal spend. This is not net ROI or causal attribution.'],
+ closed:['Closed deals','count','Distinct closed transactions by closing date in selected period.'],
+ volume:['Sale / lease value','money','Deal value in USD-equivalent; sale and monthly rent are different units, do not mix.'],
+ gci:['Gross commission (GCI)','money','Gross commissions on deals closed in period.'],
+ avgGci:['GCI / closing','money','GCI divided by number of closed deals.'],
+ split:['Agent payout','money','Agent share of closed commission before bonus.'],
+ bonus:['Agent bonuses','money','Illustrative bonuses earned on closed deals.'],
+ referral:['Referral fees','money','External referral cost of closed deals.'],
+ net:['Brokerage commission','money','GCI - splits - referral - bonus, before marketing and overhead.'],
+ paid:['Paid GCI','money','GCI on deals closed in period with payment by period end.'],
+ unpaid:['Unpaid cohort GCI','money','GCI on period-closed deals not paid by period end; not total balance sheet receivable.'],
+ closedDOM:['Avg closed DOM','days','Listing-create to close elapsed days / closed deals.'],
+ saleRatio:['Close / ask','rate','Combined close prices / original asking prices, same contract direction only.'],
+ priceM2:['Price / m²','money','Sum sale or monthly-rent value / sum area, not median market price.'],
+ pipeline:['Open opportunities','count','Qualified, viewing, offer or contract opportunities at end; distinct prospects, may refer to the same property.'],
+ potential:['Pipeline value','money','Illustrative commission opportunity based on ask × assumed fee; not booked revenue.'],
+ weighted:['Weighted GCI forecast','money','Potential GCI × illustrative stage probability, not a guarantee.'],
+ stale:['Stale opportunities','count','Open opportunities with last recorded stage > 30 days before period end.'],
+ planGci:['GCI target','money','Synthetic daily planned GCI, summed for exact period.'],
+ overhead:['Operating costs','money','Synthetic expense allocations; not audited financials.'],
+ planExpense:['Cost budget','money','Synthetic daily non-commission cost target.'],
+ profit:['Contribution','money','Brokerage commission minus marketing and operating costs; before tax.'],
+ profitMargin:['Contribution margin','rate','Contribution / gross commission.'],
+ gciVsPlan:['GCI vs target','rate','Actual GCI / synthetic target.'],
+ costVar:['Budget less costs','money','Cost budget − marketing − operating costs. Positive favorable.'],
+ available:['Bookable nights','count','Property-night days available to guests (excluding blocked nights).'],
+ booked:['Booked nights','count','Booked eligible property-nights in selected stay period.'],
+ occupancy:['Occupancy','rate','Booked nights / bookable nights.'],
+ rentalRevenue:['Night revenue','money','Gross synthetic stay revenue, not payment date.'],
+ adr:['ADR','money','Gross night revenue / booked nights.'],
+ revpan:['RevPAN','money','Gross night revenue / bookable nights.'],
+ channelFee:['Channel fees','money','Modeled fees on booked nights.'],
+ ownerNet:['Owner proceeds (model)','money','Illustrative 71% of night revenue; not settlement or income statement.']
+};
+const common=['market','agent','city','type','direction','property'];
+const reports=[
+ {id:'executive',title:'Executive overview',group:'Business',note:'Revenue, lead flow and marketing costs in one place. Separate close-date and lead-created measures; no market claims.',keys:['gci','net','profit','closed','leads','spend','cohortConversion','avgGci'],primary:'gci',dims:['market','agent'],chart:'market'},
+ {id:'inventory',title:'Listing portfolio',group:'Sales',note:'Inventory as of the last day: active, aging, asking value and exclusivity. New listings use their actual listing-created date.',keys:['listings','newListings','aged','dom','exclusive','activeAsk'],primary:'listings',dims:common,chart:'city',stock:true},
+ {id:'funnel',title:'Lead conversion & SLA',group:'Sales',note:'Same lead-created cohort measured by period end. Response speed and mature outcomes; short windows are not comparable to fully mature cohorts.',keys:['leads','contacted','qualified','viewings','offers','contracts','cohortClosed','cohortConversion','response','fast'],primary:'qualified',dims:[...common,'source'],chart:'source',funnel:true},
+ {id:'marketing',title:'Portal & marketing ROI',group:'Growth',note:'Portal views, favorites, enquiries, costs and cohort GCI. Lead source attribution is modeled, not guaranteed. No marketplace access claimed.',keys:['views','saves','contacts','contactRate','spend','cpl','cohortGci','roi'],primary:'contacts',dims:[...common,'source'],chart:'source'},
+ {id:'agents',title:'Agent scorecard',group:'Business',note:'Individual activity and close-date output; cohort conversion, first response, gross earnings and earned bonuses.',keys:['closed','gci','avgGci','split','bonus','leads','cohortConversion','response'],primary:'gci',dims:['market','agent','city','type','direction','source','property'],chart:'agent'},
+ {id:'pipeline',title:'Deal pipeline & forecast',group:'Sales',note:'Open qualified opportunities at end of period; multiple prospects can pursue the same property. Stage weights are illustrative and configurable in source.',keys:['pipeline','potential','weighted','stale'],primary:'weighted',dims:[...common,'source','stage'],chart:'stage',stock:true},
+ {id:'commission',title:'Commission & payouts',group:'Finance',note:'Closing-date gross commission, agent splits, bonuses, referral costs and payment status at period end.',keys:['gci','split','referral','bonus','net','paid','unpaid','closed','avgGci'],primary:'net',dims:[...common,'source'],chart:'agent'},
+ {id:'finance',title:'Brokerage P&L & plan',group:'Finance',note:'Illustrative contribution P&L. Revenue is commission, not property transaction value. Costs/targets are allocated only by agent and market.',keys:['gci','planGci','gciVsPlan','net','spend','overhead','planExpense','costVar','profit','profitMargin'],primary:'profit',dims:['market','agent'],chart:'market'},
+ {id:'pricing',title:'Local markets & pricing',group:'Sales',note:'Agency’s own closed portfolio only, not all properties in a city. Sale and monthly long-term rent are separated. Currency conversion uses synthetic fixed rates.',keys:['volume','closed','priceM2','saleRatio','closedDOM','avgGci'],primary:'volume',dims:common,chart:'city',direction:true},
+ {id:'rentals',title:'Vacation rental performance',group:'Rentals',note:'Property-night grain across holiday homes. Bookable nights exclude owner/maintenance blocks. Channel revenue, occupancy, ADR, RevPAN and owner model.',keys:['available','booked','occupancy','rentalRevenue','adr','revpan','channelFee','ownerNet'],primary:'rentalRevenue',dims:[...common,'source'],chart:'source'}
+];
+const dimLabel={market:'Country',agent:'Agent',city:'Office / city',type:'Property type',direction:'Business line',property:'Property ID',source:'Source / portal',stage:'Stage',day:'Date'};
+const alias={executive:['leads','deals','portal','budget'],inventory:['properties'],funnel:['leads'],marketing:['portal','leads'],agents:['leads','deals'],pipeline:['leads'],commission:['deals'],finance:['deals','portal','budget'],pricing:['deals'],rentals:['nights']};
+const data={properties,leads,portal,deals,budget,nights};
+function stage(l,e){if(l.closeDate&&l.closeDate<=e)return 'Closed';if(l.lostDate&&l.lostDate<=e)return 'Lost';if(l.contractDate&&l.contractDate<=e)return 'Contract';if(l.offerDate&&l.offerDate<=e)return 'Offer';if(l.viewDate&&l.viewDate<=e)return 'Viewing';if(l.qualDate&&l.qualDate<=e)return 'Qualified';if(l.contact&&l.contact<=e)return 'Contacted';return 'New'}
+const dimsFor=(r,k)=>r[k]??'Unassigned';
+const propertiesById=new Map(properties.map(p=>[p.property,p]));
+function match(r,f){return Object.entries(f).every(([k,v])=>v==='All'||k==='stage'||dimsFor(r,k)===v)}
+function collect(report,a,b,filters={}){
+ const result=[];if(report.direction&&(!filters.direction||filters.direction==='All'))filters={...filters,direction:'Sale'};
+ const put=(r,day,kind,fields)=>result.push({...Object.fromEntries(report.dims.map(d=>[d,dimsFor(r,d)])),day,kind,...fields});
+ for(const kind of alias[report.id])for(const r of data[kind]){
+  if(!match(r,filters))continue;
+  if(kind==='properties'){
+   const isActive=r.created<=b&&(!r.closing||r.closing>b)&&(!r.withdrawal||r.withdrawal>b);
+   if(isActive)put(r,b,'Active listing',{listings:1,aged:+(days(r.created,b)>90),domDays:days(r.created,b),exclusiveCount:+r.exclusive,activeAsk:r.ask});
+   if(inPeriod(r.created,a,b))put(r,r.created,'New listing',{newListings:1});
+  }else if(kind==='leads'){
+   if(report.id==='pipeline'){
+    if(r.day>b)continue;const s=stage(r,b);if(!['Qualified','Viewing','Offer','Contract'].includes(s))continue;
+    if(filters.stage&&filters.stage!=='All'&&s!==filters.stage)continue;
+    const last=[r.day,r.contact,r.qualDate,r.viewDate,r.offerDate,r.contractDate].filter(d=>d&&d<=b).sort().at(-1);
+    const potential=round(r.ask*(r.direction==='Sale'?.026:.65));
+    put({...r,stage:s},b,'Open opportunity',{pipeline:1,potential,weighted:round(potential*stageWeight[s]),stale:+(days(last,b)>30)});
+   }else if(inPeriod(r.day,a,b)){
+    const reached=d=>+(!!d&&d<=b&&(!r.lostDate||d<=r.lostDate));
+    const contacted=reached(r.contact),closed=reached(r.closeDate);
+    put(r,r.day,'Lead cohort',{leads:1,contacted,qualified:reached(r.qualDate),viewings:reached(r.viewDate),offers:reached(r.offerDate),contracts:reached(r.contractDate),cohortClosed:closed,responseSum:contacted?r.responseMinutes:0,fastCount:contacted&&r.responseMinutes<=15?1:0,cohortGci:closed?r.actualGci:0});
+   }
+  }else if(kind==='deals'){
+   if(!inPeriod(r.closeDate,a,b))continue;
+   put(r,r.closeDate,'Closed transaction',{closed:1,volume:r.actual,askClosed:r.ask,gci:r.actualGci,split:r.split,bonus:r.bonus,referral:r.referral,paid:r.payDate<=b?r.actualGci:0,unpaid:r.payDate>b?r.actualGci:0,closedDomDays:days(propertiesById.get(r.property).created,r.closeDate),sqm:r.sqm});
+  }else if(kind==='portal'&&inPeriod(r.day,a,b)){
+   put(r,r.day,'Portal activity',{views:r.views,saves:r.saves,contacts:r.contacts,spend:r.spend});
+  }else if(kind==='budget'&&inPeriod(r.day,a,b)){
+   put(r,r.day,'Operating cost / plan',{planGci:r.planGci,overhead:r.overhead,planExpense:r.planExpense});
+  }else if(kind==='nights'&&inPeriod(r.day,a,b)){
+   put(r,r.day,'Property night',{available:r.available,booked:r.booked,rentalRevenue:r.revenue,channelFee:r.channelFee,ownerNet:r.ownerNet});
+  }
+ }
+ return result;
+}
+const sum=(rows,k)=>rows.reduce((s,r)=>s+(r[k]??0),0),ratio=(a,b)=>b?a/b:null;
+function calc(rows,k){
+ const s=k=>sum(rows,k); if(!rows.length)return null;
+ switch(k){
+ case'net':return s('gci')-s('split')-s('referral')-s('bonus');
+ case'profit':return calc(rows,'net')-s('spend')-s('overhead');
+ case'profitMargin':return ratio(calc(rows,'profit'),s('gci'));
+ case'gciVsPlan':return ratio(s('gci'),s('planGci'));
+ case'costVar':return s('planExpense')-s('spend')-s('overhead');
+ case'avgGci':return ratio(s('gci'),s('closed'));
+ case'cohortConversion':return ratio(s('cohortClosed'),s('leads'));
+ case'response':return ratio(s('responseSum'),s('contacted'));
+ case'fast':return ratio(s('fastCount'),s('contacted'));
+ case'dom':return ratio(s('domDays'),s('listings'));
+ case'exclusive':return ratio(s('exclusiveCount'),s('listings'));
+ case'contactRate':return ratio(s('contacts'),s('views'));
+ case'cpl':return ratio(s('spend'),s('contacts'));
+ case'roi':return ratio(s('cohortGci'),s('spend'));
+ case'closedDOM':return ratio(s('closedDomDays'),s('closed'));
+ case'saleRatio':return ratio(s('volume'),s('askClosed'));
+ case'priceM2':return ratio(s('volume'),s('sqm'));
+ case'occupancy':return ratio(s('booked'),s('available'));
+ case'adr':return ratio(s('rentalRevenue'),s('booked'));
+ case'revpan':return ratio(s('rentalRevenue'),s('available'));
+ default:return s(k)
+ }
+}
+function options(report,d){if(d==='stage')return ['Qualified','Viewing','Offer','Contract'];if(report.direction&&d==='direction')return ['Sale','Long-term rental'];return [...new Set(alias[report.id].flatMap(k=>data[k].map(r=>r[d]).filter(Boolean)))].sort()}
+function group(rows,d){const out=new Map;for(const r of rows){const key=dimsFor(r,d);if(!out.has(key))out.set(key,[]);out.get(key).push(r)}return out}
+const format=(v,k)=>{if(v==null||!Number.isFinite(v))return '—';let type=metrics[k]?.[1]||'count';if(type==='rate')return (100*v).toLocaleString('en-US',{maximumFractionDigits:1})+'%';if(type==='multiple')return v.toFixed(2)+'×';if(type==='money')return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:['cpl','adr','revpan','priceM2'].includes(k)?2:0});return v.toLocaleString('en-US',{maximumFractionDigits:type==='count'?0:1})+(type==='minutes'?' min':type==='days'?' d':'')};
+const api={start,end,markets,properties,leads,deals,portal,budget,nights,metrics,reports,dimLabel,stage,format,calc,collect,group,options,shift,days,inPeriod};
+if(typeof module!=='undefined')module.exports=api;else root.RE=api;
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>(function(){
+'use strict';
+const {reports,metrics,dimLabel,calc,collect,format,group,options,shift,days,start,end}=window.RE;
+const byId=x=>document.getElementById(x),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),attr=esc;
+const negative=new Set(['cpl','spend','aged','dom','response','stale','unpaid','overhead','channelFee','closedDOM']);
+const positive=new Set(['gci','net','profit','closed','listings','qualified','cohortConversion','fast','contactRate','roi','weighted','profitMargin','gciVsPlan','costVar','occupancy','rentalRevenue','adr','revpan','ownerNet','paid','cohortGci','avgGci']);
+const groups=['Business','Sales','Growth','Finance','Rentals'];
+const state={id:reports.some(r=>r.id===location.hash.slice(1))?location.hash.slice(1):'executive',period:'30',a:shift(end,-29),b:end,compare:'prev',f:{},metric:null,dim:null,pivot:null,more:[],page:0,search:'',sort:'desc',theme:'light'};
+try{state.theme=localStorage.getItem('kpi-real-estate-theme')||'light'}catch(_){}
+const current=()=>reports.find(r=>r.id===state.id);
+function setReport(id){if(!reports.some(r=>r.id===id))return;state.id=id;const r=current();state.f=r.direction?{direction:'Sale'}:{};state.metric=r.primary;state.dim=r.chart;state.pivot=r.dims.find(d=>d!==r.chart)||null;state.more=[];state.page=0;state.search='';if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);render()}
+function setPeriod(p){state.period=p;state.b=end;state.a=p==='all'?start:shift(end,1-Number(p));state.page=0;render()}
+function selectedRange(){let a=state.a,b=state.b;if(a<start||b>end||a>b)return null;return [a,b]}
+function priorRange(){const n=days(state.a,state.b)+1;if(state.compare==='none')return null;let a,b;if(state.compare==='yoy'){const d=new Date(state.a+'T00:00:00Z');d.setUTCFullYear(d.getUTCFullYear()-1);a=d.toISOString().slice(0,10);b=shift(a,n-1)}else{b=shift(state.a,-1);a=shift(b,1-n)}return a<start||b>end?null:[a,b]}
+function delta(v,p,k){if(v==null||p==null)return '<span class="delta neutral">—</span>';const diff=v-p,unit=metrics[k][1],tone=positive.has(k)?diff>=0?'pos':'neg':negative.has(k)?diff<=0?'pos':'neg':'neutral';let val=unit==='rate'?((diff*100>=0?'+':'')+(diff*100).toFixed(1)+' pp'):p===0?'—':((diff/Math.abs(p)>=0?'+':'')+(100*diff/Math.abs(p)).toFixed(1)+'%');return '<span class="delta '+tone+'">'+esc(val)+'</span>'}
+const opt=(value,label,sel)=>'<option value="'+attr(value)+'" '+(value===sel?'selected':'')+'>'+esc(label)+'</option>';
+const select=(id,label,opts,sel)=>'<label>'+esc(label)+'<select id="'+id+'">'+opts.map(x=>Array.isArray(x)?opt(x[0],x[1],sel):opt(x,x,sel)).join('')+'</select></label>';
+function buttonFilter(d,v,label,cls='clickable'){return '<span class="'+cls+'" role="button" tabindex="0" data-filter-d="'+attr(d)+'" data-filter-v="'+attr(v)+'">'+esc(label)+'</span>'}
+function nav(r){byId('nav').innerHTML=groups.map(g=>'<div class="nav-group"><div class="nav-label">'+g+'</div>'+reports.filter(x=>x.group===g).map(x=>'<button class="nav-button '+(x.id===r.id?'active':'')+'" data-report="'+x.id+'"><b>'+String(reports.indexOf(x)+1).padStart(2,'0')+'</b>'+esc(x.title)+'</button>').join('')+'</div>').join('');byId('mob').innerHTML=reports.map(x=>opt(x.id,x.title,r.id)).join('')}
+function bars(rows,d,k,lim=12){const entries=[...group(rows,d)].map(([v,q])=>[v,calc(q,k)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(x=>Math.abs(x[1])));return entries.length?'<div class="bars">'+entries.slice(0,lim).map(([v,n])=>'<button class="bar-row" title="'+attr(v+': '+format(n,k)+' (click to filter)')+'" data-filter-d="'+d+'" data-filter-v="'+attr(v)+'"><span class="bar-label">'+esc(v)+'</span><span class="track"><i style="width:'+Math.max(0,100*Math.abs(n)/max)+'%;'+(n<0?'background:var(--red)':'')+'"></i></span><span class="bar-val">'+esc(format(n,k))+'</span></button>').join('')+'</div>'+(entries.length>lim?'<p class="mini">Top '+lim+' of '+entries.length+' segments; summary and pivot below.</p>':''):'<div class="empty">No data for this filter.</div>'}
+function trend(r,k,pr){
+ const n=days(state.a,state.b)+1,step=Math.ceil(n/Math.min(9,n)),points=[];
+ for(let i=0;i<n;i+=step){const a=shift(state.a,i),b=shift(state.a,Math.min(n-1,i+step-1));const q=collect(r,a,b,state.f),p=pr?collect(r,shift(pr[0],i),shift(pr[0],Math.min(n-1,i+step-1)),state.f):[];points.push({a,b,v:calc(q,k),p:pr?calc(p,k):null})}
+ const values=points.flatMap(q=>[q.v,q.p]).filter(Number.isFinite),min=Math.min(0,...values),max=Math.max(1,...values),W=680,H=228,left=76,right=20,top=15,bottom=34,span=max-min||1;
+ const x=i=>left+(W-left-right)*(points.length===1?.5:i/(points.length-1)),y=v=>top+(H-top-bottom)*(max-v)/span;
+ const path=key=>{let seen=false;return points.map((p,i)=>{if(p[key]==null){seen=false;return ''}let d=(seen?'L':'M')+x(i).toFixed(1)+','+y(p[key]).toFixed(1);seen=true;return d}).join(' ')};
+ const ticks=Array.from({length:4},(_,i)=>min+(max-min)*i/3);
+ return '<svg class="trend" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+attr(metrics[k][0]+' trend by period')+'">'+ticks.map(v=>'<line x1="'+left+'" x2="'+(W-right)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--border)" stroke-dasharray="3 4"/><text x="'+(left-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+esc(short(v,k))+'</text>').join('')+(pr?'<path d="'+path('p')+'" stroke="var(--purple)" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>':'')+'<path d="'+path('v')+'" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+points.map((p,i)=>(p.v==null?'':'<circle cx="'+x(i)+'" cy="'+y(p.v)+'" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5" role="button" tabindex="0" data-date-a="'+p.a+'" data-date-b="'+p.b+'"><title>'+esc(p.a+' – '+p.b+': '+format(p.v,k))+'</title></circle>')+((i===0||i===points.length-1||i%2===0)?'<text x="'+x(i)+'" y="'+(H-11)+'" text-anchor="middle">'+esc(p.a.slice(5))+'</text>':'')).join('')+'</svg><div class="legend"><span><i></i>Current</span>'+(pr?'<span><i class="prev"></i>Prior (aligned buckets)</span>':'')+'<span>Click point to zoom period</span></div>'
+}
+function short(v,k){let type=metrics[k][1];if(type==='rate')return (100*v).toFixed(0)+'%';if(type==='multiple')return v.toFixed(1)+'×';if(Math.abs(v)>=1e6)return (type==='money'?'$':'')+(v/1e6).toFixed(1)+'m';if(Math.abs(v)>=1e3)return (type==='money'?'$':'')+(v/1e3).toFixed(1)+'k';return (type==='money'?'$':'')+v.toFixed(0)}
+const cardChart=(title,sub,body)=>'<section class="card chart-card"><div class="chart-head"><div><h3>'+esc(title)+'</h3><p>'+esc(sub)+'</p></div></div>'+body+'</section>';
+function tableSummary(rows,prior,d,k){let g=group(rows,d),pg=group(prior,d),vals=[...new Set([...g.keys(),...pg.keys()])].map(v=>({v,n:calc(g.get(v)||[],k),p:calc(pg.get(v)||[],k)}));vals.sort((a,b)=>state.sort==='name'?a.v.localeCompare(b.v):state.sort==='asc'?(a.n??Infinity)-(b.n??Infinity):(b.n??-Infinity)-(a.n??-Infinity));const total=calc(rows,k),pt=calc(prior,k);const cells=(v,n,p,totalRow=false)=>'<tr '+(totalRow?'class="total"':'')+'><td>'+(totalRow?'Total':buttonFilter(d,v,v))+'</td><td>'+format(n,k)+'</td><td>'+format(p,k)+'</td><td>'+delta(n,p,k)+'</td></tr>';return '<div class="tablewrap"><table><thead><tr><th>'+esc(dimLabel[d])+'</th><th>'+esc(metrics[k][0])+'</th><th>Prior period</th><th>Change</th></tr></thead><tbody>'+cells('Total',total,pt,true)+vals.slice(0,100).map(x=>cells(x.v,x.n,x.p)).join('')+'</tbody></table></div>'+(vals.length>100?'<div class="table-footer">First 100 of '+vals.length+' segments. Export all source rows.</div>':'')}
+function pivot(rows,d,p,k){if(!p||p===d)return '<div class="empty">Select two distinct dimensions.</div>';const gg=group(rows,d),cols=[...group(rows,p).keys()].sort();const rr=[...gg.keys()].sort(),showCols=cols.slice(0,12),showRows=rr.slice(0,50);let max=1;for(const sv of showRows)for(const cv of showCols){max=Math.max(max,Math.abs(calc(gg.get(sv).filter(q=>q[p]===cv),k)||0))}const headers='<tr><th>'+esc(dimLabel[d])+' × '+esc(dimLabel[p])+'</th>'+showCols.map(c=>'<th>'+esc(c)+'</th>').join('')+'<th>Total</th></tr>';const total='<tr class="total"><td>Grand total</td>'+showCols.map(c=>'<td>'+format(calc(rows.filter(q=>q[p]===c),k),k)+'</td>').join('')+'<td>'+format(calc(rows,k),k)+'</td></tr>';
+ return '<div class="tablewrap"><table><thead>'+headers+'</thead><tbody>'+total+showRows.map((sv)=>{const q=gg.get(sv);return '<tr><td>'+buttonFilter(d,sv,sv)+'</td>'+showCols.map(cv=>{let n=calc(q.filter(x=>x[p]===cv),k);return '<td class="heat" style="--heat:'+Math.round((Math.abs(n||0)/max)*60)+'%">'+(n==null?'—':'<span class="clickable" role="button" tabindex="0" data-filter-d="'+attr(d)+'" data-filter-v="'+attr(sv)+'" data-filter-d2="'+attr(p)+'" data-filter-v2="'+attr(cv)+'">'+format(n,k)+'</span>')+'</td>'}).join('')+'<td>'+format(calc(q,k),k)+'</td></tr>'}).join('')+'</tbody></table></div><div class="matrix-legend">Conditional formatting · ratios recalculated from source records. '+(cols.length>12||rr.length>50?'Displayed '+showRows.length+' of '+rr.length+' rows and '+showCols.length+' of '+cols.length+' columns; totals use all selected records.':'Click any cell to filter both dimensions.')+'</div>'
+}
+function rawTable(rows,r){const q=state.search.trim().toLowerCase(),shown=rows.filter(x=>!q||Object.values(x).some(v=>String(v).toLowerCase().includes(q))),pageSize=20,maxPage=Math.max(0,Math.ceil(shown.length/pageSize)-1);if(state.page>maxPage)state.page=maxPage;const fields=['day','kind',...r.dims.filter(d=>d!=='stage'),'stage'].filter((x,i,a)=>a.indexOf(x)===i&&rows.some(z=>z[x]!=null));const numeric=[...new Set(rows.flatMap(x=>Object.keys(x).filter(k=>typeof x[k]==='number')))].filter(x=>!fields.includes(x));const fs=[...fields,...numeric];return '<div class="tablewrap"><table><thead><tr>'+fs.map(k=>'<th>'+esc(dimLabel[k]||metrics[k]?.[0]||k)+'</th>').join('')+'</tr></thead><tbody>'+shown.slice(state.page*pageSize,(state.page+1)*pageSize).map(q=>'<tr>'+fs.map(k=>'<td>'+esc(q[k]==null?'—':typeof q[k]==='number'?(metrics[k]?format(q[k],k):q[k].toLocaleString('en-US',{maximumFractionDigits:2})):q[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="table-footer"><span>'+shown.length.toLocaleString()+' records · '+(shown.length?state.page*pageSize+1:0)+'–'+Math.min((state.page+1)*pageSize,shown.length)+'</span><div class="buttons"><button id="prevpage" '+(state.page===0?'disabled':'')+'>Previous</button><button id="nextpage" '+(state.page===maxPage?'disabled':'')+'>Next</button></div></div>'}
+const sourceRefs=[
+ ['Spain · idealista/tools','Excel exports for listing rank, views, contacts and team monthly activity/closed deals. Search API requires authorization; no account analytics endpoint assumed.','https://www.idealista.com/tools/centrodeayuda/en/articulos/get-monthly-team-reports/'],
+ ['Spain · Inmovilla','CRM reporting by agent and period, export. Start with authorized CSV/XLSX; portal performance availability varies.','https://www.inmovilla.com/academy/docs/estatisticas'],
+ ['Italy · Immobiliare.it','Market data APIs are a separate commercial product; listing-feed APIs do not imply read access to agency analytics.','https://www.immobiliare.it/insights/en/api/'],
+ ['Switzerland · Immomig / Realforce','Agency CRM and multi-portal publishing. Confirm provider-specific exports before onboarding.','https://www.immomig.ch/en'],
+ ['US · Follow Up Boss','Authorized REST API (people, deals, users, tasks). Appointment access has scope limitations.','https://docs.followupboss.com/reference/getting-started'],
+ ['US · Zillow Premier Agent / MLS','Approved CRM integration, CRM reports; licensed MLS data from local provider, not public unrestricted API.','https://www.zillow.com/premier-agent/crm-integrations-faq/'],
+ ['Tourism · Guesty / PMS','Occupancy, booking channels, owner revenue, rate and cancellation performance. Authorize PMS exports.','https://help.guesty.com/hc/en-gb/articles/41502975634845-Advanced-analytics-on-guesty-hq'],
+ ['Marketing · Meta, GA4, Google Ads','Use customer-authorized accounts and explicit attribution windows. Missing lead-to-deal keys remain unattributed.','https://www.kpiboard.io/demo-reports/index.html#meta-overview']
+];
+function render(){
+ const r=current();if(!r.dims.includes(state.dim))state.dim=r.chart;if(!r.keys.includes(state.metric))state.metric=r.primary;if(state.pivot===state.dim||!r.dims.includes(state.pivot))state.pivot=r.dims.find(x=>x!==state.dim)||null;if(r.direction&&(!state.f.direction||state.f.direction==='All'))state.f.direction='Sale';document.documentElement.dataset.theme=state.theme;nav(r);
+ const range=selectedRange();if(!range)return;const pr=priorRange(),rows=collect(r,...range,state.f),prior=pr?collect(r,...pr,state.f):[],k=state.metric;
+ const dOpts=r.dims.map(d=>[d,dimLabel[d]||d]);
+ byId('heading').innerHTML='<div><div class="labelled">REAL ESTATE INTELLIGENCE · '+String(reports.indexOf(r)+1).padStart(2,'0')+' / 10</div><h1>'+esc(r.title)+'</h1><p>'+esc(r.note)+'</p></div><a class="cta" href="https://www.kpiboard.io/#book" target="_blank" rel="noopener">Book a discovery call ↗</a>';
+ byId('controls').innerHTML='<div class="buttons">'+[['7','7D'],['24','24D'],['30','30D'],['90','90D'],['365','12M'],['all','24M']].map(([v,l])=>'<button aria-pressed="'+(state.period===v)+'" data-period="'+v+'">'+l+'</button>').join('')+'</div><label>From<input type="date" id="from" min="'+start+'" max="'+end+'" value="'+state.a+'"></label><label>To<input type="date" id="to" min="'+start+'" max="'+end+'" value="'+state.b+'"></label><button id="apply">Apply dates</button>'+select('compare','Compare',[['none','Off'],['prev','Previous period'],['yoy','Previous year (same length)']],state.compare)+r.dims.filter(d=>d!=='property'&&d!=='stage').map(d=>select('f-'+d,dimLabel[d],[...(r.direction&&d==='direction'?[]:['All']),...options(r,d)],state.f[d]||'All')).join('')+'<div class="period-note"><b>'+state.a+' → '+state.b+'</b> · '+(days(state.a,state.b)+1)+' days · '+(pr?'Comparison '+pr[0]+' → '+pr[1]:state.compare==='none'?'Comparison off':'Comparison unavailable (outside synthetic history)')+' · All amounts in illustrative USD equivalents</div>';
+ byId('chips').innerHTML='<span class="mini">Cross-filters</span>'+Object.entries(state.f).filter(([d,v])=>v!=='All').map(([d,v])=>'<button class="chip" data-clear="'+d+'" title="Remove '+attr(d)+'">'+esc(dimLabel[d]+': '+v)+' ×</button>').join('')+'<label class="mini">Other dimension <select id="filterdim">'+dOpts.map(([d,l])=>opt(d,l,'property')).join('')+'</select></label><select id="filterval" aria-label="Filter value"></select><button id="addfilter">Filter</button><button id="clearall">Clear filters</button>';
+ const updateFilterVals=()=>{let d=byId('filterdim').value;byId('filterval').innerHTML=options(r,d).map(v=>opt(v,v,state.f[d])).join('')};updateFilterVals();
+ byId('metrics').innerHTML=r.keys.map(m=>'<button class="card metric '+(m===k?'active':'')+'" data-measure="'+m+'" title="'+attr(metrics[m][2])+'"><span class="name">'+esc(metrics[m][0])+'</span><span class="value">'+format(calc(rows,m),m)+'</span><span>'+delta(calc(rows,m),calc(prior,m),m)+(pr?'<span class="previous">vs '+format(calc(prior,m),m)+'</span>':'')+'</span></button>').join('');
+ byId('charts').innerHTML=cardChart('Trend · '+metrics[k][0],r.stock?'Snapshots at each bucket end; no sum across time.':'Recalculated for each date bucket.',trend(r,k,pr))+cardChart(metrics[k][0]+' by '+dimLabel[state.dim],'Click a bar to cross-filter the report.',bars(rows,state.dim,k));
+ let extra='';
+ if(r.funnel){const max=calc(rows,'leads')||1;extra=cardChart('CRM conversion funnel','Same cohort, by end of selected period.', ['leads','contacted','qualified','viewings','offers','contracts','cohortClosed'].map(k=>'<div class="bar-row"><span class="bar-label">'+esc(metrics[k][0])+'</span><span class="track"><i style="width:'+100*(calc(rows,k)||0)/max+'%"></i></span><span class="bar-val">'+format(calc(rows,k),k)+' · '+Math.round(100*(calc(rows,k)||0)/max)+'%</span></div>').join(''))}
+ if(r.id==='commission'||r.id==='finance'){const keys=['gci','split','referral','bonus','net',...(r.id==='finance'?['spend','overhead','profit']:['paid','unpaid'])];extra=cardChart(r.id==='finance'?'Commission to contribution':'Gross-to-net commission reconciliation','Costs deducted once. Amounts are not property values.',keys.map(k=>'<div class="bar-row"><span class="bar-label">'+esc(metrics[k][0])+'</span><span class="track"><i style="width:'+Math.min(100,100*Math.abs(calc(rows,k)||0)/Math.max(1,Math.abs(calc(rows,'gci')||0)))+'%;'+(['split','referral','bonus','spend','overhead'].includes(k)?'background:var(--purple)':'')+'"></i></span><span class="bar-val">'+format(calc(rows,k),k)+'</span></div>').join(''))}
+ if(r.id==='pipeline')extra=cardChart('Pipeline stage probability','Weighted GCI uses example probabilities, not expected bank receipts.',bars(rows,'stage','weighted'));
+ const more=state.more.map(d=>cardChart(metrics[k][0]+' by '+dimLabel[d],'Click a segment to filter.',bars(rows,d,k))).join('');
+ byId('extras').innerHTML=extra+more;
+ const g=group(rows,state.dim),ranked=[...g].map(([v,q])=>[v,calc(q,k)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);byId('insight').innerHTML='<strong>Scope insight</strong><p>'+esc(ranked.length?ranked[0][0]+' has the highest '+metrics[k][0].toLowerCase()+' ('+format(ranked[0][1],k)+') in this synthetic selection. Explore a segment to find its drivers.':'No observations in the current selection.')+'</p>';
+ byId('summary').innerHTML='<div class="section-head"><div><h3>Breakdown analysis</h3><p>Change metric and dimension; click values to cross-filter.</p></div><div class="ctl">'+select('measure','Metric',r.keys.map(x=>[x,metrics[x][0]]),k)+select('rowdim','Dimension',dOpts,state.dim)+select('sort','Sort',[['desc','Highest first'],['asc','Lowest first'],['name','A–Z']],state.sort)+select('moreDim','Add chart',[['','Choose dimension'],...dOpts.filter(([d])=>d!==state.dim&&!state.more.includes(d))],'')+'<button id="addchart" '+(state.more.length>=3?'disabled':'')+'>+ Add</button><button id="clearcharts">Clear charts</button></div></div>'+tableSummary(rows,prior,state.dim,k);
+ byId('pivot').innerHTML='<div class="section-head"><div><h3>Pivot explorer</h3><p>Matrix totals recompute the selected measure, including weighted ratios.</p></div><div class="ctl">'+select('pivotdim','Columns',dOpts.filter(([d])=>d!==state.dim),state.pivot)+'</div></div>'+pivot(rows,state.dim,state.pivot,k);
+ byId('raw').innerHTML='<div class="section-head"><div><h3>Underlying fact records</h3><p>Illustrative records at the defined grain. Source types stay separate.</p></div><div class="ctl"><label>Search<input id="search" placeholder="Agent, property, source…" value="'+attr(state.search)+'"></label><button id="searchgo">Search</button><button id="export">↓ Export CSV</button></div></div>'+rawTable(rows,r);
+ byId('passport').innerHTML='<summary>Metric passport · definitions, grain, units</summary><div class="passport">'+r.keys.map(m=>'<div><strong>'+esc(metrics[m][0])+'</strong><p>'+esc(metrics[m][2])+'</p><span class="mini">'+esc(metrics[m][1])+' · Synthetic, not customer or market data</span></div>').join('')+'</div>';
+ byId('sources').innerHTML='<summary>Integration roadmap · what sources can actually provide</summary><p class="subtle">This demo is synthetic. No credentials or live sources connected. Import client-owned exports first, then approved APIs. Access to one portal does not imply access to all.</p><div class="source-grid">'+sourceRefs.map(x=>'<div class="source"><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p><a href="'+x[2]+'" target="_blank" rel="noopener">Official documentation ↗</a></div>').join('')+'</div>';
+ byId('demo-count').textContent=rows.length.toLocaleString()+' scoped records';byId('theme').textContent=state.theme==='dark'?'☀ Light':'◐ Dark';
+}
+function download(rows,r){const keys=[...new Set(rows.flatMap(x=>Object.keys(x)))],cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"',csv=keys.join(',')+'\n'+rows.map(q=>keys.map(k=>cell(q[k])).join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='KPI-Board-SYNTHETIC-'+r.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.addEventListener('click',ev=>{
+ const e=ev.target.closest('button,[data-filter-d],[data-date-a]');if(!e||e.disabled)return;
+ if(e.dataset.report){setReport(e.dataset.report);return}
+ if(e.dataset.period){setPeriod(e.dataset.period);return}
+ if(e.dataset.measure){state.metric=e.dataset.measure;render();return}
+ if(e.dataset.dateA){state.a=e.dataset.dateA;state.b=e.dataset.dateB;state.period='custom';state.page=0;render();return}
+ if(e.dataset.filterD){const d=e.dataset.filterD,v=e.dataset.filterV;if(current().dims.includes(d))state.f[d]=state.f[d]===v&&!current().direction?'All':v;if(e.dataset.filterD2)state.f[e.dataset.filterD2]=e.dataset.filterV2;state.page=0;render();return}
+ if(e.dataset.clear){delete state.f[e.dataset.clear];state.page=0;render();return}
+ switch(e.id){
+ case'apply':{const a=byId('from').value,b=byId('to').value;if(!a||!b||a<start||b>end||a>b){alert('Choose a valid range within 2025–2026.');return}state.a=a;state.b=b;state.period='custom';state.page=0;render();break}
+ case'clearall':state.f={};state.page=0;render();break;
+ case'addfilter':{const d=byId('filterdim').value,v=byId('filterval').value;if(v){state.f[d]=v;state.page=0;render()}break}
+ case'theme':state.theme=state.theme==='dark'?'light':'dark';try{localStorage.setItem('kpi-real-estate-theme',state.theme)}catch(_){}render();break;
+ case'addchart':{const d=byId('moreDim').value;if(d&&state.more.length<3){state.more.push(d);render()}break}
+ case'clearcharts':state.more=[];render();break;
+ case'prevpage':state.page--;render();break;
+ case'nextpage':state.page++;render();break;
+ case'searchgo':state.search=byId('search').value;state.page=0;render();break;
+ case'export':download(collect(current(),state.a,state.b,state.f),current());break;
+ }
+});
+document.addEventListener('change',ev=>{
+ let e=ev.target,id=e.id,v=e.value;
+ if(id==='mob'){setReport(v);return}if(id==='filterdim'){let d=v;byId('filterval').innerHTML=options(current(),d).map(x=>opt(x,x,state.f[d])).join('');return}
+ if(id.startsWith('f-')){state.f[id.slice(2)]=v;state.page=0;render();return}
+ if(id==='compare')state.compare=v;else if(id==='measure')state.metric=v;else if(id==='rowdim'){state.dim=v;state.more=state.more.filter(x=>x!==v)}else if(id==='sort')state.sort=v;else if(id==='pivotdim')state.pivot=v;else return;
+ render();
+});
+document.addEventListener('keydown',ev=>{let t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t.matches('[role=button]')&&!t.matches('button')){ev.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}if(ev.key==='Enter'&&t.id==='search'){state.search=t.value;state.page=0;render()}});
+window.addEventListener('hashchange',()=>setReport(location.hash.slice(1)));
+setReport(state.id);
+})();
+</script></body></html>
