@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/real-estate/demo",
+      "destination": "/real-estate/index.html"
+    },
+    {
+      "source": "/real-estate",
+      "destination": "/real-estate/overview.html"
+    },
+    {
       "source": "/about",
       "destination": "/about.html"
     },
